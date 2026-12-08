@@ -53,6 +53,12 @@ The GitHub Pages demo has no backend connection. The connected workspace never r
 - **Independent risk, EUR 30-day coverage.** The browser lets the reviewer challenge the outflow schedule behind the alert. The connected Flink job reads the ratio already supplied by the twin and checks it against the monitoring threshold. The reviewer still needs Treasury’s dated inputs to substantiate the figure. [Source schedules and review handoff](apps/governance-console/src/lib/liquidity-handoff.ts) · [Flink threshold check](jobs/compliance-cep/src/main/java/com/digitaltwin/jobs/cep/patterns/LcrChecker.java)
 - **Engineering, evidence that survives the session.** The demo encodes selections in the inspector link and checks a fixture fingerprint. In the connected workspace the server calls the alert and audit services, and the alert service stores review notes in PostgreSQL. [Inspector link and receipt tests](apps/governance-console/src/lib/northstar-case.test.ts) · [Server gateway](apps/governance-live/src/lib/gateway.ts) · [Review store](services/alert-service/internal/store/reviews.go)
 
+### Reconcile the payment replay with Lean
+
+Each static demo build runs the actual TypeScript replay for all twelve choices of release timing, receipt timing and credit line. Lean checks the eight frames in each plan against the published Northstar schedule. It reconciles cash to receipts and settled orders, checks each released order against available funds in the published priority order, tests missed-cutoff counts, and verifies closing cash of $20m. A theorem connects an accepted cash reconciliation to its balance equation and credit floor. The checks cover the synthetic USD exercise. The optimal choice of release instruction, the separate EUR liquidity figure and live bank behavior require other evidence.
+
+Install Elan for the repository’s pinned Lean toolchain. Run `npm run check:replay --prefix apps/governance-console` for this check alone. [Lean checker and theorem](apps/governance-console/formal/Replay.lean) · [Replay adapter](apps/governance-console/formal/check-replay.mjs)
+
 ## Quick start
 
 ### Explore without installation

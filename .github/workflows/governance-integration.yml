@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'apps/governance-console/**'
+      - 'lean-toolchain'
       - 'apps/governance-live/**'
       - 'services/alert-service/**'
       - 'services/audit-service/**'
@@ -15,6 +16,7 @@ on:
   pull_request:
     paths:
       - 'apps/governance-console/**'
+      - 'lean-toolchain'
       - 'apps/governance-live/**'
       - 'services/alert-service/**'
       - 'services/audit-service/**'
@@ -38,6 +40,8 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install Lean toolchain manager
+        run: sudo apt-get update -qq && sudo apt-get install -y elan
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
