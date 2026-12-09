@@ -11,8 +11,22 @@ import (
 	"github.com/segmentio/kafka-go"
 )
 
+type checkpointReader interface {
+	FetchMessage(context.Context) (kafka.Message, error)
+	CommitMessages(context.Context, ...kafka.Message) error
+	Close() error
+}
+
+type sinkState uint8
+
+const (
+	sinkDisabled sinkState = iota
+	sinkPending
+	sinkRecorded
+)
+
 type Runner struct {
-	reader  *kafka.Reader
+	reader  checkpointReader
 	handler *Handler
 	dlq     dlqPublisher
 	store   dlqStore
@@ -49,23 +63,74 @@ func (r *Runner) Run(ctx context.Context) error {
 		}
 		if err := r.handler.HandleMessage(ctx, msg.Value); err != nil {
 			slog.Error("handle audit message", "error", err, "offset", msg.Offset)
-			idempotencyKey := extractIdempotencyKey(msg.Value)
-			if r.store != nil {
-				if dlqErr := r.store.InsertDLQ(ctx, idempotencyKey, msg.Topic, msg.Partition, msg.Offset, err.Error(), msg.Value); dlqErr != nil {
-					slog.Error("persist audit dlq row", "error", dlqErr)
-				}
-			}
-			if r.dlq == nil {
-				slog.Warn("dlq disabled; committing poison message to avoid consumer stall", "offset", msg.Offset)
-			} else if dlqErr := r.dlq.PublishDLQ(ctx, msg, err); dlqErr != nil {
-				slog.Error("publish dlq message; committing offset to avoid consumer stall",
-					"dlq_error", dlqErr, "handle_error", err, "offset", msg.Offset)
-			} else {
-				slog.Warn("routed poison message to dlq", "offset", msg.Offset)
+			if err := r.recordFailure(ctx, msg, err); err != nil {
+				return err
 			}
 		}
-		if err := r.reader.CommitMessages(ctx, msg); err != nil {
-			slog.Error("commit offset", "error", err)
+		// kafka-go commits up through the highest supplied offset in a partition.
+		// Fetching a later message before this commit succeeds could skip this one.
+		for {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			if err := r.reader.CommitMessages(ctx, msg); err == nil {
+				break
+			} else {
+				slog.Error("commit audit offset", "error", err, "offset", msg.Offset)
+			}
+			if err := waitForRetry(ctx); err != nil {
+				return err
+			}
+		}
+	}
+}
+
+func waitForRetry(ctx context.Context) error {
+	timer := time.NewTimer(time.Second)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
+
+func (r *Runner) recordFailure(ctx context.Context, msg kafka.Message, cause error) error {
+	if r.store == nil && r.dlq == nil {
+		return fmt.Errorf("cannot checkpoint failed audit message at offset %d: no dead-letter destination", msg.Offset)
+	}
+	var db, broker sinkState
+	if r.store != nil {
+		db = sinkPending
+	}
+	if r.dlq != nil {
+		broker = sinkPending
+	}
+	key := extractIdempotencyKey(msg.Value)
+	for {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if db == sinkPending {
+			if err := r.store.InsertDLQ(ctx, key, msg.Topic, msg.Partition, msg.Offset, cause.Error(), msg.Value); err == nil {
+				db = sinkRecorded
+			} else {
+				slog.Error("persist audit dead letter", "error", err, "offset", msg.Offset)
+			}
+		}
+		if broker == sinkPending {
+			if err := r.dlq.PublishDLQ(ctx, msg, cause); err == nil {
+				broker = sinkRecorded
+			} else {
+				slog.Error("publish audit dead letter", "error", err, "offset", msg.Offset)
+			}
+		}
+		if canCheckpointFailure(db, broker) {
+			return nil
+		}
+		if err := waitForRetry(ctx); err != nil {
+			return err
 		}
 	}
 }
@@ -99,6 +164,7 @@ func newKafkaDLQ(brokers []string, topic string) *kafkaDLQ {
 	return &kafkaDLQ{
 		writer: &kafka.Writer{
 			Addr:         kafka.TCP(brokers...),
+			RequiredAcks: kafka.RequireAll,
 			Topic:        topic,
 			Balancer:     &kafka.LeastBytes{},
 			BatchTimeout: 10 * time.Millisecond,
