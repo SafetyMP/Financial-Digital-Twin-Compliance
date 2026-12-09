@@ -19,6 +19,7 @@ func NewPendingPublisher(brokers []string, topic, source string) *PendingPublish
 	return &PendingPublisher{
 		writer: &kafka.Writer{
 			Addr:         kafka.TCP(brokers...),
+			RequiredAcks: kafka.RequireAll,
 			Topic:        topic,
 			BatchTimeout: 10 * time.Millisecond,
 		},

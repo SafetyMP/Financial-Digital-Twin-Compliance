@@ -3,11 +3,15 @@ package consumer
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 
 	"github.com/digital-twin/platform/services/alert-service/internal/audit"
 	"github.com/digital-twin/platform/services/alert-service/internal/events"
 	"github.com/digital-twin/platform/services/alert-service/internal/store"
 )
+
+var errMalformedAlert = errors.New("invalid alert record")
 
 type alertStore interface {
 	UpsertAlert(ctx context.Context, input store.UpsertInput) (store.Alert, bool, error)
@@ -36,7 +40,7 @@ func NewHandler(st alertStore, h alertHub, pub auditPublisher, source string) *H
 func (h *Handler) HandleMessage(ctx context.Context, data []byte) error {
 	env, err := events.ParseEnvelope(data)
 	if err != nil {
-		return err
+		return fmt.Errorf("%w: %w", errMalformedAlert, err)
 	}
 	if env.EventType != "ComplianceAlertRaised" {
 		return nil
@@ -44,12 +48,12 @@ func (h *Handler) HandleMessage(ctx context.Context, data []byte) error {
 
 	alert, err := events.ParseAlertPayload(env.Payload)
 	if err != nil {
-		return err
+		return fmt.Errorf("%w: %w", errMalformedAlert, err)
 	}
 
 	detectedAt, err := events.ParseDetectedAt(alert.DetectedAt)
 	if err != nil {
-		return err
+		return fmt.Errorf("%w: %w", errMalformedAlert, err)
 	}
 
 	detailsBytes, err := json.Marshal(alert.Details)

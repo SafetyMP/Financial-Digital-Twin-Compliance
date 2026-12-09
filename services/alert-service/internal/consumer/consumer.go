@@ -2,15 +2,39 @@ package consumer
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log/slog"
-	"strings"
 	"time"
 
 	"github.com/segmentio/kafka-go"
 )
 
+type checkpointReader interface {
+	FetchMessage(context.Context) (kafka.Message, error)
+	CommitMessages(context.Context, ...kafka.Message) error
+	Close() error
+}
+
+type deliveryStage int
+
+const (
+	handleAlert deliveryStage = iota
+	sendDeadLetter
+	commitOffset
+	deliveryDone
+)
+
+type deliveryResult int
+
+const (
+	succeeded deliveryResult = iota
+	malformed
+	failed
+)
+
 type Runner struct {
-	reader  *kafka.Reader
+	reader  checkpointReader
 	handler *Handler
 	dlq     dlqPublisher
 }
@@ -33,53 +57,45 @@ func NewRunner(brokers []string, group, topic, dlqTopic string, handler *Handler
 	}
 }
 
-func isPoison(err error) bool {
-	if err == nil {
-		return false
-	}
-	msg := strings.ToLower(err.Error())
-	for _, needle := range []string{
-		"invalid character",
-		"unexpected end of json",
-		"cannot unmarshal",
-		"missing event",
-		"unknown event",
-	} {
-		if strings.Contains(msg, needle) {
-			return true
-		}
-	}
-	return false
-}
-
+// Keep the fetched record until its own commit succeeds. Committing a later
+// offset in the same partition would also acknowledge this record.
 func (r *Runner) Run(ctx context.Context) error {
 	for {
 		msg, err := r.reader.FetchMessage(ctx)
 		if err != nil {
 			return err
 		}
-		if err := r.handler.HandleMessage(ctx, msg.Value); err != nil {
-			slog.Error("handle alert message", "error", err, "offset", msg.Offset)
-			if !isPoison(err) {
+		var cause error
+		for stage := handleAlert; stage != deliveryDone; {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			result := succeeded
+			switch stage {
+			case handleAlert:
+				err = r.handler.HandleMessage(ctx, msg.Value)
+				if errors.Is(err, errMalformedAlert) {
+					cause = err
+					result = malformed
+				}
+			case sendDeadLetter:
+				if r.dlq == nil {
+					return fmt.Errorf("alert at offset %d needs a dead-letter destination: %w", msg.Offset, cause)
+				}
+				err = r.dlq.PublishDLQ(ctx, msg, cause)
+			case commitOffset:
+				err = r.reader.CommitMessages(ctx, msg)
+			}
+			if err != nil && result != malformed {
+				result = failed
+				slog.Error("retry alert delivery", "stage", stage, "offset", msg.Offset, "error", err)
 				select {
 				case <-ctx.Done():
 					return ctx.Err()
 				case <-time.After(500 * time.Millisecond):
 				}
-				continue
 			}
-			if r.dlq == nil {
-				slog.Warn("dlq disabled; committing poison message to avoid consumer stall", "offset", msg.Offset)
-			} else if dlqErr := r.dlq.PublishDLQ(ctx, msg, err); dlqErr != nil {
-				slog.Error("publish dlq message; not committing",
-					"dlq_error", dlqErr, "handle_error", err, "offset", msg.Offset)
-				continue
-			} else {
-				slog.Warn("routed poison message to dlq", "offset", msg.Offset)
-			}
-		}
-		if err := r.reader.CommitMessages(ctx, msg); err != nil {
-			slog.Error("commit offset", "error", err)
+			stage = nextDelivery[stage][result]
 		}
 	}
 }
