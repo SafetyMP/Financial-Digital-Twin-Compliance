@@ -22,6 +22,7 @@ func newKafkaDLQ(brokers []string, topic string) *kafkaDLQ {
 	return &kafkaDLQ{
 		writer: &kafka.Writer{
 			Addr:         kafka.TCP(brokers...),
+			RequiredAcks: kafka.RequireAll,
 			Topic:        topic,
 			Balancer:     &kafka.LeastBytes{},
 			BatchTimeout: 10 * time.Millisecond,

@@ -54,6 +54,9 @@ jobs:
       - name: Verify audit sequence rules and emit range cases
         run: lean -DwarningAsError=true --run services/audit-service/formal/Sequence.lean > "$RUNNER_TEMP/audit-sequences.json"
 
+      - name: Check the alert offset transitions
+        run: lean -DwarningAsError=true --run services/alert-service/formal/Delivery.lean | gofmt | diff -u services/alert-service/internal/consumer/delivery_generated.go -
+
       - name: Check the audit offset commit rule
         run: |
           set -o pipefail

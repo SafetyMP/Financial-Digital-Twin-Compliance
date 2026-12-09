@@ -56,6 +56,7 @@ From repo root: see [AGENTS.md](../../AGENTS.md) and [docs/phase2-implementation
 - **Dedup by `idempotencyKey`** — envelope key is unique in `compliance_alerts.idempotency_key`
 - **`tenant_id` on all rows** — default `00000000-0000-0000-0000-000000000001`
 - **No outbox in Phase 2** — WebSocket fan-out directly from consumer; no Kafka republish
+- **Alert input offsets** — the [Lean transition model](formal/Delivery.lean) drives the Go consumer. Retry the same record on store, audit publish, DLQ or offset commit failure. A missing DLQ stops a malformed record before its offset advances. This is at-least-once processing.
 - **Poison messages** — unparseable payloads route to `compliance.alerts.dlq` (env `COMPLIANCE_ALERTS_DLQ_TOPIC`); offset committed only after DLQ write succeeds
 - **REST error shape** — `{"error":"...", "code":"NOT_FOUND"}` matching State Service
 
