@@ -75,7 +75,10 @@ func TestAlertDeliveryHoldsOffsetUntilAcknowledged(t *testing.T) {
 		want      []string
 	}{
 		{"retry downstream", valid, []string{"fetch", "audit", "audit", "commit", "commit", "fetch"}},
-		{"retain malformed", `{"eventType":"ComplianceAlertRaised","payload":{}}`, []string{"fetch", "dlq", "dlq", "commit", "commit", "fetch"}},
+		{"retain malformed payload", `{"eventType":"ComplianceAlertRaised","idempotencyKey":"fixture","payload":{}}`, []string{"fetch", "dlq", "dlq", "commit", "commit", "fetch"}},
+		{"retain untyped envelope", `null`, []string{"fetch", "dlq", "dlq", "commit", "commit", "fetch"}},
+		{"retain keyless alert", `{"eventType":"ComplianceAlertRaised","idempotencyKey":" ","payload":{"alertId":"a","ruleCode":"r","detectedAt":"2026-01-01T00:00:00Z"}}`, []string{"fetch", "dlq", "dlq", "commit", "commit", "fetch"}},
+		{"ignore other event type", `{"eventType":"OtherEvent"}`, []string{"fetch", "commit", "commit", "fetch"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			reader := &deliveryReader{messages: []kafka.Message{{Offset: 12, Value: []byte(tc.raw)}}, failCommit: true}

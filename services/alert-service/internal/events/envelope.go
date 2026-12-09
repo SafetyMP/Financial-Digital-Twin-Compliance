@@ -3,6 +3,7 @@ package events
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -36,6 +37,12 @@ func ParseEnvelope(data []byte) (Envelope, error) {
 	var env Envelope
 	if err := json.Unmarshal(data, &env); err != nil {
 		return Envelope{}, err
+	}
+	if strings.TrimSpace(env.EventType) == "" {
+		return Envelope{}, fmt.Errorf("missing event type")
+	}
+	if env.EventType == "ComplianceAlertRaised" && strings.TrimSpace(env.IdempotencyKey) == "" {
+		return Envelope{}, fmt.Errorf("missing alert idempotency key")
 	}
 	return env, nil
 }
