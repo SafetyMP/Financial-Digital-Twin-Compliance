@@ -2,13 +2,18 @@ package store
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/digital-twin/platform/services/audit-service/internal/events"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -254,14 +259,33 @@ func (s *Store) ListForVerify(ctx context.Context, fromSeq, toSeq int64) ([]Entr
 }
 
 func (s *Store) InsertDLQ(ctx context.Context, idempotencyKey, topic string, partition int, offset int64, errMsg string, payload json.RawMessage) error {
-	if payload == nil {
-		payload = json.RawMessage(`{}`)
-	}
-	_, err := s.pool.Exec(ctx, `
+	const insert = `
 		INSERT INTO audit_outbox_dlq (
 			tenant_id, idempotency_key, original_topic, partition, kafka_offset, error_message, payload
-		) VALUES ($1, $2, $3, $4, $5, $6, $7)
-	`, s.tenantID, nullIfEmpty(idempotencyKey), topic, partition, offset, errMsg, payload)
+		) VALUES ($1, $2, $3, $4, $5, $6, $7)`
+	// PostgreSQL text columns cannot hold NUL bytes or invalid UTF-8.
+	// The original message retains any key that cannot be indexed as text.
+	if !utf8.ValidString(idempotencyKey) || strings.ContainsRune(idempotencyKey, 0) {
+		idempotencyKey = ""
+	}
+	if !utf8.ValidString(errMsg) || strings.ContainsRune(errMsg, 0) {
+		errMsg = strconv.QuoteToASCII(errMsg)
+	}
+	// Keep the original JSON representation when PostgreSQL can store it.
+	// A poison record may itself contain bytes or values JSONB cannot represent.
+	if json.Valid(payload) {
+		_, err := s.pool.Exec(ctx, insert, s.tenantID, nullIfEmpty(idempotencyKey), topic, partition, offset, errMsg, payload)
+		var dataErr *pgconn.PgError
+		if !errors.As(err, &dataErr) || len(dataErr.Code) < 2 || dataErr.Code[:2] != "22" {
+			return err
+		}
+	}
+	wrapped, err := json.Marshal(map[string]string{"payloadBase64": base64.StdEncoding.EncodeToString(payload)})
+	if err != nil {
+		return err
+	}
+	_, err = s.pool.Exec(ctx, insert, s.tenantID, nullIfEmpty(idempotencyKey), topic, partition, offset,
+		"audit message retained as base64: "+errMsg, wrapped)
 	return err
 }
 

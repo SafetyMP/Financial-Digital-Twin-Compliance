@@ -54,6 +54,11 @@ jobs:
       - name: Verify audit sequence rules and emit range cases
         run: lean -DwarningAsError=true --run services/audit-service/formal/Sequence.lean > "$RUNNER_TEMP/audit-sequences.json"
 
+      - name: Check the audit offset commit rule
+        run: |
+          set -o pipefail
+          lean -DwarningAsError=true --run services/audit-service/formal/Checkpoint.lean | diff -u services/audit-service/internal/consumer/checkpoint_generated.go -
+
       - name: Go tests (audit-service)
         env:
           AUDIT_SEQUENCE_CASES: ${{ runner.temp }}/audit-sequences.json
@@ -127,6 +132,12 @@ jobs:
 
       - name: Start stack
         run: docker compose -f docker-compose.dev.yml up -d --wait
+
+      - name: Check audit dead-letter retention on PostgreSQL
+        working-directory: services/audit-service
+        env:
+          AUDIT_CHECKPOINT_TEST_DB: postgres://audit:audit@localhost:5436/audit?sslmode=disable
+        run: go test -count=1 -run '^TestDeadLetterPayloadPostgres$' ./internal/store
 
       - name: Seed databases
         run: ./scripts/seed.sh

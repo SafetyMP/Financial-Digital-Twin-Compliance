@@ -233,6 +233,8 @@ Implement per [data-flow.md](./data-flow.md) §5.3:
 
 **Migrations**: PostgreSQL side table `audit_outbox_dlq` for failed immudb writes (mirror alert-service DLQ pattern).
 
+A failed message retains its Kafka offset until every configured dead-letter destination acknowledges it. The consumer retries the pending destination or offset commit before fetching another message. With no destination available it stops without checkpointing the failure. The generated [checkpoint rule](../services/audit-service/formal/Checkpoint.lean) requires at least one acknowledgment. Recovery remains at-least-once across restarts.
+
 **Tests**: unit tests for hash chain, consumer idempotency, verify API; testcontainers or Compose for immudb integration.
 
 ### 6.2 Cedar Policy Service
