@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/url"
 	"strconv"
 	"time"
 
@@ -110,10 +111,19 @@ func (s *Server) getEntry(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) verify(w http.ResponseWriter, r *http.Request) {
-	fromSeq := int64(parseIntDefault(r.URL.Query().Get("fromSequence"), 0))
-	toSeq := int64(parseIntDefault(r.URL.Query().Get("toSequence"), 0))
+	query, queryErr := url.ParseQuery(r.URL.RawQuery)
+	fromSeq, fromErr := sequenceBound(query["fromSequence"])
+	toSeq, toErr := sequenceBound(query["toSequence"])
+	if queryErr != nil || fromErr != nil || toErr != nil || (toSeq != 0 && fromSeq > toSeq) {
+		writeError(w, http.StatusBadRequest, "BAD_REQUEST", "invalid sequence bounds")
+		return
+	}
 
-	indexRows, err := s.index.ListForVerify(r.Context(), fromSeq, toSeq)
+	first := fromSeq
+	if first > 1 {
+		first-- // Fetch the predecessor in the same index query as the window.
+	}
+	indexRows, err := s.index.ListForVerify(r.Context(), first, toSeq)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "INTERNAL", "internal error")
 		return
@@ -126,15 +136,36 @@ func (s *Server) verify(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusInternalServerError, "INTERNAL", "internal error")
 			return
 		}
+		if entry.EntryID != idx.EntryID || entry.SequenceNumber != idx.SequenceNumber {
+			writeJSON(w, http.StatusConflict, chain.VerifyResult{
+				BrokenAt: idx.SequenceNumber, Message: "ledger entry does not match indexed identity and sequence",
+			})
+			return
+		}
 		entries = append(entries, entry)
 	}
 
-	result := chain.VerifyEntries(entries)
+	result := chain.VerifyRange(entries, fromSeq, toSeq)
 	status := http.StatusOK
 	if !result.Valid {
 		status = http.StatusConflict
 	}
 	writeJSON(w, status, result)
+}
+
+// An omitted bound is open. Reject ambiguous bounds instead of widening the query.
+func sequenceBound(values []string) (int64, error) {
+	if len(values) == 0 {
+		return 0, nil
+	}
+	if len(values) != 1 {
+		return 0, errors.New("expected one sequence bound")
+	}
+	n, err := strconv.ParseInt(values[0], 10, 64)
+	if err != nil || n < 0 {
+		return 0, errors.New("expected a nonnegative sequence bound")
+	}
+	return n, nil
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {

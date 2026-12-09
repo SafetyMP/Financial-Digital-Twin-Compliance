@@ -101,49 +101,56 @@ type VerifyResult struct {
 }
 
 func VerifyEntries(entries []events.AuditEntry) VerifyResult {
-	if len(entries) == 0 {
-		return VerifyResult{Valid: true, CheckedCount: 0, Message: "empty chain"}
+	return VerifyRange(entries, 0, 0)
+}
+
+// VerifyRange checks an inclusive window. A non-genesis window includes the
+// ledger predecessor as its first input. The predecessor's own contents are
+// checked, but it is outside CheckedCount and its earlier ancestry is unknown.
+func VerifyRange(entries []events.AuditEntry, from, to int64) VerifyResult {
+	if from < 0 || to < 0 || (to != 0 && from > to) {
+		return VerifyResult{Message: "invalid sequence bounds"}
+	}
+	if len(entries) == 0 && from == 0 && to == 0 {
+		return VerifyResult{Valid: true, Message: "empty chain"}
 	}
 
-	var expectedPrevious string
+	expectedSeq := int64(1)
+	if from > 1 {
+		expectedSeq = from - 1
+	}
+	checked := 0
+	var previousHash string
 	for i, entry := range entries {
-		if entry.SequenceNumber == 1 {
-			if entry.PreviousHash != "" {
-				return VerifyResult{
-					Valid:        false,
-					CheckedCount: i,
-					BrokenAt:     entry.SequenceNumber,
-					Message:      "genesis entry must have empty previousHash",
-				}
-			}
-		} else if entry.PreviousHash != expectedPrevious {
-			return VerifyResult{
-				Valid:        false,
-				CheckedCount: i,
-				BrokenAt:     entry.SequenceNumber,
-				Message:      fmt.Sprintf("previousHash mismatch at sequence %d", entry.SequenceNumber),
-			}
+		if entry.SequenceNumber != expectedSeq {
+			return VerifyResult{CheckedCount: checked, BrokenAt: entry.SequenceNumber,
+				Message: fmt.Sprintf("expected sequence %d, got %d", expectedSeq, entry.SequenceNumber)}
 		}
-
+		anchor := i == 0 && from > 1
+		if (!anchor || expectedSeq == 1) && entry.PreviousHash != previousHash {
+			return VerifyResult{CheckedCount: checked, BrokenAt: expectedSeq, Message: "previousHash mismatch"}
+		}
 		computed, err := PayloadHash(entry.Payload, entry.Metadata)
 		if err != nil {
-			return VerifyResult{
-				Valid:        false,
-				CheckedCount: i,
-				BrokenAt:     entry.SequenceNumber,
-				Message:      fmt.Sprintf("hash compute failed: %v", err),
-			}
+			return VerifyResult{CheckedCount: checked, BrokenAt: expectedSeq,
+				Message: fmt.Sprintf("hash compute failed: %v", err)}
 		}
 		if computed != entry.PayloadHash {
-			return VerifyResult{
-				Valid:        false,
-				CheckedCount: i,
-				BrokenAt:     entry.SequenceNumber,
-				Message:      fmt.Sprintf("payloadHash mismatch at sequence %d", entry.SequenceNumber),
-			}
+			return VerifyResult{CheckedCount: checked, BrokenAt: expectedSeq, Message: "payloadHash mismatch"}
 		}
-		expectedPrevious = entry.PayloadHash
+		if !anchor {
+			checked++
+		}
+		previousHash = computed
+		if i+1 < len(entries) {
+			if expectedSeq == math.MaxInt64 {
+				return VerifyResult{CheckedCount: checked, BrokenAt: expectedSeq, Message: "sequence overflow"}
+			}
+			expectedSeq++
+		}
 	}
-
-	return VerifyResult{Valid: true, CheckedCount: len(entries), Message: "chain intact"}
+	if checked == 0 || (to != 0 && expectedSeq != to) {
+		return VerifyResult{CheckedCount: checked, Message: "requested sequence range is incomplete"}
+	}
+	return VerifyResult{Valid: true, CheckedCount: checked, Message: "chain intact"}
 }

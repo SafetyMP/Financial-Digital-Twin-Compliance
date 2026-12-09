@@ -48,3 +48,12 @@ go run ./cmd/server
 - Default HTTP port `8090`; health at `/api/v1/health` includes immudb ping
 - immudb database `digitaltwin_audit` is auto-created on first connect if missing
 - Verify API loads full entries from immudb ordered by PostgreSQL `sequence_number`
+
+Verification accepts inclusive `fromSequence` and `toSequence` bounds. Zero
+leaves a bound open. A range beginning after genesis reads the preceding ledger
+entry, recomputes its payload hash and checks the link into the requested range.
+The count excludes this predecessor. An explicit upper bound must be reached.
+An unbounded empty ledger retains its zero-entry result. The index supplies
+the observed rows. Contiguous numbering assumes the configured tenant owns the
+ledger sequence. Detecting truncation after an open upper bound needs a
+separately trusted head. [Lean sequence model](formal/Sequence.lean)
