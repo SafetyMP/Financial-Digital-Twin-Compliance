@@ -222,7 +222,13 @@ Implement per [data-flow.md](./data-flow.md) §5.3:
 3. REST:
    - `GET /api/v1/audit/entries?ruleCode=&from=&to=&subjectId=`
    - `GET /api/v1/audit/entries/{entryId}`
-   - `GET /api/v1/audit/verify` — full chain or scoped range
+   - `GET /api/v1/audit/verify` checks entries from genesis or an inclusive
+     `fromSequence`–`toSequence` window. A middle window reads one predecessor
+     from the ledger and verifies its content and the link into the requested
+     window. The returned count covers the requested entries. A supplied upper
+     bound must be reached. With no upper bound, a trusted head is needed to
+     detect a missing suffix. CI compares the verifier with the
+     [Lean sequence model](../services/audit-service/formal/Sequence.lean).
 4. Return `entryId` / `evidenceRef` to callers (sync path optional for smoke).
 
 **Migrations**: PostgreSQL side table `audit_outbox_dlq` for failed immudb writes (mirror alert-service DLQ pattern).

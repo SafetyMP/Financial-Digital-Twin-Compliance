@@ -36,7 +36,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y jq postgresql-client curl ripgrep
+          sudo apt-get install -y jq postgresql-client curl ripgrep elan
           python3 -m pip install --user --require-hashes -r scripts/ci-bootstrap-requirements.txt
 
       - name: Go vet (state-service)
@@ -51,7 +51,12 @@ jobs:
         working-directory: services/alert-service
         run: go mod tidy && go test ./...
 
+      - name: Verify audit sequence rules and emit range cases
+        run: lean -DwarningAsError=true --run services/audit-service/formal/Sequence.lean > "$RUNNER_TEMP/audit-sequences.json"
+
       - name: Go tests (audit-service)
+        env:
+          AUDIT_SEQUENCE_CASES: ${{ runner.temp }}/audit-sequences.json
         working-directory: services/audit-service
         run: go test ./...
 
