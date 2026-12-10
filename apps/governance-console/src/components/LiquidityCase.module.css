@@ -122,3 +122,9 @@
 .sourceDisclosure summary { cursor: pointer; color: #784027; text-decoration: underline; text-underline-offset: .2em; }
 
 .briefCompare .briefSource { font: inherit; font-size: .85rem; margin: 0; }
+
+.extension { padding: 1.25rem max(5vw, calc((100vw - 1120px) / 2)); }
+.extension h2 { font: 550 1.6rem/1.2 Georgia, serif; margin: .4rem 0 .7rem; }
+.extension > details { border-top: 1px solid #c8d1df; }
+.extension > details > summary { cursor: pointer; font-weight: 650; padding: .75rem 0; min-height: 44px; }
+.extension > details > .section { padding-inline: 0; }

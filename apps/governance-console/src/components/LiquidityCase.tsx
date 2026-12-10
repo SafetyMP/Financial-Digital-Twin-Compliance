@@ -37,8 +37,7 @@ export default function LiquidityCase() {
         <p className={styles.eyebrow}>Northstar Bank · Treasury briefing</p>
         <h1 id="case-title">Before the funding meeting</h1>
         <p>Northstar told the CFO it might fall short of cash in a month of stress. A revised file has arrived. As the independent-risk reviewer, decide whether to change the briefing before the CFO lines up extra funding.</p>
-        <a className={styles.action} href="#correction-brief">Make the briefing call</a>{' '}
-        <a className={styles.textLink} href="#payments-desk">Go to the payments desk</a>
+        <a className={styles.action} href="#correction-brief">Make the briefing call</a>
         <p className={styles.provenance}>All financial data is synthetic. You can replay every choice.</p>
       </div>
       <figure className={styles.brief}>
@@ -48,6 +47,11 @@ export default function LiquidityCase() {
       </figure>
     </section>
     <CorrectionBrief />
+    <section className={styles.extension} aria-labelledby="extensions-title">
+      <p className={styles.eyebrow}>Optional exercises</p>
+      <h2 id="extensions-title">Explore other Northstar decisions</h2>
+      <details>
+        <summary>Open the USD payment replay</summary>
     <section id="payments-desk" className={styles.section} aria-labelledby="desk-title">
       <div className={styles.intro}>
         <p className={styles.eyebrow}>Payments desk · US dollars</p>
@@ -59,11 +63,13 @@ export default function LiquidityCase() {
         {selection.batch && <p><Link className={styles.textLink} href={deskInspector}>Trace this payment plan in the technical guide</Link></p>}
       </div>
     </section>
+      </details>
+      <details><summary>Open the liquidity worksheet and sponsor model</summary>
     <section className={styles.section} aria-labelledby="scenario-title">
       <div className={styles.intro}>
         <p className={styles.eyebrow}>Independent risk · Euros</p>
         <h2 id="scenario-title">What is behind Northstar’s liquidity alert?</h2>
-        <p>The funding meeting has a second question. The bank monitors the liquid assets it can draw on during 30 days of stress. Treasury reported €92m against €100m of expected net cash outflows. That triggered alert {issue.id}.</p>
+        <p>This is a separate sensitivity exercise; it does not change the source records in the CFO briefing. The bank monitors the liquid assets it can draw on during 30 days of stress. Treasury reported €92m against €100m of expected net cash outflows. That triggered alert {issue.id}.</p>
         <p>The twin retains the reported reading. You can change the outflow assumption on the worksheet and see how much of the concern depends on that estimate.</p>
       </div>
       <div className={styles.scenario}>
@@ -159,6 +165,8 @@ export default function LiquidityCase() {
           'At these assumptions the annual capacity value less first-year cost is ' + euros.format(capacity - yearCost) + '. Compare the pilot with the checklist and check that reviewers catch every unsupported assumption before a funding decision.'}</p>}
       </div>
       </div>
+    </section>
+      </details>
     </section>
     <section className={styles.technical} aria-labelledby="technical-title">
       <div><p className={styles.eyebrow}>Technical guide</p>

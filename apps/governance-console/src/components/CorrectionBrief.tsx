@@ -93,6 +93,10 @@ export default function CorrectionBrief() {
         <p><b>{recommendation.title}.</b> {recommendation.next}</p>
         <details className={styles.sourceDisclosure}><summary>Review the Treasury records</summary>{sourceRows}</details>
         <p>Next owner: <b>{recommendation.owner}</b></p>
+        <details className={styles.sourceDisclosure}>
+          <summary>What would make a pilot worthwhile?</summary>
+          <p>Independent risk and Treasury compare this note with a versioned worksheet in a shadow review of the same cases. Measure unsupported updates, lost meeting history, and time to an accepted brief, including setup, training, and rework. Keep the worksheet if it is as reliable and less work. No pilot results are available.</p>
+        </details>
         <div className={styles.briefButtons}>
           <button type="button" className={styles.correctionPrimary} onClick={download}>Download draft brief</button>
           <button type="button" className={styles.correctionSecondary} onClick={() => { reset(); requestAnimationFrame(() => openButton.current?.focus()); }}>Try this packet again</button>

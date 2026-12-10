@@ -19,6 +19,7 @@ try {
       if (u.origin !== origin.origin || r.method() !== 'GET' || /\/api(?:\/|$)/.test(u.pathname)) unexpectedRequests.push(r.url());
     });
     await page.goto(entry);
+    assert.equal(await page.getByRole('heading', { name: 'Who gets paid on time?' }).isVisible(), false);
     await page.getByRole('link', { name: 'Make the briefing call' }).press('Enter', { timeout: 5000 });
     const exercise = page.getByRole('region', { name: 'The CFO’s follow-up' });
     assert.equal(await exercise.getByText('Recommended brief', { exact: true }).count(), 0);
@@ -44,6 +45,11 @@ try {
     assert.match(note, /10:00 UTC.*92%.*OUT-14-v1/);
     assert.match(note, /10:10 UTC.*100%.*OUT-14-v2/);
     assert.match(note, /Not a funding instruction/);
+    const pilot = outcome.getByText('What would make a pilot worthwhile?', { exact: true });
+    await pilot.click();
+    assert.match(await outcome.innerText(), /versioned worksheet/i);
+    await page.getByText('Open the USD payment replay', { exact: true }).click();
+    assert.equal(await page.getByRole('heading', { name: 'Who gets paid on time?' }).isVisible(), true);
     await exercise.getByLabel('Treasury packet').selectOption('conflict');
     assert.equal(await outcome.count(), 0);
     await exercise.getByRole('button', { name: 'Open Treasury packet' }).click();
@@ -67,6 +73,8 @@ try {
     assert.equal(await outcome.count(), 0);
     await page.getByRole('link', { name: 'Technical guide', exact: true }).click();
     await page.waitForURL(url => url.pathname === `${origin.pathname}workspace/`);
+    await page.goto(`${entry}#payments-desk`);
+    await page.getByRole('heading', { name: 'Who gets paid on time?' }).waitFor({ timeout: 3000 });
     assert.deepEqual(errors, []);
     assert.deepEqual(unexpectedRequests, []);
     await page.close();
