@@ -6,6 +6,7 @@ import { liquidityHandoff, schedules } from '../lib/liquidity-handoff';
 import { options, queryFor, type Sponsor } from '../lib/northstar-case';
 import { useNorthstarCase } from './useNorthstarCase';
 import IntradayReplay from './IntradayReplay';
+import CorrectionBrief from './CorrectionBrief';
 import styles from './LiquidityCase.module.css';
 
 const issue = issues.find((item) => item.id === 'GOV-1042')!;
@@ -35,21 +36,23 @@ export default function LiquidityCase() {
       <div>
         <p className={styles.eyebrow}>Northstar Bank · Treasury briefing</p>
         <h1 id="case-title">Before the funding meeting</h1>
-        <p>Northstar moves money for customers and settles trades for investors. Each morning, Treasury sets cash aside for payments due that day. Independent risk looks further ahead, asking whether the bank could cover a month of withdrawals under stress.</p>
-        <p>Today, the payments desk is relying on a transfer that has yet to arrive. The meeting pack also quotes a liquidity figure without saying whether its inputs describe the same day. A late payment leaves someone waiting for cash. An unexplained alert leaves the funding lead deciding whether to raise money on a figure the team still needs to check.</p>
+        <p>Northstar told the CFO it might fall short of cash in a month of stress. A revised file has arrived. As the independent-risk reviewer, decide whether to change the briefing before the CFO lines up extra funding.</p>
+        <a className={styles.action} href="#correction-brief">Make the briefing call</a>
         <p className={styles.provenance}>All financial data is synthetic. You can replay every choice.</p>
       </div>
       <figure className={styles.brief}>
-        <figcaption>How the financial digital twin helps</figcaption>
-        <p className={styles.definition}>The twin keeps the latest version of the liquidity figures Northstar reports. Each alert preserves the reading that triggered it.</p>
-        <dl>
-          <div><dt>Capture the position <small>Treasury</small></dt><dd>Keep the reported assets, outflows and coverage ratio together as the bank’s figures change.</dd></div>
-          <div><dt>Flag the observation <small>Monitoring</small></dt><dd>When the reported ratio falls below the rule’s threshold, an alert identifies the bank, the reading and the rule.</dd></div>
-          <div><dt>Carry the review forward <small>Independent risk</small></dt><dd>Open the alert’s audit record, challenge the figures against Treasury’s sources and leave a note the next reviewer can revisit.</dd></div>
-        </dl>
+        <figcaption>From the CFO · 10:10 UTC</figcaption>
+        <p className={styles.definition}>“Treasury sent a new file. Can we use it to update the brief? Show me what we knew at 10:00 and what changed.”</p>
+        <p className={styles.definition}>Read the packet, make the call, then see the briefing note you would hand back.</p>
       </figure>
     </section>
-    <section className={styles.section} aria-labelledby="desk-title">
+    <CorrectionBrief />
+    <section className={styles.extension} aria-labelledby="extensions-title">
+      <p className={styles.eyebrow}>Optional exercises</p>
+      <h2 id="extensions-title">Explore other Northstar decisions</h2>
+      <details>
+        <summary>Open the USD payment replay</summary>
+    <section id="payments-desk" className={styles.section} aria-labelledby="desk-title">
       <div className={styles.intro}>
         <p className={styles.eyebrow}>Payments desk · US dollars</p>
         <h2 id="desk-title">Who gets paid on time?</h2>
@@ -60,11 +63,13 @@ export default function LiquidityCase() {
         {selection.batch && <p><Link className={styles.textLink} href={deskInspector}>Trace this payment plan in the technical guide</Link></p>}
       </div>
     </section>
+      </details>
+      <details><summary>Open the liquidity worksheet and sponsor model</summary>
     <section className={styles.section} aria-labelledby="scenario-title">
       <div className={styles.intro}>
         <p className={styles.eyebrow}>Independent risk · Euros</p>
         <h2 id="scenario-title">What is behind Northstar’s liquidity alert?</h2>
-        <p>The funding meeting has a second question. The bank monitors the liquid assets it can draw on during 30 days of stress. Treasury reported €92m against €100m of expected net cash outflows. That triggered alert {issue.id}.</p>
+        <p>This is a separate sensitivity exercise; it does not change the source records in the CFO briefing. The bank monitors the liquid assets it can draw on during 30 days of stress. Treasury reported €92m against €100m of expected net cash outflows. That triggered alert {issue.id}.</p>
         <p>The twin retains the reported reading. You can change the outflow assumption on the worksheet and see how much of the concern depends on that estimate.</p>
       </div>
       <div className={styles.scenario}>
@@ -160,6 +165,8 @@ export default function LiquidityCase() {
           'At these assumptions the annual capacity value less first-year cost is ' + euros.format(capacity - yearCost) + '. Compare the pilot with the checklist and check that reviewers catch every unsupported assumption before a funding decision.'}</p>}
       </div>
       </div>
+    </section>
+      </details>
     </section>
     <section className={styles.technical} aria-labelledby="technical-title">
       <div><p className={styles.eyebrow}>Technical guide</p>

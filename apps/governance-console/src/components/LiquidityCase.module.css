@@ -92,3 +92,39 @@
 .sponsor select { max-width: 26rem; padding: .55rem; color: #18273f; background: white; border: 1px solid #727f91; border-radius: .25rem; }
 
 .case button[aria-pressed] { transition-property: border-color; }
+
+.correction { display: grid; gap: .55rem; }
+.correction h3 { font: 600 1.35rem/1.25 Georgia, serif; margin-top: .5rem; }
+.correction .original { margin: .45rem 0; }
+.progress { display: flex; flex-wrap: wrap; gap: .45rem .8rem; padding: 0 0 .6rem; margin: 0; list-style: none; border-bottom: 1px solid #c8d1df; }
+.progress li { display: flex; gap: .35rem; align-items: center; font-size: .9rem; }
+.progress li[aria-current="step"] { color: #784027; font-weight: 700; }
+.progress span { border: 1px solid currentColor; min-width: 1.45rem; text-align: center; border-radius: 50%; }
+.correctionPrimary, .correctionSecondary { min-height: 44px; padding: .55rem .8rem; text-align: left; border-radius: .3rem; border: 1px solid #192e4f; justify-self: start; }
+.correctionPrimary { background: #192e4f; color: white; font-weight: 650; }
+.correctionSecondary { background: white; color: #192e4f; }
+.correctionRecords { margin: .5rem 0; padding: 0; list-style: none; border-block: 1px solid #c8d1df; }
+.correctionRecords li { display: grid; gap: .15rem; padding: .65rem 0; }
+.correctionRecords li + li { border-top: 1px solid #c8d1df; }
+.correctionRecords span { font-size: .92rem; }
+.answers { display: grid; gap: .35rem; }
+.answers label { min-height: 44px; padding: .55rem .65rem; display: flex; gap: .5rem; align-items: center; border: 1px solid #7d8a9e; background: white; color: #18273f; border-radius: .25rem; cursor: pointer; }
+.answers input { flex: none; accent-color: #834b2d; }
+.answers label:has(:checked) { border-color: #834b2d; background: #fbf2eb; }
+.briefOutput { background: white; border: 1px solid #b3c1d4; padding: clamp(.8rem, 2vw, 1.2rem); }
+.briefCompare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .65rem; margin-block: .8rem; }
+.briefCompare div { background: #eef2f8; padding: .65rem; }
+.briefCompare dt { font-size: .9rem; }
+.briefCompare dd { font: 600 1.5rem/1.2 Georgia, serif; margin: .35rem 0; }
+.briefButtons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+.sourceDisclosure { margin-block: .65rem; }
+.sourceDisclosure summary { cursor: pointer; color: #784027; text-decoration: underline; text-underline-offset: .2em; }
+
+.briefCompare .briefSource { font: inherit; font-size: .85rem; margin: 0; }
+
+.extension { padding: 1.25rem max(5vw, calc((100vw - 1120px) / 2)); }
+.extension h2 { font: 550 1.6rem/1.2 Georgia, serif; margin: .4rem 0 .7rem; }
+.extension > details { border-top: 1px solid #c8d1df; }
+.extension > details > summary { cursor: pointer; font-weight: 650; padding: .75rem 0; min-height: 44px; }
+.extension > details > .section { padding-inline: 0; }

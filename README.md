@@ -4,13 +4,15 @@ A transfer Northstar counted on has yet to arrive. Treasury must decide when to 
 
 The financial digital twin keeps the bank’s reported position and the reading that triggered an alert. The synthetic case lets Treasury replay a release instruction against each payment deadline. A risk reviewer can follow the alert back to its source assumptions and leave a handoff the next reviewer can explain.
 
-**[Take the payments desk before the funding meeting](https://safetymp.github.io/Financial-Digital-Twin-Compliance/)** · **[Trace the payment and liquidity evidence](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/)** · [Run the connected workspace](docs/governance-integration.md) · [Documentation](docs/README.md) · [Roadmap](ROADMAP.md)
+**[Make the briefing call after Treasury’s correction](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief)** · [Replay the payments desk](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#payments-desk) · **[Trace the payment and liquidity evidence](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/)** · [Run the connected workspace](docs/governance-integration.md) · [Documentation](docs/README.md) · [Roadmap](ROADMAP.md)
 
 [![Governance integration](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/governance-integration.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/governance-integration.yml)
 [![Pages demo](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/governance-pages.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/governance-pages.yml)
 [![CI](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/codeql.yml)
 [![License](https://img.shields.io/github/license/SafetyMP/Financial-Digital-Twin-Compliance)](LICENSE)
+
+The [CFO briefing exercise](docs/LIQUIDITY-CORRECTION-REVIEW.md) lets a reviewer compare what was available at the meeting with a later correction, decide what to brief, and take away a synthetic note. It never replaces the original alert or authorizes funding.
 
 ## Who this is for
 
