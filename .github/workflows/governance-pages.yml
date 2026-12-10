@@ -9,6 +9,7 @@ on:
       - '.github/workflows/governance-pages.yml'
       - 'llms.txt'
       - 'scripts/check-governance-discovery.mjs'
+      - 'scripts/check-liquidity-correction-demo.mjs'
   pull_request:
     paths:
       - 'apps/governance-console/**'
@@ -16,6 +17,7 @@ on:
       - '.github/workflows/governance-pages.yml'
       - 'llms.txt'
       - 'scripts/check-governance-discovery.mjs'
+      - 'scripts/check-liquidity-correction-demo.mjs'
   workflow_dispatch:
 
 permissions: {}
@@ -51,6 +53,20 @@ jobs:
         run: npm test
       - name: Export static site
         run: npm run build
+      - name: Exercise the briefing workflow on the Pages subpath
+        working-directory: .
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+          site="$(mktemp -d)"
+          mkdir "$site/Financial-Digital-Twin-Compliance"
+          cp -R apps/governance-console/out/. "$site/Financial-Digital-Twin-Compliance/"
+          python3 -m http.server 18757 --bind 127.0.0.1 --directory "$site" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          url=http://127.0.0.1:18757/Financial-Digital-Twin-Compliance/
+          curl --fail --retry 5 --retry-connrefused --silent --show-error "$url" > /dev/null
+          node scripts/check-liquidity-correction-demo.mjs "$url"
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

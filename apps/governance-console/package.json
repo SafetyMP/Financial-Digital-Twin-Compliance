@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "check:replay": "node --experimental-strip-types formal/check-replay.mjs",
-    "prebuild": "npm run check:replay && node scripts/prepare-discovery.mjs",
+    "check:correction": "lean -DwarningAsError=true --run formal/LiquidityCorrection.lean",
+    "prebuild": "npm run check:replay && npm run check:correction && node scripts/prepare-discovery.mjs",
     "build": "next build && npm run check:discovery",
     "check:discovery": "node ../../scripts/check-governance-discovery.mjs",
     "test": "node --experimental-strip-types --test src/lib/*.test.ts"
