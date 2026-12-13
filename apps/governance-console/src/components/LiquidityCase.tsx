@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { issues, scenarioImpact } from '../lib/demo';
 import { liquidityHandoff, schedules } from '../lib/liquidity-handoff';
+import { openingRecords } from '../lib/northstar-correction-packets';
 import { options, queryFor, type Sponsor } from '../lib/northstar-case';
 import { useNorthstarCase } from './useNorthstarCase';
 import IntradayReplay from './IntradayReplay';
@@ -32,18 +33,22 @@ export default function LiquidityCase() {
     <header className={styles.mast}>
       <strong>Financial Digital Twin</strong><Link href={inspector}>Technical guide</Link>
     </header>
-    <section className={styles.lead} aria-labelledby="case-title">
+    <section className={styles.lead} aria-labelledby="case-title" data-case-opening="finance">
       <div>
         <p className={styles.eyebrow}>Northstar Bank · Treasury briefing</p>
         <h1 id="case-title">Before the funding meeting</h1>
-        <p>Northstar told the CFO it might fall short of cash in a month of stress. A revised file has arrived. As the independent-risk reviewer, decide whether to change the briefing before the CFO lines up extra funding.</p>
+        <p>You’re Northstar’s independent risk reviewer. A projected <strong>€{openingRecords[1].amount - openingRecords[0].amount} million shortfall</strong> triggered an alert. Now Treasury has sent another file. The chief financial officer (CFO) needs to decide whether to borrow.</p>
+        <p>Unnecessary borrowing costs money. Missing a real gap could delay payments. Check which figures the CFO can use.</p>
         <a className={styles.action} href="#correction-brief">Make the briefing call</a>
         <p className={styles.provenance}>All financial data is synthetic. You can replay every choice.</p>
       </div>
       <figure className={styles.brief}>
-        <figcaption>From the CFO · 10:10 UTC</figcaption>
-        <p className={styles.definition}>“Treasury sent a new file. Can we use it to update the brief? Show me what we knew at 10:00 and what changed.”</p>
-        <p className={styles.definition}>Read the packet, make the call, then see the briefing note you would hand back.</p>
+        <figcaption>10:00 UTC · Funding brief</figcaption>
+        <dl>
+          <div><dt>€{openingRecords[0].amount} million</dt><dd>Assets the bank can turn into cash</dd></div>
+          <div><dt>€{openingRecords[1].amount} million</dt><dd>Projected net outflows over 30 days of stress</dd></div>
+        </dl>
+        <p className={styles.definition}><strong>10:10 UTC · From the CFO</strong><br/>“What changed since 10:00? Show me the records behind your recommendation.”</p>
       </figure>
     </section>
     <CorrectionBrief />
@@ -56,7 +61,8 @@ export default function LiquidityCase() {
       <div className={styles.intro}>
         <p className={styles.eyebrow}>Payments desk · US dollars</p>
         <h2 id="desk-title">Who gets paid on time?</h2>
-        <p>The customer payment file is ready early. A clearinghouse will soon collect cash to cover Northstar’s open trades. Both need dollars from the same account. Rehearse a release instruction in the browser model. It records when each payment settles so you can explain the outcome to the funding lead.</p>
+        <p>You run Northstar’s payments desk. Customers are waiting for $30 million, and the clearinghouse needs $40 million by 09:30 from the same account. Which deadline could you miss by paying customers early?</p>
+        <p className={styles.provenance}>Choose a release time and compare the settlement records. This separate fictional exercise moves no money.</p>
       </div>
       <div className={styles.desk}>
         <IntradayReplay selection={selection} update={update} />
