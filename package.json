@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "gifenc": "^1.0.3",
-    "playwright": "^1.60.0",
+    "playwright": "^1.65.2",
     "pngjs": "^7.0.0"
   },
   "description": "Financial Digital Twin governance workspace for reviewing financial issues, audit evidence, and persisted review history.",
