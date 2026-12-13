@@ -125,7 +125,9 @@ export async function saveReview(id: string, status: Review['status'], note: str
   if (!object(raw) || typeof raw.replayed !== 'boolean') throw new Error('The server returned an invalid review receipt. Refresh before trying again.');
   const alert = normalizeAlert(raw.alert);
   if (alert.id !== id) throw new Error('The review receipt belongs to a different issue.');
-  return { review: normalizeReview(raw.review, id), alert, replayed: raw.replayed };
+  const review = normalizeReview(raw.review, id);
+  if (review.note !== note || review.status !== status) throw new Error('The returned review differs from this submission.');
+  return { review, alert, replayed: raw.replayed };
 }
 
 export function normalizeEvidence(raw: unknown): EvidenceResult {

@@ -1,0 +1,30 @@
+.record {
+  display: grid; gap: .55rem; border-top: 3px solid #9c5830; margin-top: .8rem;
+  padding: .9rem; background: #f4f7fb; color: #172b47; line-height: 1.5;
+  font-size: .92rem; min-width: 0; overflow-wrap: anywhere;
+}
+.record > strong { font: 600 1.3rem/1.25 Georgia, serif; }
+.record .caption, .record .notice { color: #495d79; font-size: .85rem; }
+.record .caption { font-weight: 650; }
+.entries { display: grid; gap: .5rem; margin-block: .3rem; }
+.entries div { display: grid; border-left: 2px solid #657e9e; padding-left: .7rem; }
+.record summary { cursor: pointer; color: #214c82; text-decoration: underline; padding-block: .5rem; }
+.record ul { list-style: none; padding: 0; margin: 0; }
+.record li { padding: .5rem 0; border-top: 1px solid #c4cedc; }
+.record li span { display: block; }
+.record button {
+  justify-self: start; color: white; background: #192e4f; border-radius: .3rem;
+  min-height: 44px; padding: .55rem .8rem; border: 1px solid #192e4f; font-weight: 650;
+}
+.editor { min-width: 0; }
+.editor fieldset { padding: 0; border: 0; margin: 1rem 0; min-width: 0; }
+.editor legend { color: #233954; font-weight: 650; padding: 0; overflow-wrap: anywhere; }
+.editor label { font-size: .85rem; display: grid; margin-block: .55rem; gap: .2rem; }
+.editor input, .editor select {
+  min-width: 0; width: 100%; font-size: .95rem; color: #172b47;
+  padding: .5rem; border: 1px solid #77889e; border-radius: .25rem;
+}
+.editor .toggle { display: flex; gap: .5rem; align-items: center; }
+.editor .toggle input { width: auto; }
+.editor p[role=alert] { color: #902317; }
+.editor button { margin: .3rem 0; white-space: normal; }

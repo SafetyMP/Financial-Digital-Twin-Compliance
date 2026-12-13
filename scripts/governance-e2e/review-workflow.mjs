@@ -1,3 +1,4 @@
+import { submitComparison, checkComparison } from './treasury.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -155,6 +156,16 @@ try {
   await page.reload();
   await page.locator('.issue-row').filter({ hasText: ids[0] }).waitFor();
   await page.screenshot({ path: `${output}/connected-workspace.png`, fullPage: true });
+  await submitComparison(page, ids[0]);
+  const handoffs = await api(`${backend}/api/v1/alerts/${ids[0]}/reviews`, { headers });
+  assert.equal(handoffs.length, 3);
+  const handoff = handoffs.find(row => row.note.includes('treasury-review-v1'));
+  assert.equal(handoff.reviewedBy, 'governance-e2e');
+  assert.equal(JSON.parse(handoff.note).alert.id, ids[0]);
+  await page.reload();
+  await page.locator('.issue-row').filter({ hasText: ids[0] }).waitFor();
+  await checkComparison(page);
+  results.passed.push('Treasury handoff persists as a reviewer note and replays the unchanged amount with a new source');
   compose('stop', 'alert-service');
   serviceStopped = true;
   await page.reload();

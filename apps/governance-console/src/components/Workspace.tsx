@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { TreasuryEditor, ReviewNote } from './TreasuryHandoff';
 import { issues as demoIssues, filterIssues, summarize, validateReviews, scenarioImpact, type Review, type Issue } from '../lib/demo';
 
 import { fetchWorkspace, fetchEvidence, fetchReviews, saveReview, verifyLedger } from '../lib/connected';
@@ -36,6 +37,7 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
   const [severity, setSeverity] = useState<'All'|'Critical'|'Warning'>('All');
   const [status, setStatus] = useState<'All'|'Open'|'Acknowledged'|'Escalated'>('All');
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [editingTreasury, setEditingTreasury] = useState('');
   const [note, setNote] = useState('');
   const [notice, setNotice] = useState('');
   const [guide, setGuide] = useState(false);
@@ -88,6 +90,9 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
   ).sort((a,b) => Number(b.severity === 'Critical') - Number(a.severity === 'Critical') || Date.parse(b.detectedAt) - Date.parse(a.detectedAt)) : filterIssues(issues, query, severity, status, reviews);
   const emptyIssue: Issue = { id:'',title:'No issue selected',entity:'',entityType:'',severity:'Unknown',rule:'',category:'Other',observed:'',threshold:'',summary:'',impact:'',owner:'',detectedAt:'',evidence:[] };
   const active = (view === 'Overview' && filtered.length ? (filtered.find(i => i.id === selected) || filtered[0]) : issues.find(i => i.id === selected) || issues[0]) || emptyIssue;
+  const treasuryKey = connected && active.rule === 'BASEL-M001' && active.entity !== 'Entity not provided'
+    ? JSON.stringify([active.id, active.entity, active.rule, active.observed, active.evidenceRef]) : '';
+  useEffect(() => { setEditingTreasury(''); }, [treasuryKey, tab, view]);
   const currentReview = reviews.find(r => r.issueId === active.id);
   useEffect(() => { setNote(''); setSaveError(''); setVerification(null); setVerifyError(''); setVerifying(false); verifyGeneration.current++; }, [active.id]);
   useEffect(() => {
@@ -102,22 +107,22 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
   const scenario = scenarioImpact(category, adjustment);
   function selectIssue(id: string) { setSelected(id); setTab('Summary'); setNote(''); setNotice(''); if (window.innerWidth < 1100) setTimeout(() => { detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); detailRef.current?.focus({ preventScroll: true }); }, 0); }
   function persist(next: Review[], message: string) { setReviews(next); try { localStorage.setItem(storageKey, JSON.stringify(next)); setNotice(message); } catch { setNotice(`${message} Storage is unavailable; this change lasts only until you leave the page.`); } }
-  async function recordReview(nextStatus: Review['status']) {
+  async function recordReview(nextStatus: Review['status'], reviewNote = note.trim()) {
     if (!active.id || saving || loading || loadError) return;
     if (!connected) {
       const record: Review = { issueId: active.id, status: nextStatus, note: note.trim(), at: new Date().toISOString() };
       persist([record, ...reviews.filter(r => r.issueId !== active.id)], `${active.entity}: ${nextStatus.toLowerCase()} in this browser. The underlying issue remains unresolved.`); setNote(''); return;
     }
     const issueId = active.id;
-    const fingerprint = JSON.stringify([issueId,nextStatus,note.trim()]);
+    const fingerprint = JSON.stringify([issueId,nextStatus,reviewNote]);
     if (pendingRequest.current?.fingerprint !== fingerprint) pendingRequest.current = { fingerprint, requestId: crypto.randomUUID() };
     setSaving(true); setSaveError('');
     try {
-      const result = await saveReview(issueId,nextStatus,note.trim(),pendingRequest.current.requestId);
+      const result = await saveReview(issueId,nextStatus,reviewNote,pendingRequest.current.requestId);
       setBackendIssues(previous => previous.map(i => i.id === issueId ? result.alert : i));
       setReviews(previous => [result.review,...previous.filter(r => r.reviewId !== result.review.reviewId)].sort((a,b)=>Date.parse(b.at) - Date.parse(a.at)));
       setNotice(`Review saved by the alert service as ${result.review.reviewedBy}. The issue remains unresolved; no team notification was sent.`);
-      setNote(''); pendingRequest.current = null;
+      setNote(''); setEditingTreasury(''); pendingRequest.current = null;
       try { const history = await fetchReviews(issueId); setReviews(previous => [...history,...previous.filter(r=>r.issueId!==issueId)].sort((a,b)=>Date.parse(b.at) - Date.parse(a.at))); }
       catch { setNotice('The review was saved. Refresh to reload the full review history.'); }
     } catch (error) { setSaveError(`${error instanceof Error ? error.message : 'The service did not confirm this review.'} Refresh to check its state, or retry the same action; retries reuse the request ID.`); }
@@ -188,13 +193,20 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
                 </>}
                 {tab === 'Review' && <>
                   <h3>{currentReview ? 'Review recorded' : 'Record your review'}</h3><p>Acknowledge that you have reviewed this issue, or flag it for follow-up. This does not resolve the issue or approve an exception.</p>
-                  {currentReview && <div className="saved-review"><Badge value={currentReview.status}/><p>{currentReview.note || 'No note added.'}</p><small>{new Date(currentReview.at).toLocaleString()}{connected && ` · ${currentReview.reviewedBy || 'Reviewer not recorded'}`}</small><p>{connected ? 'Persisted by the alert service. Full records are in Review history.' : 'Saved locally. No team notification was sent.'}</p></div>}
+                  {currentReview && <div className="saved-review"><Badge value={currentReview.status}/><ReviewNote issue={connected ? active : undefined} note={currentReview.note} empty="No note added."/><small>{new Date(currentReview.at).toLocaleString()}{connected && ` · ${currentReview.reviewedBy || 'Reviewer not recorded'}`}</small><p>{connected ? 'Persisted by the alert service. Full records are in Review history.' : 'Saved locally. No team notification was sent.'}</p></div>}
                   {(!currentReview || connected) && <>
                     {currentReview && connected && <h3 className="review-followup">Record a follow-up review</h3>}
+                    {treasuryKey && editingTreasury === treasuryKey ?
+                      <TreasuryEditor key={treasuryKey} issue={active} disabled={saving || loading || !!loadError}
+                        save={recordReview} cancel={() => { setEditingTreasury(''); setSaveError(''); }}/> :
+                    <>
+                    {treasuryKey && !note && <button type="button" className="button secondary full" disabled={saving || loading || !!loadError}
+                      onClick={() => { setEditingTreasury(treasuryKey); setSaveError(''); }}>Compare Treasury schedules</button>}
                     <label className="note-label" htmlFor="review-note">Review note <span>(optional)</span></label><textarea id="review-note" value={note} disabled={saving} maxLength={2000} onChange={e=>setNote(e.target.value)} placeholder={connected ? 'Document your assessment and follow-up.' : 'What should the next reviewer know? Use fictional details.'} rows={4}/>
                     <small className="input-help">{connected ? 'Saved to the alert service' : 'Saved on this device'} · {note.length}/2000 characters</small>
-                    {saveError && <div className="error-message" role="alert">{saveError}</div>}
                     <div className="review-actions"><button className="button primary" disabled={saving || loading || !!loadError} onClick={()=>void recordReview('Acknowledged')}><Icon name="check" size={16}/>{saving ? 'Saving…' : 'Acknowledge'}</button><button className="button secondary" disabled={saving || loading || !!loadError} onClick={()=>void recordReview('Escalated')}>Escalate</button></div>
+                    </>}
+                    {saveError && <div className="error-message" role="alert">{saveError}</div>}
                   </>}
                 </>}
               </div>
@@ -202,7 +214,7 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
             </section> : <section className="panel empty"><h2>No issue selected</h2><p>{issues.length ? "Clear your filters to choose an issue for review." : "Load an issue from the service to begin a review."}</p></section>}
           </div>
         </>}
-        {view === 'Review history' && <section className="panel history"><div className="section-heading"><div><h2>Recorded reviews</h2><p>{connected ? "Persisted review records for loaded issues. Underlying issues remain unresolved." : "Local review decisions. Underlying issues remain unresolved."}</p></div>{!connected && <button className="button secondary" onClick={()=>setReset(true)}>Reset demo</button>}</div>{reset && <div className="reset-box"><p>Clear all {reviews.length} saved reviews and notes from this browser?</p><button className="button primary" onClick={()=>{persist([], 'Demo reset. All issues are open again.');setReset(false);}}>Clear saved reviews</button><button className="button secondary" onClick={()=>setReset(false)}>Keep reviews</button></div>}{reviews.length === 0 ? <div className="empty"><Icon name="clock" size={36}/><h3>Your review history starts here</h3><p>{connected ? "Select an issue and record a review to build its service-backed history." : "Select an issue and record a review to build your local decision trail."}</p><button className="button primary" onClick={()=>setView('Overview')}>Go to review queue</button></div> : reviews.map(r=><article className="history-row" key={r.reviewId || r.issueId}><div><Badge value={r.status}/><h3>{issues.find(i=>i.id===r.issueId)?.title}</h3><p>{r.note || 'No review note added.'}</p><small>{new Date(r.at).toLocaleString()} · {r.issueId} · {connected ? (r.reviewedBy || "Service record") : "Browser only"}</small></div><button className="button secondary" onClick={()=>{setQuery('');setSeverity('All');setStatus('All');selectIssue(r.issueId);setTab('Review');setView('Overview');}}>Open issue <Icon name="arrow" size={16}/></button></article>)}</section>}
+        {view === 'Review history' && <section className="panel history"><div className="section-heading"><div><h2>Recorded reviews</h2><p>{connected ? "Persisted review records for loaded issues. Underlying issues remain unresolved." : "Local review decisions. Underlying issues remain unresolved."}</p></div>{!connected && <button className="button secondary" onClick={()=>setReset(true)}>Reset demo</button>}</div>{reset && <div className="reset-box"><p>Clear all {reviews.length} saved reviews and notes from this browser?</p><button className="button primary" onClick={()=>{persist([], 'Demo reset. All issues are open again.');setReset(false);}}>Clear saved reviews</button><button className="button secondary" onClick={()=>setReset(false)}>Keep reviews</button></div>}{reviews.length === 0 ? <div className="empty"><Icon name="clock" size={36}/><h3>Your review history starts here</h3><p>{connected ? "Select an issue and record a review to build its service-backed history." : "Select an issue and record a review to build your local decision trail."}</p><button className="button primary" onClick={()=>setView('Overview')}>Go to review queue</button></div> : reviews.map(r=><article className="history-row" key={r.reviewId || r.issueId}><div><Badge value={r.status}/><h3>{issues.find(i=>i.id===r.issueId)?.title}</h3><ReviewNote issue={connected ? issues.find(i => i.id === r.issueId) : undefined} note={r.note} empty="No review note added."/><small>{new Date(r.at).toLocaleString()} · {r.issueId} · {connected ? (r.reviewedBy || "Service record") : "Browser only"}</small></div><button className="button secondary" onClick={()=>{setQuery('');setSeverity('All');setStatus('All');selectIssue(r.issueId);setTab('Review');setView('Overview');}}>Open issue <Icon name="arrow" size={16}/></button></article>)}</section>}
         {view === 'Twin explorer' && active.id && <section className="panel explorer"><div className="section-heading"><div><h2>See the connected context</h2><p>{connected ? "Entity and monitoring signal from the selected alert. This is not a graph-service query." : "Illustrative relationships from the selected issue’s synthetic evidence."}</p></div><label>Selected issue<select aria-label="Twin issue" value={selected} onChange={e=>selectIssue(e.target.value)}>{issues.map(i=><option value={i.id} key={i.id}>{i.title} — {i.entity}</option>)}</select></label></div><div className="twin-diagram"><div className="twin-node institution-node"><Icon name="nodes" size={30}/><small>{active.entityType}</small><h3>{active.entity}</h3><span>{connected ? "Alert subject" : "Synthetic entity"}</span></div><div className="connector"><span>observed signal</span><div>→</div></div><div className="twin-node"><Icon name="sliders" size={30}/><small>{active.category}</small><h3>{active.observed}</h3><span>Threshold: {active.threshold}</span></div><div className="connector"><span>triggers review</span><div>→</div></div><div className="twin-node"><Badge value={active.severity}/><h3>{active.title}</h3><span>{active.rule}</span></div></div><div className="explorer-bottom"><p>{active.summary}</p><button className="button primary" onClick={()=>{setQuery('');setSeverity('All');setStatus('All');setView('Overview');setTab('Evidence');}}>Inspect this issue’s evidence <Icon name="arrow" size={16}/></button></div></section>}
         {view === 'Scenario lab' && !connected && <section className="panel scenario"><div className="section-heading"><div><h2>What changes if…</h2><p>Northstar baseline fixtures. A transparent sensitivity calculation; no policy is changed.</p></div><span className="badge open">Sandbox</span></div><div className="scenario-grid"><div><label className="note-label" htmlFor="scenario-type">Choose a signal</label><select id="scenario-type" value={category} onChange={e=>{setCategory(e.target.value as Issue['category']);setAdjustment(10);}}><option>Liquidity</option><option>Exposure</option><option>Payments</option></select><label className="range-label" htmlFor="adjustment">Change in {category === 'Liquidity' ? 'cash outflows' : category === 'Exposure' ? 'exposure notional' : 'payment volume'}<strong>{adjustment > 0 ? '+' : ''}{adjustment}%</strong></label><input id="adjustment" type="range" min="-50" max="50" step="5" value={adjustment} onChange={e=>setAdjustment(Number(e.target.value))}/><div className="range-endpoints"><span>−50%</span><span>No change</span><span>+50%</span></div><button className="text-button" onClick={()=>setAdjustment(0)}>Reset assumption</button><div className="formula"><h3>How this is calculated</h3><p>{scenario.explanation}</p></div></div><div className="scenario-result"><span className="eyebrow">ILLUSTRATIVE OUTCOME</span><div className="scenario-values"><div><span>Baseline</span><strong>{scenario.base.toLocaleString(undefined,{maximumFractionDigits:2})}<small>{scenario.unit}</small></strong></div><Icon name="arrow" size={24}/><div><span>Scenario</span><strong>{scenario.projected.toLocaleString(undefined,{maximumFractionDigits:2})}<small>{scenario.unit}</small></strong></div></div><div className={`outcome ${scenario.breached ? 'breached' : 'within'}`}><Icon name={scenario.breached ? 'alert' : 'check'}/><strong>{scenario.breached ? 'Monitoring threshold breached' : 'Within this illustrative threshold'}</strong></div><p>Threshold: {scenario.limit} {scenario.unit}. This result is a simplified sensitivity, not a forecast or a compliance determination.</p></div></div></section>}
         <footer className="workspace-footer"><span><Icon name="shield" size={14}/> Financial Digital Twin <i/> {connected ? "Connected governance" : "Governance demo"}</span><a href="https://github.com/SafetyMP/Financial-Digital-Twin-Compliance" target="_blank" rel="noreferrer">Explore the project ↗</a></footer>

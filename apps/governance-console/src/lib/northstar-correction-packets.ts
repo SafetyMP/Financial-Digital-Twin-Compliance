@@ -1,3 +1,4 @@
+import { treasuryReview } from './treasury-review.ts';
 import { compareLiquidityReviews, type LiquidityRecord } from './liquidity-correction.ts';
 
 const scope = { entity: 'Northstar Bank', currency: 'EUR', asOf: '2026-11-14', horizonDays: 30 } as const;
@@ -48,4 +49,12 @@ export function formatCorrectionBrief(packet: CorrectionPacket) {
     'Not a funding instruction, regulatory determination, or alert closure. Nothing was sent.',
     '',
   ].join('\n');
+}
+
+export function exerciseHandoff(packet: CorrectionPacket) {
+  return treasuryReview({ id: 'GOV-1042', entity: scope.entity, rule: 'BASEL-M001' }, {
+    asOf: scope.asOf, currency: scope.currency, meeting: meetingCutoff, followUp: reviewCutoff,
+    assets: openingRecords[0], original: openingRecords[1],
+    arrivals: correctionPackets[packet].records.map(row => ({ ...row, supersedes: row.supersedes! })),
+  }, 'exercise');
 }
