@@ -3,9 +3,15 @@
 
 name: digital-twin
 
+x-console-security: &console-security
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
 services:
   core-banking-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: core
       POSTGRES_PASSWORD: core
@@ -22,7 +28,7 @@ services:
       retries: 10
 
   state-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: state
       POSTGRES_PASSWORD: state
@@ -148,7 +154,7 @@ services:
       retries: 10
 
   alert-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: alert
       POSTGRES_PASSWORD: alert
@@ -189,7 +195,7 @@ services:
       start_period: 15s
 
   flink-jobmanager:
-    image: flink:1.20-java17@sha256:5a781c3a3bf694d4befba7709fbc192403a461c2d852fed533587a0970e03f5e
+    image: flink:1.20.5-java17@sha256:b5f45470f4fb459b074e9da0ffe6ccf1f6b653d99b315a7b74563ceb5c2df2b8
     ports:
       - "8082:8081"
       - "9249:9249"
@@ -212,7 +218,7 @@ services:
       start_period: 20s
 
   flink-taskmanager:
-    image: flink:1.20-java17@sha256:5a781c3a3bf694d4befba7709fbc192403a461c2d852fed533587a0970e03f5e
+    image: flink:1.20.5-java17@sha256:b5f45470f4fb459b074e9da0ffe6ccf1f6b653d99b315a7b74563ceb5c2df2b8
     depends_on:
       flink-jobmanager:
         condition: service_healthy
@@ -249,30 +255,32 @@ services:
       decision-service:
         condition: service_healthy
     environment:
-      CEP_VELOCITY_MAX_PER_HOUR: "50"
-      CEP_EXPOSURE_LIMIT_EUR: "10000000"
-      CEP_LCR_MINIMUM: "1.0"
-      CEP_DECISION_SERVICE_URL: http://decision-service:8092
-      FLINK_PARALLELISM: "1"
+      CEP_VELOCITY_MAX_PER_HOUR: ${CEP_VELOCITY_MAX_PER_HOUR:-50}
+      CEP_EXPOSURE_LIMIT_EUR: ${CEP_EXPOSURE_LIMIT_EUR:-10000000}
+      CEP_LCR_MINIMUM: ${CEP_LCR_MINIMUM:-1.0}
+      CEP_DECISION_SERVICE_URL: ${CEP_DECISION_SERVICE_URL:-http://decision-service:8092}
+      FLINK_PARALLELISM: ${FLINK_PARALLELISM:-1}
     entrypoint: ["/bin/bash", "-c"]
     command:
       - |
+        set -euo pipefail
         sleep 15
-        /opt/flink/bin/flink run -d -m flink-jobmanager:8081 -p ${FLINK_PARALLELISM:-1} \
+        /opt/flink/bin/flink run -d -m flink-jobmanager:8081 -p "$$FLINK_PARALLELISM" \
           -c com.digitaltwin.jobs.cep.ComplianceCepJob \
           /opt/flink/usrlib/compliance-cep.jar \
           --kafka kafka:9092 --redisHost redis --redisPort 6379 \
           --tenantId 00000000-0000-0000-0000-000000000001 \
-          --velocityMax ${CEP_VELOCITY_MAX_PER_HOUR:-50} \
-          --exposureLimit ${CEP_EXPOSURE_LIMIT_EUR:-10000000} \
-          --lcrMinimum ${CEP_LCR_MINIMUM:-1.0} \
-          --parallelism ${FLINK_PARALLELISM:-1} \
-          --decisionServiceUrl ${CEP_DECISION_SERVICE_URL:-http://decision-service:8092}
+          --velocityMax "$$CEP_VELOCITY_MAX_PER_HOUR" \
+          --exposureLimit "$$CEP_EXPOSURE_LIMIT_EUR" \
+          --lcrMinimum "$$CEP_LCR_MINIMUM" \
+          --parallelism "$$FLINK_PARALLELISM" \
+          --decisionServiceUrl "$$CEP_DECISION_SERVICE_URL"
         echo "Flink job submitted from GHCR image"
         sleep infinity
     restart: "no"
 
   alert-console:
+    <<: *console-security
     image: ${ALERT_CONSOLE_IMAGE:?Set ALERT_CONSOLE_IMAGE to a GHCR tag (see docs/deployment.md)}
     pull_policy: always
     depends_on:
@@ -308,7 +316,7 @@ services:
       start_period: 20s
 
   audit-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: audit
       POSTGRES_PASSWORD: audit
@@ -405,6 +413,7 @@ services:
       start_period: 15s
 
   audit-explorer:
+    <<: *console-security
     image: ${AUDIT_EXPLORER_IMAGE:?Set AUDIT_EXPLORER_IMAGE to a GHCR tag (see docs/deployment.md)}
     pull_policy: always
     depends_on:
@@ -416,7 +425,7 @@ services:
       AUDIT_SERVICE_URL: http://audit-service:8090
 
   neo4j:
-    image: neo4j:5-community
+    image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
     ports:
       - "127.0.0.1:7474:7474"
       - "127.0.0.1:7687:7687"
@@ -491,6 +500,7 @@ services:
       start_period: 20s
 
   graph-explorer:
+    <<: *console-security
     image: ${GRAPH_EXPLORER_IMAGE:?Set GRAPH_EXPLORER_IMAGE to a GHCR tag (see docs/deployment.md)}
     pull_policy: always
     depends_on:
@@ -502,6 +512,7 @@ services:
       GRAPH_SERVICE_URL: http://graph-service:8093
 
   simulation-console:
+    <<: *console-security
     image: ${SIMULATION_CONSOLE_IMAGE:?Set SIMULATION_CONSOLE_IMAGE to a GHCR tag (see docs/deployment.md)}
     pull_policy: always
     depends_on:

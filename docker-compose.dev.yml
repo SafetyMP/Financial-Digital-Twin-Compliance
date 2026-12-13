@@ -1,13 +1,19 @@
+x-console-security: &console-security
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
 services:
   core-banking-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: core
       POSTGRES_PASSWORD: core
       POSTGRES_DB: core_banking
     command: postgres -c wal_level=logical -c max_wal_senders=10 -c max_replication_slots=10
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - core_banking_data:/var/lib/postgresql/data
     healthcheck:
@@ -17,13 +23,13 @@ services:
       retries: 10
 
   state-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: state
       POSTGRES_PASSWORD: state
       POSTGRES_DB: twin_state
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - state_data:/var/lib/postgresql/data
     healthcheck:
@@ -35,7 +41,7 @@ services:
   kafka:
     image: apache/kafka:3.7.0@sha256:41c20d65b0a2180b9deca056d47540771752e69fe9225d5748dd65a25a9675d7
     ports:
-      - "9092:9092"
+      - "127.0.0.1:9092:9092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -62,7 +68,7 @@ services:
       kafka:
         condition: service_healthy
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     environment:
       SCHEMA_REGISTRY_HOST_NAME: schema-registry
       SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:9092
@@ -83,7 +89,7 @@ services:
       schema-registry:
         condition: service_healthy
     ports:
-      - "8083:8083"
+      - "127.0.0.1:8083:8083"
     environment:
       BOOTSTRAP_SERVERS: kafka:9092
       GROUP_ID: debezium
@@ -116,7 +122,7 @@ services:
       debezium:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       STATE_DB_URL: postgres://state:state@state-db:5432/twin_state?sslmode=disable
       KAFKA_BROKERS: kafka:9092
@@ -136,7 +142,7 @@ services:
   redis:
     image: redis:7-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99
     ports:
-      - "6380:6379"
+      - "127.0.0.1:6380:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -144,13 +150,13 @@ services:
       retries: 10
 
   alert-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: alert
       POSTGRES_PASSWORD: alert
       POSTGRES_DB: alerts
     ports:
-      - "5435:5432"
+      - "127.0.0.1:5435:5432"
     volumes:
       - alert_data:/var/lib/postgresql/data
     healthcheck:
@@ -169,7 +175,7 @@ services:
       kafka:
         condition: service_healthy
     ports:
-      - "8085:8085"
+      - "127.0.0.1:8085:8085"
     environment:
       ALERT_DB_URL: postgres://alert:alert@alert-db:5432/alerts?sslmode=disable
       KAFKA_BROKERS: kafka:9092
@@ -189,10 +195,10 @@ services:
       start_period: 15s
 
   flink-jobmanager:
-    image: flink:1.20-java17@sha256:5a781c3a3bf694d4befba7709fbc192403a461c2d852fed533587a0970e03f5e
+    image: flink:1.20.5-java17@sha256:b5f45470f4fb459b074e9da0ffe6ccf1f6b653d99b315a7b74563ceb5c2df2b8
     ports:
-      - "8082:8081"
-      - "9249:9249"
+      - "127.0.0.1:8082:8081"
+      - "127.0.0.1:9249:9249"
     command: jobmanager
     environment:
       - |
@@ -212,7 +218,7 @@ services:
       start_period: 20s
 
   flink-taskmanager:
-    image: flink:1.20-java17@sha256:5a781c3a3bf694d4befba7709fbc192403a461c2d852fed533587a0970e03f5e
+    image: flink:1.20.5-java17@sha256:b5f45470f4fb459b074e9da0ffe6ccf1f6b653d99b315a7b74563ceb5c2df2b8
     depends_on:
       flink-jobmanager:
         condition: service_healthy
@@ -260,14 +266,19 @@ services:
     entrypoint: ["/bin/bash", "-c"]
     command:
       - |
-        apt-get update -qq && apt-get install -y -qq curl jq >/dev/null
-        cd /workspace/jobs/compliance-cep && mvn -q package -DskipTests
-        cd /workspace && FLINK_JOBMANAGER_URL=http://flink-jobmanager:8081 ./scripts/submit-flink-job.sh
-        echo "Flink job submitter done; sleeping to keep container alive for logs"
+        set -euo pipefail
+        apt-get update -qq
+        apt-get install -y -qq curl jq >/dev/null
+        cd /workspace/jobs/compliance-cep
+        mvn -q package -DskipTests
+        cd /workspace
+        ./scripts/submit-flink-job.sh
+        echo "Flink job submitted. Keeping the container alive for logs."
         sleep infinity
     restart: "no"
 
   alert-console:
+    <<: *console-security
     build:
       context: .
       dockerfile: apps/alert-console/Dockerfile
@@ -275,7 +286,7 @@ services:
       alert-service:
         condition: service_healthy
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       ALERT_SERVICE_URL: http://alert-service:8085
       NEXT_PUBLIC_ALERT_CONSOLE_URL: http://localhost:3000
@@ -292,7 +303,7 @@ services:
     command:
       - --kafka.server=kafka:9092
     ports:
-      - "9308:9308"
+      - "127.0.0.1:9308:9308"
 
   prometheus:
     image: prom/prometheus:v2.52.0@sha256:5c435642ca4d8427ca26f4901c11114023004709037880cd7860d5b7176aa731
@@ -302,15 +313,15 @@ services:
       flink-jobmanager:
         condition: service_healthy
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
 
   immudb:
     image: codenotary/immudb@sha256:1053c2c254473670412b6f7257f61b6c09469b9b53b50c02bc7378ba775dc429
     ports:
-      - "3322:3322"
-      - "9497:9497"
+      - "127.0.0.1:3322:3322"
+      - "127.0.0.1:9497:9497"
     environment:
       IMMUDB_ADDRESS: 0.0.0.0
       IMMUDB_PORT: 3322
@@ -325,13 +336,13 @@ services:
       start_period: 20s
 
   audit-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: audit
       POSTGRES_PASSWORD: audit
       POSTGRES_DB: audit
     ports:
-      - "5436:5432"
+      - "127.0.0.1:5436:5432"
     volumes:
       - audit_data:/var/lib/postgresql/data
     healthcheck:
@@ -352,7 +363,7 @@ services:
       kafka:
         condition: service_healthy
     ports:
-      - "8090:8090"
+      - "127.0.0.1:8090:8090"
     environment:
       AUDIT_DB_URL: postgres://audit:audit@audit-db:5432/audit?sslmode=disable
       KAFKA_BROKERS: kafka:9092
@@ -383,7 +394,7 @@ services:
       kafka:
         condition: service_healthy
     ports:
-      - "8091:8091"
+      - "127.0.0.1:8091:8091"
     environment:
       KAFKA_BROKERS: kafka:9092
       CEDAR_SERVICE_HTTP_ADDR: ":8091"
@@ -409,7 +420,7 @@ services:
       kafka:
         condition: service_healthy
     ports:
-      - "8092:8092"
+      - "127.0.0.1:8092:8092"
     environment:
       KAFKA_BROKERS: kafka:9092
       DECISION_SERVICE_HTTP_ADDR: ":8092"
@@ -425,6 +436,7 @@ services:
       start_period: 15s
 
   audit-explorer:
+    <<: *console-security
     build:
       context: .
       dockerfile: apps/audit-explorer/Dockerfile
@@ -432,7 +444,7 @@ services:
       audit-service:
         condition: service_healthy
     ports:
-      - "3002:3000"
+      - "127.0.0.1:3002:3000"
     environment:
       AUDIT_SERVICE_URL: http://audit-service:8090
       NEXT_PUBLIC_ALERT_CONSOLE_URL: http://localhost:3000
@@ -442,10 +454,10 @@ services:
       NEXT_PUBLIC_REPORT_CONSOLE_URL: http://localhost:3005
 
   neo4j:
-    image: neo4j:5-community@sha256:4bae36aff76271e27fd6a6ed0835413f86a284cd179cfb1cb7d188f5f7533aca
+    image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
     ports:
-      - "7474:7474"
-      - "7687:7687"
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
     environment:
       NEO4J_AUTH: neo4j/changeme
     volumes:
@@ -469,7 +481,7 @@ services:
       state-service:
         condition: service_healthy
     ports:
-      - "8093:8093"
+      - "127.0.0.1:8093:8093"
     environment:
       NEO4J_URI: bolt://neo4j:7687
       NEO4J_USER: neo4j
@@ -502,7 +514,7 @@ services:
       decision-service:
         condition: service_healthy
     ports:
-      - "8094:8094"
+      - "127.0.0.1:8094:8094"
     environment:
       GRAPH_SERVICE_URL: http://graph-service:8093
       DECISION_SERVICE_URL: http://decision-service:8092
@@ -522,6 +534,7 @@ services:
       start_period: 20s
 
   graph-explorer:
+    <<: *console-security
     build:
       context: .
       dockerfile: apps/graph-explorer/Dockerfile
@@ -529,7 +542,7 @@ services:
       graph-service:
         condition: service_healthy
     ports:
-      - "3003:3000"
+      - "127.0.0.1:3003:3000"
     environment:
       GRAPH_SERVICE_URL: http://graph-service:8093
       NEXT_PUBLIC_ALERT_CONSOLE_URL: http://localhost:3000
@@ -539,6 +552,7 @@ services:
       NEXT_PUBLIC_REPORT_CONSOLE_URL: http://localhost:3005
 
   simulation-console:
+    <<: *console-security
     build:
       context: .
       dockerfile: apps/simulation-console/Dockerfile
@@ -546,7 +560,7 @@ services:
       simulation-service:
         condition: service_healthy
     ports:
-      - "3004:3000"
+      - "127.0.0.1:3004:3000"
     environment:
       SIMULATION_SERVICE_URL: http://simulation-service:8094
       NEXT_PUBLIC_ALERT_CONSOLE_URL: http://localhost:3000
@@ -560,8 +574,8 @@ services:
     image: pgsty/silo@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46
     command: server /data --console-address ":9001"
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     environment:
       MINIO_ROOT_USER: minio
       MINIO_ROOT_PASSWORD: minioadmin
@@ -569,13 +583,13 @@ services:
       - minio_data:/data
 
   reporting-db:
-    image: postgres:16
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: reporting
       POSTGRES_PASSWORD: reporting
       POSTGRES_DB: reporting
     ports:
-      - "5437:5432"
+      - "127.0.0.1:5437:5432"
     volumes:
       - reporting_data:/var/lib/postgresql/data
     healthcheck:
@@ -598,7 +612,7 @@ services:
       audit-service:
         condition: service_healthy
     ports:
-      - "8095:8095"
+      - "127.0.0.1:8095:8095"
     environment:
       REPORTING_DB_URL: postgres://reporting:reporting@reporting-db:5432/reporting?sslmode=disable
       STATE_SERVICE_URL: http://state-service:8080
@@ -624,6 +638,7 @@ services:
       start_period: 30s
 
   report-console:
+    <<: *console-security
     build:
       context: .
       dockerfile: apps/report-console/Dockerfile
@@ -631,7 +646,7 @@ services:
       reporting-service:
         condition: service_healthy
     ports:
-      - "3005:3000"
+      - "127.0.0.1:3005:3000"
     environment:
       REPORTING_SERVICE_URL: http://reporting-service:8095
       NEXT_PUBLIC_ALERT_CONSOLE_URL: http://localhost:3000
@@ -646,7 +661,7 @@ services:
       prometheus:
         condition: service_started
     ports:
-      - "3030:3000"
+      - "127.0.0.1:3030:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin

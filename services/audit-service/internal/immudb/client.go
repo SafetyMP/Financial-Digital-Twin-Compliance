@@ -48,22 +48,21 @@ type Client struct {
 	database string
 }
 
-func Connect(ctx context.Context, host string, port int, database, user, password string) (*Client, error) {
-	opts := client.DefaultOptions().
-		WithAddress(host).
-		WithPort(port)
+func newSessionClient(host string, port int, cacheDir string) client.ImmuClient {
+	opts := client.DefaultOptions().WithAddress(host).WithPort(port).WithDir(cacheDir)
+	return client.NewClient().WithOptions(opts)
+}
 
-	cli := client.NewClient()
-	cli.WithOptions(opts)
+func Connect(ctx context.Context, host string, port int, database, user, password, cacheDir string) (*Client, error) {
+	cli := newSessionClient(host, port, cacheDir)
 
 	if err := cli.OpenSession(ctx, []byte(user), []byte(password), database); err != nil {
 		_ = cli.CloseSession(ctx)
 		_ = cli.Disconnect()
-		if createErr := tryCreateDatabase(ctx, host, port, user, password, database); createErr != nil {
+		if createErr := tryCreateDatabase(ctx, host, port, user, password, database, cacheDir); createErr != nil {
 			return nil, fmt.Errorf("open session: %w (ensure db: %v)", err, createErr)
 		}
-		cli = client.NewClient()
-		cli.WithOptions(opts)
+		cli = newSessionClient(host, port, cacheDir)
 		if err := cli.OpenSession(ctx, []byte(user), []byte(password), database); err != nil {
 			_ = cli.CloseSession(ctx)
 			_ = cli.Disconnect()
@@ -74,10 +73,8 @@ func Connect(ctx context.Context, host string, port int, database, user, passwor
 	return &Client{cli: cli, session: cli, database: database}, nil
 }
 
-func tryCreateDatabase(ctx context.Context, host string, port int, user, password, database string) error {
-	opts := client.DefaultOptions().WithAddress(host).WithPort(port)
-	cli := client.NewClient()
-	cli.WithOptions(opts)
+func tryCreateDatabase(ctx context.Context, host string, port int, user, password, database, cacheDir string) error {
+	cli := newSessionClient(host, port, cacheDir)
 	defer cli.Disconnect()
 
 	if err := cli.OpenSession(ctx, []byte(user), []byte(password), "defaultdb"); err != nil {

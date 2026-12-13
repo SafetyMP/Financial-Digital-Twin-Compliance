@@ -5,10 +5,13 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/codenotary/immudb/pkg/api/schema"
 	"github.com/codenotary/immudb/pkg/client"
+	"github.com/codenotary/immudb/pkg/client/cache"
 	"github.com/digital-twin/platform/services/audit-service/internal/events"
 )
 
@@ -209,5 +212,26 @@ func TestAppendEntryRejectsABrokenLink(t *testing.T) {
 	}
 	if head.LastSequence != 2 || head.LastPayloadHash != "sha256:two" {
 		t.Fatalf("head = %+v", head)
+	}
+}
+
+func TestVerificationCacheUsesConfiguredDirectory(t *testing.T) {
+	cwd := t.TempDir()
+	t.Chdir(cwd)
+	dir := t.TempDir()
+	cli := newSessionClient("localhost", 3322, dir)
+	state := cache.NewFileCache(cli.GetOptions().Dir)
+	const server = "synthetic-server"
+	if err := state.Lock(server); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.Unlock(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, cache.STATE_FN+server)); err != nil {
+		t.Fatal(err)
+	}
+	if entries, err := os.ReadDir(cwd); err != nil || len(entries) != 0 {
+		t.Fatalf("unexpected files beside the application: %v, err = %v", entries, err)
 	}
 }

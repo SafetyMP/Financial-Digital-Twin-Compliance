@@ -85,7 +85,7 @@ docker compose -f docker-compose.dev.yml -f docker-compose.governance.yml \
   up -d --build governance-console alert-service
 ```
 
-The default Compose stack exposes development service ports and uses documented demo credentials. Keep it on a trusted development machine. A healthy HTTP endpoint does not by itself prove a Kafka consumer is assigned partitions; creating topics first is required.
+Development and demo ports bind to `127.0.0.1` on the Docker host, including the optional hardening services. Keep the documented demo credentials on a trusted development machine. For [remote development](deployment.md#remote-development), forward only the port you need. A healthy HTTP endpoint does not by itself prove a Kafka consumer is assigned partitions. Create the topics first.
 
 The smoke tests inject synthetic banking events. [The full CI workflow](../.github/workflows/ci.yml) is the reproducible sequence for prerequisites, Phase 1–4 smoke tests, UI proxies, and coverage gates. The [capability map](phase-journeys.md) locates individual tools and commands.
 

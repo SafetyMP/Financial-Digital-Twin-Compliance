@@ -83,7 +83,7 @@ echo "==> reporting validators"
 REPORTING_PY="services/reporting-service/.venv/bin/python"
 if [[ ! -x "$REPORTING_PY" ]]; then
   python3 -m venv services/reporting-service/.venv
-  services/reporting-service/.venv/bin/pip install -r services/reporting-service/requirements.txt
+  services/reporting-service/.venv/bin/pip install --require-hashes -r services/reporting-service/requirements.txt
 fi
 (
   cd services/reporting-service

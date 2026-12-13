@@ -2,7 +2,7 @@
 # No CDC/Flink execution is implied by this test; the real alert and audit services run.
 services:
   alert-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: alert
       POSTGRES_PASSWORD: alert
@@ -13,7 +13,7 @@ services:
       timeout: 3s
       retries: 30
   audit-db:
-    image: postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       POSTGRES_USER: audit
       POSTGRES_PASSWORD: audit
@@ -95,6 +95,10 @@ services:
       timeout: 5s
       retries: 30
   governance-console:
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     build:
       context: .
       dockerfile: apps/governance-live/Dockerfile
