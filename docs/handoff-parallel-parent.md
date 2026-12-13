@@ -4,7 +4,7 @@
 
 Use when **you orchestrate** child agents (worktrees, best-of-N, or in-session subagents). You stay on the **main repo root**.
 
-**Companion**: [handoff-worktree-agent.md](./handoff-worktree-agent.md) · [handoff-parallel-agent.md](./handoff-parallel-agent.md) · [handoff-verification-agent.md](./handoff-verification-agent.md)
+**Companion**: [handoff-worktree-agent.md](./handoff-worktree-agent.md) · [handoff-parallel-agent.md](handoffs/handoff-parallel-agent.md) · [handoff-verification-agent.md](./handoff-verification-agent.md)
 
 Cursor slash command: `/parallel-parent`
 

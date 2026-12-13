@@ -16,7 +16,7 @@ Gate before opening Phase 4 implementation work. Maps [roadmap.md § Phase 4](..
 - [x] GHCR images published for Phase 1–3 services ([docs/deployment.md](../deployment.md))
 - [x] [ADR-010](../adr/010-phase4-foundation-decisions.md) accepted (D21–D24)
 - [x] [phase4-implementation-spec.md](../phase4-implementation-spec.md) authored
-- [x] [handoff-phase4-agent.md](../handoff-phase4-agent.md) authored
+- [x] [handoff-phase4-agent.md](../handoffs/handoff-phase4-agent.md) authored
 
 ---
 

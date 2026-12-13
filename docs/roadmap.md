@@ -59,7 +59,7 @@ gantt
 **Dependencies**: Phase 0 complete  
 **Status**: Complete
 
-**Implementation handoff**: [phase1-implementation-spec.md](./phase1-implementation-spec.md) · [handoff-parallel-agent.md](./handoff-parallel-agent.md) · [AGENTS.md](../AGENTS.md) · [ADR-007](./adr/007-phase1-foundation-decisions.md)
+**Implementation handoff**: [phase1-implementation-spec.md](./phase1-implementation-spec.md) · [handoff-parallel-agent.md](handoffs/handoff-parallel-agent.md) · [AGENTS.md](../AGENTS.md) · [ADR-007](./adr/007-phase1-foundation-decisions.md)
 
 ### Scope
 
@@ -102,7 +102,7 @@ gantt
 **Dependencies**: Phase 1 complete  
 **Status**: Implemented — mechanical & behavior evals pending
 
-**Handoff**: [phase2-implementation-spec.md](./phase2-implementation-spec.md) · [handoff-phase2-agent.md](./handoff-phase2-agent.md) · [ADR-008](./adr/008-phase2-foundation-decisions.md) · [review/phase2-exit-checklist.md](./review/phase2-exit-checklist.md)
+**Handoff**: [phase2-implementation-spec.md](./phase2-implementation-spec.md) · [handoff-phase2-agent.md](handoffs/handoff-phase2-agent.md) · [ADR-008](./adr/008-phase2-foundation-decisions.md) · [review/phase2-exit-checklist.md](./review/phase2-exit-checklist.md)
 
 ### Scope (as built)
 
@@ -125,7 +125,7 @@ gantt
 | Alert Console UI | Next.js | Implemented — `apps/alert-console/` |
 | Monitoring dashboard | Grafana 10 | Implemented — `infra/grafana/` |
 | Mechanical exit checklist | Smoke + unit tests | [phase2-exit-checklist.md](./review/phase2-exit-checklist.md) |
-| Behavior eval pillar | Live agent scenarios | Pending — see [AGENTS.md](../AGENTS.md#behavior-evals-phase-2) |
+| Behavior eval pillar | Live agent scenarios | Pending — see [Phase completion criteria](agent-guide.md#phase-completion-and-evaluation-criteria) |
 
 ### Risks
 
@@ -148,7 +148,7 @@ gantt
 **Dependencies**: Phase 2 complete  
 **Status**: **Complete** — v0.1.0 on `main` (2026-06-29). Mechanical exit + Phase 3b (Flink → Decision Service for INT-M001/M002/BASEL-M001). Stretch soak/p99 documented in [review/phase3-exit-checklist.md](./review/phase3-exit-checklist.md).
 
-**Handoff**: [phase3-implementation-spec.md](./phase3-implementation-spec.md) · [handoff-phase3-agent.md](./handoff-phase3-agent.md) · [ADR-009](./adr/009-phase3-foundation-decisions.md) · [review/phase3-exit-checklist.md](./review/phase3-exit-checklist.md)
+**Handoff**: [phase3-implementation-spec.md](./phase3-implementation-spec.md) · [handoff-phase3-agent.md](handoffs/handoff-phase3-agent.md) · [ADR-009](./adr/009-phase3-foundation-decisions.md) · [review/phase3-exit-checklist.md](./review/phase3-exit-checklist.md)
 
 ### Scope
 
@@ -193,7 +193,7 @@ gantt
 **Dependencies**: Phase 3 complete  
 **Status**: **Planning complete** — ready for implementation (2026-06-29). Spec + ADR-010 + readiness checklist on `main`.
 
-**Handoff**: [phase4-implementation-spec.md](./phase4-implementation-spec.md) · [handoff-phase4-agent.md](./handoff-phase4-agent.md) · [ADR-010](./adr/010-phase4-foundation-decisions.md) · [review/phase4-readiness.md](./review/phase4-readiness.md)
+**Handoff**: [phase4-implementation-spec.md](./phase4-implementation-spec.md) · [handoff-phase4-agent.md](handoffs/handoff-phase4-agent.md) · [ADR-010](./adr/010-phase4-foundation-decisions.md) · [review/phase4-readiness.md](./review/phase4-readiness.md)
 
 ### Scope
 

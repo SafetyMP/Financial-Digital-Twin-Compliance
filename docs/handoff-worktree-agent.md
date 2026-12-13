@@ -4,7 +4,7 @@
 
 Use when parallel work needs **filesystem isolation** (separate branch + directory) instead of only a separate chat on the same root.
 
-**Companion**: [handoff-parallel-agent.md](./handoff-parallel-agent.md) (separate-chat, same root) · [handoff-continuation.md](./handoff-continuation.md) · [AGENTS.md](../AGENTS.md) § Parallel work
+**Companion**: [handoff-parallel-agent.md](handoffs/handoff-parallel-agent.md) (separate-chat, same root) · [handoff-continuation.md](./handoff-continuation.md) · [AGENTS.md](../AGENTS.md) § Parallel work
 
 ---
 

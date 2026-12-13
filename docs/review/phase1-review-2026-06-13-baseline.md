@@ -16,7 +16,7 @@ Planning deliverables for parallel-agent collaboration are complete. The reposit
 | [ADR-007](../adr/007-phase1-foundation-decisions.md) — D1, D4, D9 | ✅ Created |
 | [phase1-implementation-spec.md](../phase1-implementation-spec.md) | ✅ Created (480 lines) |
 | [AGENTS.md](../../AGENTS.md) | ✅ Created |
-| [handoff-parallel-agent.md](../handoff-parallel-agent.md) | ✅ Created |
+| [handoff-parallel-agent.md](../handoffs/handoff-parallel-agent.md) | ✅ Created |
 | [phase1-review-checklist.md](./phase1-review-checklist.md) | ✅ Created |
 | [roadmap.md](../roadmap.md) — D1/D4/D9 marked Decided | ✅ Updated |
 
@@ -35,7 +35,7 @@ None for planning phase. Implementation agent must not merge until Section 6 che
 ## Non-blocking suggestions
 
 - Initialize git repository if not already done before implementation agent starts.
-- Implementation agent should copy the suggested prompt from [handoff-parallel-agent.md](../handoff-parallel-agent.md) into their chat.
+- Implementation agent should copy the suggested prompt from [handoff-parallel-agent.md](../handoffs/handoff-parallel-agent.md) into their chat.
 
 ## Verdict
 

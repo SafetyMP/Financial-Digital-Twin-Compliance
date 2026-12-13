@@ -398,4 +398,4 @@ cd services/decision-service && go test ./...
 
 - [roadmap.md](./roadmap.md) — Phase 3 duration and deliverables
 - [ADR-009](./adr/009-phase3-foundation-decisions.md) — D15–D20
-- [handoff-phase3-agent.md](./handoff-phase3-agent.md) — parallel implementation prompt
+- [handoff-phase3-agent.md](handoffs/handoff-phase3-agent.md) — parallel implementation prompt

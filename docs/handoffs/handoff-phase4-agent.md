@@ -1,6 +1,6 @@
 # Handoff: Phase 4 Implementation Agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../AGENTS.md), [agent guide](agent-guide.md), and [product vision](product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](../agent-guide.md), and [product vision](../product-vision.md).
 
 Phase 4 is on main: Neo4j, Graph Service, Simulation Service, and the two consoles. Use this handoff for extensions. Graph and simulation are outside the payment path. The "XBRL" lines below are the original out-of-scope name; reporting that shipped is local-name XML.
 
@@ -19,10 +19,10 @@ Implement **Phase 4 only** — exposure graph and deterministic stress simulatio
 
 Read and follow:
 
-1. [docs/phase4-implementation-spec.md](./phase4-implementation-spec.md) — **primary executable spec**
-2. [AGENTS.md](../AGENTS.md) — commands, layout, definition of done
-3. [docs/adr/010-phase4-foundation-decisions.md](./adr/010-phase4-foundation-decisions.md) — D21–D24
-4. [docs/review/phase4-readiness.md](./review/phase4-readiness.md) — confirm prerequisites before coding
+1. [docs/phase4-implementation-spec.md](../phase4-implementation-spec.md) — **primary executable spec**
+2. [AGENTS.md](../../AGENTS.md) — commands, layout, definition of done
+3. [docs/adr/010-phase4-foundation-decisions.md](../adr/010-phase4-foundation-decisions.md) — D21–D24
+4. [docs/review/phase4-readiness.md](../review/phase4-readiness.md) — confirm prerequisites before coding
 
 ---
 
@@ -84,7 +84,7 @@ go test (graph-service), and pytest (simulation-service) pass.
 
 ## Verification handoff
 
-When implementation claims done, start a **fresh** verification chat with [handoff-verification-agent.md](./handoff-verification-agent.md) adapted for Phase 4:
+When implementation claims done, start a **fresh** verification chat with [handoff-verification-agent.md](../handoff-verification-agent.md) adapted for Phase 4:
 
 ```bash
 ./scripts/smoke-test.sh
@@ -106,4 +106,4 @@ Only if file boundaries are explicit:
 | Backend simulation | `services/simulation-service/` | Depends on graph REST |
 | Frontend | `apps/graph-explorer/`, `apps/simulation-console/` | Proxy pattern only |
 
-Run `./scripts/check-subagent-preflight.sh` before dispatching subagents ([handoff-parallel-parent.md](./handoff-parallel-parent.md)).
+Run `./scripts/check-subagent-preflight.sh` before dispatching subagents ([handoff-parallel-parent.md](../handoff-parallel-parent.md)).

@@ -8,7 +8,7 @@ Executable handoff for the implementation agent. Implements [roadmap.md](./roadm
 
 **Prerequisites**: Phase 3 complete ([review/phase3-exit-checklist.md](./review/phase3-exit-checklist.md), release **v0.1.0+**). [ADR-010](./adr/010-phase4-foundation-decisions.md) (D21–D24).
 
-**Related docs**: [architecture.md](./architecture.md), [domain-model.md](./domain-model.md), [data-flow.md](./data-flow.md), [handoff-phase4-agent.md](./handoff-phase4-agent.md).
+**Related docs**: [architecture.md](./architecture.md), [domain-model.md](./domain-model.md), [data-flow.md](./data-flow.md), [handoff-phase4-agent.md](handoffs/handoff-phase4-agent.md).
 
 ---
 
@@ -258,4 +258,4 @@ Copy into PR when Phase 4 is complete:
 - [roadmap.md](./roadmap.md) — Phase 4 duration and deliverables
 - [ADR-010](./adr/010-phase4-foundation-decisions.md) — D21–D24
 - [review/phase4-readiness.md](./review/phase4-readiness.md) — pre-implementation gate
-- [handoff-phase4-agent.md](./handoff-phase4-agent.md) — agent prompt
+- [handoff-phase4-agent.md](handoffs/handoff-phase4-agent.md) — agent prompt

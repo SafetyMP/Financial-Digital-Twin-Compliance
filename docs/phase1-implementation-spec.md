@@ -448,7 +448,7 @@ Copy into PR description when Phase 1 is complete:
 - [ ] `scripts/smoke-test.sh` exits 0
 - [ ] `go test ./...` passes in `services/state-service`
 - [ ] Schema compat CI gate passes on PR
-- [ ] No Phase 3+ components added ([AGENTS.md § Scope by phase](../AGENTS.md#scope-by-phase))
+- [ ] No Phase 3+ components added ([Phase completion criteria](agent-guide.md#phase-completion-and-evaluation-criteria))
 
 ---
 

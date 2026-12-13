@@ -6,13 +6,13 @@ The product entry point is the **governance workspace**. Phase numbers identify 
 
 | Task | Public demo | Connected development workspace |
 | --- | --- | --- |
-| Prioritize issues | Search/filter six synthetic fixtures | Search/filter loaded alerts; load additional pages |
-| Understand a trigger | Illustrative entity, observation, and threshold | Reported backend values; missing values remain explicit |
-| Inspect evidence | Clearly labeled sample context | Linked audit entry or explicitly identified index fallback |
-| Check integrity | No live ledger check | Explicit audit-service chain check with checked-entry count |
-| Record review | Browser-local acknowledgement/escalation and notes | Transactional status update and PostgreSQL review history |
-| Return to history/export | Records in the same browser | Persisted service records; export scoped to loaded issues |
-| Explore scenarios | Synthetic sensitivity calculation | Not available; no simulation-service integration implied |
+| Prioritize issues | Compare the original funding brief with a correction | Search/filter loaded alerts; load additional pages |
+| Understand a trigger | Review Northstar’s reported coverage and dated inputs | Reported backend values; missing values remain explicit |
+| Inspect evidence | Open the case inspector and compare source schedules | Linked audit entry or explicitly identified index fallback |
+| Check integrity | Recompute a fixture checksum in the browser | Explicit audit-service chain check with checked-entry count |
+| Record review | Select a response and download a synthetic briefing note | Transactional status update and PostgreSQL review history |
+| Return to history/export | Case links carry selected assumptions, with no shared review database | Persisted service records; export scoped to loaded issues |
+| Explore scenarios | Replay dollar payments or vary euro outflow assumptions | Not available; no simulation-service integration implied |
 
 [Try the demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Quickstart](quickstart.md) · [Integration contract](governance-integration.md)
 

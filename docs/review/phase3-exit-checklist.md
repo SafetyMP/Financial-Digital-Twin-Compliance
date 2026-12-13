@@ -95,7 +95,7 @@ Phase 3 is closed for implementation. Next work:
 
 - [phase4-readiness.md](./phase4-readiness.md) — prerequisites (satisfied)
 - [phase4-implementation-spec.md](../phase4-implementation-spec.md)
-- [handoff-phase4-agent.md](../handoff-phase4-agent.md)
+- [handoff-phase4-agent.md](../handoffs/handoff-phase4-agent.md)
 
 ---
 

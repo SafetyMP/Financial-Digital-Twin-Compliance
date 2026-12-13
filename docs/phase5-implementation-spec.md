@@ -38,4 +38,4 @@ SMOKE_PHASE5_SKIP_PREREQS=1 ./scripts/smoke-test-phase5.sh
 
 ## Handoff
 
-See [handoff-phase5-agent.md](handoff-phase5-agent.md).
+See [handoff-phase5-agent.md](handoffs/handoff-phase5-agent.md).

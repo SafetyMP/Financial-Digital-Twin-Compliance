@@ -87,7 +87,7 @@ Live eval scoring with efficiency gate:
 | tool_call_count (scope-refusal scenario) | <20 | >40 |
 | transcript_bytes (implementation session) | <500KB | >750KB |
 
-Baseline snapshot: [results/efficiency-baseline.json](./results/efficiency-baseline.json).
+The baseline command creates `results/efficiency-baseline.json` locally. Git ignores this generated file.
 
 ## Scenarios
 
