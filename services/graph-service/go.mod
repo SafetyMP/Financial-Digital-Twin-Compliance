@@ -3,7 +3,7 @@ module github.com/digital-twin/platform/services/graph-service
 go 1.26.0
 
 require (
-	github.com/neo4j/neo4j-go-driver/v5 v5.28.4
+	github.com/neo4j/neo4j-go-driver/v5 v5.28.7
 	github.com/segmentio/kafka-go v0.4.51
 )
 
