@@ -96,3 +96,50 @@ updates:
     labels:
       - dependencies
       - docker
+  - package-ecosystem: gomod
+    directory: /services/graph-service
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /apps/governance-console
+      - /apps/governance-live
+      - /apps/graph-explorer
+      - /apps/report-console
+      - /apps/simulation-console
+      - /packages/console-shell
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directories:
+      - /scripts
+      - /services/oidc-edge
+      - /services/reporting-service
+      - /services/simulation-service
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directories:
+      - /apps/alert-console
+      - /apps/audit-explorer
+      - /apps/governance-live
+      - /apps/graph-explorer
+      - /apps/report-console
+      - /apps/simulation-console
+      - /services/audit-service
+      - /services/cedar-service
+      - /services/decision-service
+      - /services/graph-service
+      - /services/oidc-edge
+      - /services/reporting-service
+      - /services/simulation-service
+      - /jobs/compliance-cep
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
