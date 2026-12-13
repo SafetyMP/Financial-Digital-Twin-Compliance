@@ -14,8 +14,10 @@ RUN apk upgrade --no-cache && apk add --no-cache \
       gcompat libstdc++ jemalloc \
     && addgroup -S -g 9999 flink \
     && adduser -S -D -H -u 9999 -G flink -h /opt/flink flink
-# The upstream entrypoint searches a per-architecture directory on Ubuntu.
-RUN mkdir -p "/usr/lib/$(uname -m)-linux-gnu" \
+# The upstream entrypoint expands FLINK_PROPERTIES with envsubst and looks up
+# jemalloc by architecture. The cluster health check calls curl.
+RUN apk add --no-cache gettext-envsubst curl \
+    && mkdir -p "/usr/lib/$(uname -m)-linux-gnu" \
     && ln -s /usr/lib/libjemalloc.so.2 "/usr/lib/$(uname -m)-linux-gnu/libjemalloc.so"
 ENV FLINK_HOME=/opt/flink JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 ENV PATH="${FLINK_HOME}/bin:${JAVA_HOME}/bin:${PATH}"
