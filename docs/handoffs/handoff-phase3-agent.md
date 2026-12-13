@@ -1,6 +1,6 @@
 # Handoff: Phase 3 Implementation Agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../AGENTS.md), [agent guide](agent-guide.md), and [product vision](product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](../agent-guide.md), and [product vision](../product-vision.md).
 
 Cedar on main is `cedar-go` in `services/cedar-service` (`POST /api/v1/evaluate`). The current audit client atomically appends entry/head with `SetAll` and reads with `VerifiedGet`; application hash-chain verification remains an explicit operation. This file is the original implementation brief.
 
@@ -19,9 +19,9 @@ Implement **Phase 3 only** — rules engine and audit ledger:
 
 Read and follow:
 
-1. [docs/phase3-implementation-spec.md](./phase3-implementation-spec.md) — **primary executable spec**
-2. [AGENTS.md](../AGENTS.md) — commands, layout, definition of done
-3. [docs/adr/009-phase3-foundation-decisions.md](./adr/009-phase3-foundation-decisions.md) — D15–D20
+1. [docs/phase3-implementation-spec.md](../phase3-implementation-spec.md) — **primary executable spec**
+2. [AGENTS.md](../../AGENTS.md) — commands, layout, definition of done
+3. [docs/adr/009-phase3-foundation-decisions.md](../adr/009-phase3-foundation-decisions.md) — D15–D20
 
 ---
 
@@ -87,7 +87,7 @@ and go test for all three new services pass.
 
 ## Verification handoff
 
-When implementation claims done, start a **fresh** verification chat with [handoff-verification-agent.md](./handoff-verification-agent.md) adapted for Phase 3:
+When implementation claims done, start a **fresh** verification chat with [handoff-verification-agent.md](../handoff-verification-agent.md) adapted for Phase 3:
 
 ```bash
 ./scripts/smoke-test.sh

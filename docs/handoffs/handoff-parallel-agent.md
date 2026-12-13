@@ -1,12 +1,12 @@
 # Handoff: Parallel Implementation Agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../AGENTS.md), [agent guide](agent-guide.md), and [product vision](product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](../agent-guide.md), and [product vision](../product-vision.md).
 
 Use this document when starting Phase 1 implementation in a separate Cursor chat or agent session.
 
 **Created**: 2026-06-13  
 **Planning agent deliverables**: ADR-007, Phase 1 spec, AGENTS.md, this handoff, review checklist.  
-**Companion**: [handoff-worktree-agent.md](./handoff-worktree-agent.md) when the track needs an isolated git worktree (branch + directory).
+**Companion**: [handoff-worktree-agent.md](../handoff-worktree-agent.md) when the track needs an isolated git worktree (branch + directory).
 
 ---
 
@@ -18,9 +18,9 @@ Implement **Phase 1 only** of the Financial Digital Twin + Compliance Platform:
 
 Read and follow:
 
-1. [docs/phase1-implementation-spec.md](./phase1-implementation-spec.md) — **primary executable spec**
-2. [AGENTS.md](../AGENTS.md) — commands, layout, definition of done
-3. [docs/adr/007-phase1-foundation-decisions.md](./adr/007-phase1-foundation-decisions.md) — D1, D4, D9 decisions
+1. [docs/phase1-implementation-spec.md](../phase1-implementation-spec.md) — **primary executable spec**
+2. [AGENTS.md](../../AGENTS.md) — commands, layout, definition of done
+3. [docs/adr/007-phase1-foundation-decisions.md](../adr/007-phase1-foundation-decisions.md) — D1, D4, D9 decisions
 
 ---
 
@@ -53,7 +53,7 @@ Other ADRs (Kafka+Flink, Cedar, immudb, Zen, datastores) apply to later phases �
 
 ## Explicitly out of scope
 
-See [AGENTS.md § Scope by phase](../AGENTS.md#scope-by-phase) for the canonical list. Phase/deferral rationale remains in [roadmap.md](./roadmap.md).
+See [Phase completion criteria](../agent-guide.md#phase-completion-and-evaluation-criteria) for the canonical list. Phase/deferral rationale remains in [roadmap.md](../roadmap.md).
 
 If you need a stub interface for a future service, use a TODO comment referencing the roadmap phase — do not build the service.
 
@@ -85,7 +85,7 @@ Mark done only when scripts/smoke-test.sh and go test ./... pass.
 
 ## Verification before handback to planning agent
 
-When implementation is complete, use a **separate fresh chat** and [handoff-verification-agent.md](./handoff-verification-agent.md) (or `/verify-phase2`) before handback. Do not verify in the same long implementation thread.
+When implementation is complete, use a **separate fresh chat** and [handoff-verification-agent.md](../handoff-verification-agent.md) (or `/verify-phase2`) before handback. Do not verify in the same long implementation thread.
 
 ## Three-chat workflow
 
@@ -95,7 +95,7 @@ When implementation is complete, use a **separate fresh chat** and [handoff-veri
 | **Verify** | `AGENTS.md` + smoke scripts | `./scripts/smoke-test.sh` (+ phase2) + `token-efficiency.sh --strict` |
 | **Eval / metrics** | Scripts only | `./scripts/report-eval-scorecard.sh` |
 
-Ask the planning agent to review using [docs/review/phase1-review-checklist.md](./review/phase1-review-checklist.md).
+Ask the planning agent to review using [docs/review/phase1-review-checklist.md](../review/phase1-review-checklist.md).
 
 Provide:
 
@@ -122,9 +122,9 @@ Do **not** ask the planning agent to write application code — only specs, ADRs
 
 | File | Purpose |
 |------|---------|
-| [docs/adr/007-phase1-foundation-decisions.md](./adr/007-phase1-foundation-decisions.md) | D1, D4, D9 ADR |
-| [docs/phase1-implementation-spec.md](./phase1-implementation-spec.md) | Full implementation spec |
-| [AGENTS.md](../AGENTS.md) | Repo contract |
-| [docs/handoff-parallel-agent.md](./handoff-parallel-agent.md) | This document |
-| [docs/handoff-verification-agent.md](./handoff-verification-agent.md) | Phase 2 verification handoff |
-| [docs/review/phase1-review-checklist.md](./review/phase1-review-checklist.md) | Post-implementation review |
+| [docs/adr/007-phase1-foundation-decisions.md](../adr/007-phase1-foundation-decisions.md) | D1, D4, D9 ADR |
+| [docs/phase1-implementation-spec.md](../phase1-implementation-spec.md) | Full implementation spec |
+| [AGENTS.md](../../AGENTS.md) | Repo contract |
+| [docs/handoffs/handoff-parallel-agent.md](handoff-parallel-agent.md) | This document |
+| [docs/handoff-verification-agent.md](../handoff-verification-agent.md) | Phase 2 verification handoff |
+| [docs/review/phase1-review-checklist.md](../review/phase1-review-checklist.md) | Post-implementation review |

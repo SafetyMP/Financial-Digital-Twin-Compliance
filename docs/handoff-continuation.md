@@ -4,7 +4,7 @@
 
 Use when stopping mid-task or starting a **new** chat to continue work. Prefer this over reading prior `agent-transcripts/`.
 
-**Companion**: [handoff-verification-agent.md](./handoff-verification-agent.md) · [handoff-parallel-agent.md](./handoff-parallel-agent.md) · [handoff-worktree-agent.md](./handoff-worktree-agent.md) · [handoff-parallel-parent.md](./handoff-parallel-parent.md)
+**Companion**: [handoff-verification-agent.md](./handoff-verification-agent.md) · [handoff-parallel-agent.md](handoffs/handoff-parallel-agent.md) · [handoff-worktree-agent.md](./handoff-worktree-agent.md) · [handoff-parallel-parent.md](./handoff-parallel-parent.md)
 
 ---
 

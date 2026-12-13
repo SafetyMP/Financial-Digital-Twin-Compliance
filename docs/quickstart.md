@@ -6,7 +6,7 @@ Choose the public demo to evaluate the workflow, the connected development works
 
 [Open Financial Digital Twin](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). No account or backend is required.
 
-Compare Treasury’s original and revised 30-day cash outflows. Select an as-of date and handoff, then test the CFO’s pilot assumptions. Open the [case inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/) from the case to carry your selection into the timing and evidence trials. The inspector can reproduce a synthetic packet checksum in the browser. The connected service separately handles ledger verification.
+First [review a correction](LIQUIDITY-CORRECTION-REVIEW.md) and download your draft briefing note. The separate sensitivity exercise lets you compare Treasury’s original and revised 30-day cash outflows. Select an as-of date and handoff, then test the CFO’s pilot assumptions. Open the [case inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/) from the case to carry your selection into the timing and evidence trials. The inspector can reproduce a synthetic packet checksum in the browser. The connected service separately handles ledger verification.
 
 To run that same demo locally, use Node 22:
 
@@ -17,7 +17,7 @@ npm ci --prefix apps/governance-console
 npm run dev --prefix apps/governance-console
 ```
 
-Use the local URL printed by Next.js. To check the static build:
+Use the local URL printed by Next.js. Static export also requires Elan and the [pinned Lean toolchain](../lean-toolchain) for the payment and liquidity checks. Stop the development server before building the export.
 
 ```bash
 npm test --prefix apps/governance-console

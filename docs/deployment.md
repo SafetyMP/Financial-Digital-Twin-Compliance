@@ -4,14 +4,16 @@ Financial Digital Twin has a public static demo and a separate connected develop
 
 | Surface | Entry point | What is deployed |
 | --- | --- | --- |
-| Public GitHub Pages | [Live demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Static synthetic workspace; browser-local notes; no backend services |
+| Public GitHub Pages | [Live demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Synthetic briefing and payment exercises with downloadable notes and no backend connection |
 | Connected development | `docker-compose.dev.yml` + `docker-compose.governance.yml` | Governance server on loopback `127.0.0.1:3006`, using alert/audit APIs |
 | Engineering reference | `docker-compose.dev.yml` or existing GHCR deploy scripts | Backend services and diagnostic consoles; documented demo credentials and direct service ports |
 | Hardening overlay | `docker-compose.hardening.yml` | Experimental OIDC/TLS paths; not production governance authentication |
 
 Use the [quickstart](quickstart.md) for Kafka-first initialization and [connected integration](governance-integration.md) for the server-only configuration. The overlay's `GOVERNANCE_PRINCIPAL` attributes development reviews; it is not a user login. `GOVERNANCE_ORIGIN` must match the browser origin. Internal API tokens belong only in server configuration.
 
-The current GHCR publishing workflow covers the established reference-stack images. The connected governance runtime is built from source using its Dockerfile; it is not implicitly included in those existing image releases.
+## Release validation
+
+The [GHCR publishing workflow](../.github/workflows/docker-publish.yml) covers the established reference-stack images. The connected governance runtime is built from source using its Dockerfile; it is not implicitly included in those existing image releases.
 
 Before describing a deployment as verified, identify its exact source commit, passing checks, deployed runtime, and any browser/service verification. The public demo's availability does not establish that a connected backend is deployed. No production governance deployment is asserted by this repository.
 

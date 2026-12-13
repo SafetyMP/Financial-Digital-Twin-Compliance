@@ -9,7 +9,7 @@ This roadmap describes priorities, not delivery dates or commitments. Proposals 
 | Capability | Current scope | Evidence / starting point |
 | --- | --- | --- |
 | Governance review workspace | One issue queue, summary/evidence/review panels, search and filters, review history, exports | [Redesign guide](docs/governance-redesign.md) |
-| Public browser demo | Synthetic fixtures, browser-local notes, twin view, and scenario sensitivity lab | [GitHub Pages demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) |
+| Public browser demo | Synthetic Treasury correction, downloadable briefing note, payment replay and evidence inspector | [GitHub Pages demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) |
 | Connected development workspace | Actual alert/audit APIs, PostgreSQL review history, idempotent acknowledgement/escalation, explicit chain checks | [Integration guide](docs/governance-integration.md) |
 | Reproducible review verification | Real-service browser tests, restart persistence, mobile history, retries, origin checks, outage handling | [Governance workflow](.github/workflows/governance-integration.yml) |
 | Backend reference pipeline | Mock banking CDC, Kafka, per-record Flink streaming, Cedar/Zen, alert and audit services | [Architecture](docs/architecture.md), [full CI](.github/workflows/ci.yml) |

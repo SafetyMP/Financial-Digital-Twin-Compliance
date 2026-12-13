@@ -5,7 +5,7 @@
 Use this document when verifying Phase 2 integration in a **fresh** Cursor chat — especially after analysis or implementation in another session.
 
 **Created**: 2026-06-13  
-**Companion**: [handoff-parallel-agent.md](./handoff-parallel-agent.md) (implementation handoff)
+**Companion**: [handoff-parallel-agent.md](handoffs/handoff-parallel-agent.md) (implementation handoff)
 
 ---
 
