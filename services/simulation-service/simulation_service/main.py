@@ -1,6 +1,7 @@
 import os
 import uuid
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -24,6 +25,7 @@ app = FastAPI(
     openapi_url=_openapi,
 )
 graph_client = GraphClient()
+DEFAULT_BREACHES_PATH = Path("/fixtures/phase7/breaches.json")
 
 
 class RunRequest(BaseModel):
@@ -36,7 +38,8 @@ class RunRequest(BaseModel):
 class EffectivenessRequest(BaseModel):
     detections: list[str] = Field(default_factory=lambda: ["INT-M001", "INT-M002", "BASEL-M001"])
     correlationId: str | None = None
-    breachesPath: str | None = None
+    # The legacy default is a selector only. Clients cannot select a server file.
+    breachesPath: Literal["/fixtures/phase7/breaches.json"] | None = None
 
 
 class ContagionRequest(BaseModel):
@@ -89,17 +92,24 @@ async def run_simulation(body: RunRequest):
     }
 
 
+def _replay_fixture() -> Path:
+    configured = os.environ.get("EFFECTIVENESS_BREACHES_PATH")
+    if configured is not None:
+        # A missing configured fixture must never silently substitute demo data.
+        return Path(configured)
+    if DEFAULT_BREACHES_PATH.is_file():
+        return DEFAULT_BREACHES_PATH
+    # Local checkout without the container mount.
+    root = Path(__file__).resolve().parent.parent.parent.parent
+    return root / "fixtures" / "phase7" / "breaches.json"
+
+
 @app.post("/api/v1/effectiveness/replay")
 async def effectiveness_replay(body: EffectivenessRequest):
-    path = body.breachesPath or os.environ.get(
-        "EFFECTIVENESS_BREACHES_PATH",
-        "/fixtures/phase7/breaches.json",
-    )
-    if not Path(path).is_file():
-        # Host/dev fallback relative to repo
-        alt = Path(__file__).resolve().parents[3] / "fixtures" / "phase7" / "breaches.json"
-        path = str(alt)
-    breaches = load_breaches(path)
+    try:
+        breaches = load_breaches(_replay_fixture())
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="replay fixture unavailable") from exc
     metrics = replay(breaches, set(body.detections))
     run_id = str(uuid.uuid4())
     correlation_id = body.correlationId or run_id
