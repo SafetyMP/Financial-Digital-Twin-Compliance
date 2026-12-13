@@ -15,6 +15,7 @@ type Config struct {
 	RecordedTopic   string
 	PendingDLQTopic string
 	ConsumerGroup   string
+	ImmuDBCacheDir  string
 	ImmuDBHost      string
 	ImmuDBPort      int
 	ImmuDBDatabase  string
@@ -33,6 +34,7 @@ func Load() Config {
 		RecordedTopic:   env("KAFKA_AUDIT_RECORDED_TOPIC", "compliance.audit.recorded"),
 		PendingDLQTopic: env("KAFKA_AUDIT_PENDING_DLQ_TOPIC", "compliance.audit.pending.dlq"),
 		ConsumerGroup:   env("AUDIT_CONSUMER_GROUP", "audit-service"),
+		ImmuDBCacheDir:  env("IMMUDB_CACHE_DIR", "."),
 		ImmuDBHost:      env("IMMUDB_HOST", "localhost"),
 		ImmuDBPort:      port,
 		ImmuDBDatabase:  env("IMMUDB_DATABASE", "digitaltwin_audit"),

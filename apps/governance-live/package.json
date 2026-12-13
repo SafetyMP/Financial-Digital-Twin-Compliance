@@ -9,7 +9,7 @@
     "test": "node --experimental-strip-types --test src/lib/gateway.test.ts ../governance-console/src/lib/connected.test.ts"
   },
   "dependencies": {
-    "next": "15.5.24",
+    "next": "15.5.29",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

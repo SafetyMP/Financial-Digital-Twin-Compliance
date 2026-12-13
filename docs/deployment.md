@@ -15,7 +15,17 @@ The current GHCR publishing workflow covers the established reference-stack imag
 
 Before describing a deployment as verified, identify its exact source commit, passing checks, deployed runtime, and any browser/service verification. The public demo's availability does not establish that a connected backend is deployed. No production governance deployment is asserted by this repository.
 
-The following overlay notes are retained for engineering use. Their demo credentials, direct ports, and self-signed local certificate commands are not a production setup.
+## Remote development
+
+The development stack, hardening overlay and governance test stack publish ports on the Docker host's IPv4 loopback address (`127.0.0.1`). Containers still use Compose service names and internal ports. The separate `docker-compose.deploy.yml` file retains its existing deployment bindings.
+
+For remote development, opt in by forwarding a single port over SSH. For example, replace `dev-host` with the trusted host running the connected workspace and run this command on your workstation.
+
+```sh
+ssh -N -L 127.0.0.1:3006:127.0.0.1:3006 dev-host
+```
+
+Open [the connected workspace](http://127.0.0.1:3006) on your workstation so the browser origin matches `GOVERNANCE_ORIGIN`. Close the SSH session to stop forwarding. Keep demo credentials, the configured reviewer and self-signed certificates confined to development.
 
 ## Historical hardening overlay notes (Phase 6)
 
@@ -23,7 +33,7 @@ The following overlay notes are retained for engineering use. Their demo credent
 
 | Compose files | Purpose |
 |---------------|---------|
-| `docker-compose.dev.yml` | Default local/CI — direct service ports, mock/open public edges |
+| `docker-compose.dev.yml` | Default local/CI with direct service ports on loopback |
 | `+ docker-compose.hardening.yml` | Keycloak (`:8088`) + OIDC edge (`:8180`) for Phase 6 proofs |
 
 ```bash
@@ -34,7 +44,7 @@ docker compose -f docker-compose.dev.yml -f docker-compose.hardening.yml up -d -
 OIDC edge prefixes: `/state/`, `/alert/`, `/audit/`, `/graph/`, `/simulation/`, `/reporting/`.
 Unauthenticated non-health calls return **401**. Tokens via Keycloak direct grant (`analyst` / `analyst`, client `digital-twin-api`).
 
-Direct ports (e.g. `:8080`, `:8095`) remain available so Phase 1–4 / Phase 5 smokes do not require tokens.
+Direct ports such as `127.0.0.1:8080` and `127.0.0.1:8095` remain available for the Phase 1–5 smoke checks.
 
 ### Secrets
 

@@ -189,8 +189,9 @@ user stack. Keep historical artifacts and failed-run evidence intact.
   immudb can leave inconsistent sequence state. Startup reconciliation can reset
   an empty-index head. Preserve real evidence; do not use resets as a repair
   shortcut or confuse an index-only record with a ledger entry.
-- **Decision Service:** `zen-go` requires CGO. Its Debian/bookworm build/runtime
-  choices are intentional; Alpine/musl linking is not equivalent.
+- **Decision Service:** `zen-go` requires CGO and glibc. Build with Debian
+  Bookworm and run on Wolfi with glibc. Keep `wget` for the Compose health
+  check. Verify the Zen fixtures after changing either image.
 - **Cedar roles:** an explicit empty `roles` array means no roles; omission may
   invoke development defaults. Inspect the current authenticated API contract
   before changing principal handling.

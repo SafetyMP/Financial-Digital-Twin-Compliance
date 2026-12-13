@@ -38,7 +38,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	ledger, err := immudb.Connect(ctx, cfg.ImmuDBHost, cfg.ImmuDBPort, cfg.ImmuDBDatabase, cfg.ImmuDBUser, cfg.ImmuDBPassword)
+	ledger, err := immudb.Connect(ctx, cfg.ImmuDBHost, cfg.ImmuDBPort, cfg.ImmuDBDatabase, cfg.ImmuDBUser, cfg.ImmuDBPassword, cfg.ImmuDBCacheDir)
 	if err != nil {
 		slog.Error("connect immudb", "error", err)
 		os.Exit(1)

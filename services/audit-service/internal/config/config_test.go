@@ -44,3 +44,15 @@ func TestLoadFromEnv(t *testing.T) {
 		t.Fatalf("immudb cfg = %+v", cfg)
 	}
 }
+
+func TestImmuDBCacheDirectory(t *testing.T) {
+	t.Setenv("IMMUDB_CACHE_DIR", "")
+	if got := Load().ImmuDBCacheDir; got != "." {
+		t.Fatalf("default cache directory = %q", got)
+	}
+	dir := t.TempDir()
+	t.Setenv("IMMUDB_CACHE_DIR", dir)
+	if got := Load().ImmuDBCacheDir; got != dir {
+		t.Fatalf("configured cache directory = %q, want %q", got, dir)
+	}
+}

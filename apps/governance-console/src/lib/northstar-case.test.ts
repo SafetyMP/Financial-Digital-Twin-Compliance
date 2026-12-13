@@ -12,6 +12,12 @@ test('a full inspector link preserves business and technical selections; invalid
   assert.deepEqual(readSelection('?outflows=300&period=13&reviews=13&minutes=-2&action=notify&stage=payments&sponsor=Y&checkpoint=x&trial=x&batch=hold&receipt=9&line=80&tick=8&orderId=missing'), defaults);
   assert.deepEqual(readSelection(''), defaults);
 });
+test('conflicting or repeated fields reset independently of order and encoding', () => {
+  for (const fields of ['action=document&action=escalate', 'action=escalate&%61ction=document']) {
+    assert.deepEqual(readSelection('?' + fields + '&line=40&line=40&tick=0&period=matched'),
+      {...defaults, tick: 0, period: 'matched'});
+  }
+});
 test('a shared desk inspection restores the instruction and its actual settlement frame', () => {
   const chosen = {...defaults, stage: 'settlement', batch: 'reserve', receipt: 'late', line: 40, tick: 6} as const;
   for (const order of orders) {

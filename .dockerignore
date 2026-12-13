@@ -20,6 +20,10 @@ infra
 scripts
 !apps
 !packages
-.env
-.env.*
-*.log
+**/.env
+**/.env.*
+**/.npmrc
+**/*.key
+**/*.pem
+**/*.log
+**/*.tsbuildinfo
