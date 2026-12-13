@@ -493,7 +493,7 @@ services:
       SIMULATION_SERVICE_HTTP_ADDR: ":8094"
       SIMULATION_SERVICE_SOURCE: simulation-service
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8094/api/v1/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8094/api/v1/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10

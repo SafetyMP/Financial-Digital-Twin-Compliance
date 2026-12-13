@@ -527,7 +527,7 @@ services:
     volumes:
       - ./fixtures/phase7:/fixtures/phase7:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8094/api/v1/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8094/api/v1/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -631,7 +631,7 @@ services:
     volumes:
       - ./fixtures/taxonomies:/fixtures/taxonomies:ro
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8095/api/v1/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8095/api/v1/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 12
