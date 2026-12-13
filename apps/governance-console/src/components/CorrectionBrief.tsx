@@ -53,7 +53,7 @@ export default function CorrectionBrief() {
     <div className={styles.intro}>
       <p className={styles.eyebrow}>Independent risk · 10:10 UTC</p>
       <h2 id="correction-heading" tabIndex={-1}>The CFO’s follow-up</h2>
-      <p>At 10:00 you flagged that the bank might not cover 30 days of stressed outflows. The CFO is deciding whether to line up extra funding. Treasury has sent another file. What, if anything, should change in the brief?</p>
+      <p>You review funding risk at Northstar Bank. At 10:00 the bank had €{openingRecords[0].amount} million in liquid assets against €{openingRecords[1].amount} million in projected outflows over 30 days of stress. Before the CFO arranges extra funding, check whether Treasury’s new records change that estimate.</p>
       <p className={styles.provenance}>Fictional case. Your choices don’t notify Treasury, clear the alert or move money.</p>
     </div>
     <div className={`${styles.handoff} ${styles.correction}`}>

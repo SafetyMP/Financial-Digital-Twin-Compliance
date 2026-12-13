@@ -1,6 +1,8 @@
 # Financial Digital Twin
 
-Financial Digital Twin helps financial risk teams trace a monitoring alert to its source records, document a decision and hand the case to the next reviewer. Try a synthetic case in your browser or run the connected workspace against local alert and audit services.
+**Should Northstar Bank arrange extra funding?** At 10:00 the bank projected an €8 million shortfall over 30 days of stress. Ten minutes later, its chief financial officer (CFO) wants a second look. Treasury has sent a new file. Borrowing unnecessarily costs money, but overlooking a real gap could leave the bank short when payments fall due.
+
+You’re the independent risk reviewer. Use Financial Digital Twin to compare the records available at each decision, explain which figures the CFO can use and draft a handoff for the next reviewer.
 
 **[Try the Northstar case](https://safetymp.github.io/Financial-Digital-Twin-Compliance/)** · [Quickstart](docs/quickstart.md) · [Documentation](docs/README.md) · [Roadmap](ROADMAP.md)
 
@@ -10,7 +12,7 @@ Financial Digital Twin helps financial risk teams trace a monitoring alert to it
 
 ## Try a review without installing anything
 
-Northstar’s 10:00 funding brief showed €92 million of liquid assets against €100 million of projected outflows. Treasury just sent a correction. **Can the CFO rely on the new figure?**
+Start with the fictional bank’s €92 million in liquid assets and €100 million in projected net outflows. Test whether the new file covers the same bank and period.
 
 1. [Open the briefing exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief) and compare the original schedule with the incoming packet.
 2. Decide whether to reopen the review, ask for more evidence or keep the existing finding. Download the draft note and compare it with the [worked cases](docs/LIQUIDITY-CORRECTION-REVIEW.md).

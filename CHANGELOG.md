@@ -10,6 +10,7 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Governance workspace
 
+- Introduced Northstar’s funding decision with the original figures and the cost of getting the decision wrong. The separate dollar exercise now opens with the payments desk’s timing decision.
 - Reoriented the product around governance professionals at financial institutions: a unified issue queue, contextual summaries, evidence inspection, acknowledgement/escalation, notes, review history, and exports.
 - Published a synthetic GitHub Pages demo with browser-local reviews, twin exploration, and a sensitivity scenario lab.
 - Added a connected development workspace sharing the interface, with server-side alert/audit integration, transactional PostgreSQL review history, actor attribution, idempotent retry handling, and explicit ledger-chain checks. Configured reviewer identity is development-only; review history is separate from the immudb evidence ledger.
