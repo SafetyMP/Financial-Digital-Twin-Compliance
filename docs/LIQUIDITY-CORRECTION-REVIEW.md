@@ -57,7 +57,7 @@ On the CFO desk, open **Inspect and download the handoff**. In the correction ex
 node --experimental-strip-types apps/governance-console/scripts/replay-handoff.mjs < ~/Downloads/northstar-handoff.json
 ```
 
-The command accepts only byte-for-byte matches to the current four fictional downloads. It prints the recomputed meeting and follow-up records. For competing schedules, check that the follow-up has no outflow amount and that the Treasury analyst is asked for a supported schedule. A match establishes which example was received. It cannot establish authenticity or whether the recipient acted on the recommendation.
+The command accepts only byte-for-byte matches to the three CFO desk downloads and the four correction exercise downloads. It prints the recomputed meeting and follow-up records. For competing schedules, check that the follow-up has no outflow amount and that the Treasury analyst is asked for a supported schedule. A match establishes which example was received. It cannot establish authenticity or whether the recipient acted on the recommendation.
 
 The [connected development workflow](governance-integration.md#compare-treasury-schedules) uses the same comparison with reviewer-entered evidence on the selected alert. It cannot import this fictional exercise or treat it as a saved decision.
 
