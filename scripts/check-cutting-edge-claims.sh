@@ -8,7 +8,7 @@ MARKER="${ROOT}/evidence/cutting-edge-claims-allowed.marker"
 PATTERNS='cutting-edge OSS supervisory|cutting edge OSS supervisory|world.?class supervisory twin'
 
 hits=0
-for f in README.md docs/roadmap.md; do
+for f in README.md docs/history/roadmap.md; do
   path="${ROOT}/${f}"
   [[ -f "$path" ]] || continue
   if rg -ni "$PATTERNS" "$path" >/tmp/claim-hits.txt 2>/dev/null; then

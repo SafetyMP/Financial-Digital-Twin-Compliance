@@ -1,7 +1,7 @@
 ---
 description: Plan and gate parallel agent dependency waves before spawning child worktrees.
 ---
-Orchestrate **ordered** parallel work per [docs/handoff-dependency-waves.md](../../docs/handoff-dependency-waves.md).
+Orchestrate **ordered** parallel work per [docs/contributors/handoff-dependency-waves.md](../../docs/contributors/handoff-dependency-waves.md).
 
 Load **`agent-worktrees`** skill → `references/dependency-waves.md`.
 

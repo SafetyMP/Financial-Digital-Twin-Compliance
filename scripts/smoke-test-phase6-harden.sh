@@ -26,7 +26,7 @@ echo "curl -k ${TLS_URL}/healthz => ok" >"${EVIDENCE_DIR}/phase6-tls-${STAMP}.tx
 
 log "Step 2: docs — explainability, deployment residuals, DR runbooks"
 for f in \
-  docs/explainability.md \
+  docs/reference/explainability.md \
   docs/deployment.md \
   docs/runbooks/kafka-recovery.md \
   docs/runbooks/flink-recovery.md \

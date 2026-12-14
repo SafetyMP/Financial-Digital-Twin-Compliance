@@ -19,13 +19,13 @@ flowchart LR
 
 The evidence view distinguishes a full ledger record from the audit API's index fallback. Chain verification is an explicit request and reports the checked-entry count. Backend errors remain visible; connected mode does not fall back to synthetic records. The connected Twin explorer is selected-alert context, not a graph-service integration; the Scenario lab is demo-only.
 
-[Quickstart](quickstart.md) · [Integration contract](governance-integration.md) · [Data flow](data-flow.md)
+[Quickstart](quickstart.md) · [Integration contract](governance-integration.md) · [Data flow](./data-flow.md)
 
 The reference stack below provides ingestion, monitoring, policy, audit, graph, and simulation capabilities. Broader context diagrams retain original design targets; they are not a claim that all external systems, regulatory feeds, deployment targets, or identity integrations are connected. The Flink job is per-record streaming (`flink-streaming-java`, no `flink-cep` artifact). Cedar is `cedar-go`. The audit client atomically writes entry/head with `SetAll` and reads with `VerifiedGet`. Reporting is a local-name XML fixture, not a regulatory filing engine.
 
 ## Implementation status
 
-This document describes the architecture across all phases. **Public status of record:** [ROADMAP.md](../ROADMAP.md) · journey map: [phase-journeys.md](./phase-journeys.md).
+This document describes the architecture across all phases. **Public status of record:** [ROADMAP.md](../ROADMAP.md) · journey map: [phase-journeys.md](reference/phase-journeys.md).
 
 | Component | Phase | Status |
 |-----------|-------|--------|
@@ -35,7 +35,7 @@ This document describes the architecture across all phases. **Public status of r
 | Per-record Flink streaming (`jobs/compliance-cep`, not `flink-cep`) | 2 | On the running path. Older CEP names in this document are design history |
 | Redis online feature store | 2 | Implemented (CI smoke) |
 | Alert Service, WebSocket, Alert Console, Grafana | 2 | Implemented (CI smoke) |
-| Cedar Policy Service, GoRules Zen / Decision Service | 3 | Implemented (CI smoke) — [phase3-implementation-spec.md](./phase3-implementation-spec.md) |
+| Cedar Policy Service, GoRules Zen / Decision Service | 3 | Implemented (CI smoke) — [phase3-implementation-spec.md](history/phase3-implementation-spec.md) |
 | immudb audit ledger, Audit Explorer | 3 | Implemented (CI smoke) |
 | Neo4j, Graph Service, Simulation Service, Graph Explorer, Simulation Console | 4 | Implemented (CI smoke) |
 | Reporting Service, MinIO Object Lock, Report Console | 5 | Experimental fixture; Object Lock submit needs a suitable MinIO setup — [ADR-011](./adr/011-phase5-reporting-foundation.md) |
@@ -465,8 +465,8 @@ See [ADR-004](./adr/004-datastore-selection.md) for full rationale.
 
 ## 11. Related Documents
 
-- [domain-model.md](./domain-model.md) — Entities, personas, glossary
+- [domain-model.md](reference/domain-model.md) — Entities, personas, glossary
 - [data-flow.md](./data-flow.md) — Topics, schemas, end-to-end flows
-- [compliance-mapping.md](./compliance-mapping.md) — Regime → rule → check → report
-- [roadmap.md](./roadmap.md) — Phased implementation plan
+- [compliance-mapping.md](reference/compliance-mapping.md) — Regime → rule → check → report
+- [roadmap.md](history/roadmap.md) — Phased implementation plan
 - [adr/](./adr/) — Architecture decision records

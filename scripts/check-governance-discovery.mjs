@@ -37,7 +37,12 @@ assert.ok(!app.offers && !app.aggregateRating, 'No invented offers or ratings');
 const source = schema['@graph'].find((item) => item['@type'] === 'SoftwareSourceCode');
 assert.equal(source.codeRepository, 'https://github.com/SafetyMP/Financial-Digital-Twin-Compliance');
 
-const brief = html.indexOf('Before the funding meeting');
+const brief = html.indexOf('How much is the bank short?');
+const choice = html.indexOf('Which gap can you report?');
+assert.ok(brief >= 0 && choice > brief && choice < html.indexOf('id="correction-brief"'),
+  'Open with the CFO decision before the optional packet exercises');
+assert.match(html, /Withhold figure/);
+assert.doesNotMatch(html, /Your brief holds up|Revise the brief/, 'Leave the CFO decision open');
 const release = html.indexOf('Release at 09:10');
 assert.ok(brief >= 0 && release > brief, 'Introduce the funding problem before the payment instruction');
 assert.doesNotMatch(html, /cutoffs missed/, 'The initial case must leave the payment outcome open');

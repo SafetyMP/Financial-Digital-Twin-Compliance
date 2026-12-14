@@ -1,8 +1,24 @@
 # The funding brief after a correction
 
-The CFO needs to know whether she should line up extra funding, not just whether a dashboard number changed. Independent risk must preserve what the meeting saw, explain what the new records support, and name the owner of any unresolved issue. A revised estimate must not silently overwrite the original alert or be mistaken for an instruction to move money.
+## Brief the CFO
 
-## Why this slice, not another calculation engine?
+[Open the funding desk](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). At 10:00, €100m in projected net outflows exceeded €92m of liquid assets by €8m. Borrowing too much costs interest. Acting on too small a forecast could leave payments uncovered. You are the independent reviewer checking the estimate before the CFO acts.
+
+Choose a gap or withhold the figure. Compare your decision with the latest file alone. Then switch between the two times and the hypothetical replacement.
+
+| Source record | Latest file alone | What the reviewer can support |
+| --- | --- | --- |
+| 10:05 update | €0m | €92m in outflows matches available assets. Keep the original alert and reopen the review. |
+| 10:07 update | €18m | Withhold the revised figure. Both files claim to replace the original. Treasury must resolve the conflict. |
+| What if the second file replaced the first? | €18m | The sequence now supports €110m in outflows, a projected €18m gap. Reopen the review. |
+
+The last two cases differ by one predecessor ID. The desk runs the [same comparison](../apps/governance-console/src/lib/treasury-review.ts) as the connected workspace. Inspect the handoff to see both timestamps and the next owner. The download contains the model’s recommendation and source records. It neither sends a message nor records your practice answer.
+
+The amounts describe a fictional exposure. To evaluate this workflow, ask a second reviewer to reconstruct the decision using each of two methods, the existing spreadsheet and the exported handoff. Measure any unsupported estimates and time to recover the meeting record. This project has no measured savings from that comparison.
+
+## Where the project fits
+
+[Bank ALM & Liquidity Risk Engine](https://github.com/kunalsingh-finance/bank-alm-risk-engine) models cash flows and stress scenarios. [OpenMetadata](https://github.com/open-metadata/OpenMetadata/blob/main/openmetadata-spec/src/main/resources/json/schema/tests/testCaseResolutionStatus.json) tracks data quality incidents and their resolution. A risk team could use either upstream. This project focuses on reconciling an incoming schedule against the record of a particular funding meeting.
 
 | Public comparison | What it changed |
 | --- | --- |
@@ -12,7 +28,9 @@ The CFO needs to know whether she should line up extra funding, not just whether
 
 These sources describe other workflows. They are not a peer-runtime benchmark or a claim that those projects could not implement the same review.
 
-## What the reviewer can do
+## Practice four additional cases
+
+[Open the packet exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief). This separate exercise compares the 10:00 meeting record with a 10:10 follow-up.
 
 1. **Read the packet.** Start from the CFO’s question. See what was available by 10:00, then inspect one incoming Treasury packet.
 2. **Make the call.** Choose whether to keep the alert and reopen the review, request evidence, leave the existing review in place, or try replacing the alert.

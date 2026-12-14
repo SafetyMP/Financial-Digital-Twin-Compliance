@@ -7,7 +7,7 @@ plain language, accessible interactions, and accurate evidence labels central.
 
 Read [README.md](README.md) for the public entry point and
 [product vision](docs/product-vision.md) for scope. This file is the short working
-contract; use [the detailed agent guide](docs/agent-guide.md) only for the area at
+contract; use [the detailed agent guide](docs/contributors/agent-guide.md) only for the area at
 hand. Nested `AGENTS.md` files remain in force; do not flatten or delete them.
 
 ## Product and evidence boundaries
@@ -32,12 +32,12 @@ hand. Nested `AGENTS.md` files remain in force; do not flatten or delete them.
 
 | Area | Instructions and context |
 | --- | --- |
-| Demo or shared workspace UI | [demo contract](apps/governance-console/AGENTS.md), [redesign](docs/governance-redesign.md) |
+| Demo or shared workspace UI | [demo contract](apps/governance-console/AGENTS.md), [redesign](docs/history/governance-redesign.md) |
 | Connected routes, review integration | [connected contract](apps/governance-live/AGENTS.md), [integration](docs/governance-integration.md) |
 | Backend service | `services/<service>/AGENTS.md`, then the relevant implementation spec |
 | Kafka payload, CDC, idempotency, outbox | [data flow](docs/data-flow.md), [Kafka contracts](contracts/kafka/README.md) |
-| Setup and operation | [quick start](docs/quickstart.md), [deployment](docs/deployment.md), [operational gotchas](docs/agent-guide.md#operational-gotchas) |
-| Phase-specific maintenance, evals, worktrees | [detailed agent guide](docs/agent-guide.md) and the relevant linked handoff |
+| Setup and operation | [quick start](docs/quickstart.md), [deployment](docs/deployment.md), [operational gotchas](docs/contributors/agent-guide.md#operational-gotchas) |
+| Phase-specific maintenance, evals, worktrees | [detailed agent guide](docs/contributors/agent-guide.md) and the relevant linked handoff |
 
 Search before reading large files. Avoid repeatedly loading unchanged guidance.
 Do not read private chat transcripts, tool-session logs, or evaluation answer keys
@@ -101,7 +101,7 @@ least a build/compile or the touched package's tests. `./scripts/harness/verify.
 (or its wrapper `./scripts/verify.sh`) is the repository's static/hermetic gate;
 it does not replace Docker smoke. Run it or the relevant touched-package checks
 before claiming done. Do not claim a phase complete without its
-[retained exit criteria](docs/agent-guide.md#phase-completion-and-evaluation-criteria).
+[retained exit criteria](docs/contributors/agent-guide.md#phase-completion-and-evaluation-criteria).
 
 ## Collaboration and preservation
 
@@ -117,7 +117,7 @@ implementation. Historical tooling and corporate site-contract gates remain in
 
 ### Capture checklist
 
-Record durable project gotchas in [the detailed guide](docs/agent-guide.md) or the
+Record durable project gotchas in [the detailed guide](docs/contributors/agent-guide.md) or the
 owning service contract, with current source/test evidence. Keep temporary task
 state in a scoped handoff; avoid duplicating specs. Personal memory, global rules,
 and tool configuration require user authorization. Retained learning checks remain

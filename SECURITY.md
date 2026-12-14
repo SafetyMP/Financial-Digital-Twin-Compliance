@@ -48,4 +48,4 @@ The Compose stack is for local development and CI:
 - Review source and dependency changes, use the configured security checks, and verify findings on the actual commit being deployed.
 - A successful CI or CodeQL run is not a statement that all security risks have been eliminated.
 
-Non-security questions: [SUPPORT.md](SUPPORT.md).
+Non-security questions: [.github/SUPPORT.md](.github/SUPPORT.md).

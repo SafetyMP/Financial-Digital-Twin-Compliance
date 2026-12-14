@@ -6,7 +6,7 @@ Choose the public demo to evaluate the workflow, the connected development works
 
 [Open Financial Digital Twin](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). No account or backend is required.
 
-First [review a correction](LIQUIDITY-CORRECTION-REVIEW.md) and download your draft briefing note. The separate sensitivity exercise lets you compare Treasury’s original and revised 30-day cash outflows. Select an as-of date and handoff, then test the CFO’s pilot assumptions. Open the [case inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/) from the case to carry your selection into the timing and evidence trials. The inspector can reproduce a synthetic packet checksum in the browser. The connected service separately handles ledger verification.
+Choose which gap to report. Compare the first and second updates, then test a different replacement link using **What if**. Inspect the handoff or [read the worked examples](LIQUIDITY-CORRECTION-REVIEW.md). The separate sensitivity exercise lets you compare Treasury’s original and revised 30-day cash outflows. Select an as-of date and handoff, then test the CFO’s pilot assumptions. Open the [case inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/) from the case to carry your selection into the timing and evidence trials. The inspector can reproduce a synthetic packet checksum in the browser. The connected service separately handles ledger verification.
 
 To run that same demo locally, use Node 22:
 
@@ -87,7 +87,7 @@ docker compose -f docker-compose.dev.yml -f docker-compose.governance.yml \
 
 Development and demo ports bind to `127.0.0.1` on the Docker host, including the optional hardening services. Keep the documented demo credentials on a trusted development machine. For [remote development](deployment.md#remote-development), forward only the port you need. A healthy HTTP endpoint does not by itself prove a Kafka consumer is assigned partitions. Create the topics first.
 
-The smoke tests inject synthetic banking events. [The full CI workflow](../.github/workflows/ci.yml) is the reproducible sequence for prerequisites, Phase 1–4 smoke tests, UI proxies, and coverage gates. The [capability map](phase-journeys.md) locates individual tools and commands.
+The smoke tests inject synthetic banking events. [The full CI workflow](../.github/workflows/ci.yml) is the reproducible sequence for prerequisites, Phase 1–4 smoke tests, UI proxies, and coverage gates. The [capability map](reference/phase-journeys.md) locates individual tools and commands.
 
 ## 4. Verify the governance workflow end to end
 
@@ -126,6 +126,6 @@ See the E2E README for ports, artifacts, and cleanup of the `governance-e2e-loca
 | Missing ledger record but index available | The UI distinguishes PostgreSQL index fallback; inspect immudb connectivity |
 | Public Pages page differs from local source | Check the deployed commit in the Pages workflow, not only a local build |
 
-[Support](../SUPPORT.md) explains what to include in a reproducible report. Never attach credentials, real financial records, or customer data.
+[Support](../.github/SUPPORT.md) explains what to include in a reproducible report. Never attach credentials, real financial records, or customer data.
 
 [Back to the project overview](../README.md) · [Documentation index](README.md)

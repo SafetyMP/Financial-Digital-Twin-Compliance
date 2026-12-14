@@ -3,7 +3,7 @@
 **Status**: Accepted  
 **Date**: 2026-06-13  
 **Deciders**: Platform Architecture Team  
-**Supersedes**: Open items D1, D4, D9 in [roadmap.md](../roadmap.md)
+**Supersedes**: Open items D1, D4, D9 in [roadmap.md](../history/roadmap.md)
 
 ## Context
 
@@ -39,7 +39,7 @@ Phase 1 implementation (ingestion backbone + minimal twin) requires three archit
 - `docker-compose.dev.yml` runs: PostgreSQL (mock core banking), PostgreSQL (state store), Kafka (KRaft, 1 broker for dev), Schema Registry, Debezium Connect.
 - No cloud credentials required to start Phase 1 locally.
 - CI uses the same Compose stack (GitHub Actions service containers or `docker compose up -d`).
-- Document optional Confluent Cloud env vars in `docs/phase1-implementation-spec.md` for teams that prefer managed dev Kafka.
+- Document optional Confluent Cloud env vars in `docs/history/phase1-implementation-spec.md` for teams that prefer managed dev Kafka.
 
 **Rationale**: Local-first dev matches Phase 1 exit criteria (events flow end-to-end without external deps). Managed Kafka adds cost and credential friction for initial scaffolding. ADR-001 already specifies KRaft for production; local KRaft keeps dev/prod parity.
 
@@ -80,7 +80,7 @@ Phase 1 implementation (ingestion backbone + minimal twin) requires three archit
 
 ## References
 
-- [roadmap.md](../roadmap.md) — Phase 1 scope and open decisions
+- [roadmap.md](../history/roadmap.md) — Phase 1 scope and open decisions
 - [ADR-001](./001-kafka-flink-streaming.md) — Kafka + Flink
 - [ADR-004](./004-datastore-selection.md) — PostgreSQL entity store
-- [phase1-implementation-spec.md](../phase1-implementation-spec.md) — Executable handoff
+- [phase1-implementation-spec.md](../history/phase1-implementation-spec.md) — Executable handoff

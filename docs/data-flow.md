@@ -17,7 +17,7 @@ The static Pages demo uses synthetic fixtures and browser storage instead of thi
 
 The tables and examples below retain the original broader design alongside implemented contracts. Topic counts, retention targets, proposed consumers, and reporting flows are not guarantees of the local runtime. Current local topics are created by [create-kafka-topics.sh](../scripts/create-kafka-topics.sh); published wire fixtures are in [contracts/kafka](../contracts/kafka/README.md). Create topics before starting consumer groups. Reporting examples refer to the local-name XML fixture, not XBRL/SDMX filing.
 
-See [architecture](architecture.md), [domain model](domain-model.md), and [compliance mapping](compliance-mapping.md).
+See [architecture](architecture.md), [domain model](reference/domain-model.md), and [compliance mapping](reference/compliance-mapping.md).
 
 ## 1. Event Envelope
 

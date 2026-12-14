@@ -13,7 +13,7 @@ bad() { echo "FAIL $*"; fail=1; }
 echo "== Agent learning hygiene =="
 
 # Required docs
-for f in AGENTS.md docs/handoff-continuation.md; do
+for f in AGENTS.md docs/contributors/handoff-continuation.md; do
   if [[ -f "$f" ]]; then ok "$f present"; else bad "missing $f"; fi
 done
 

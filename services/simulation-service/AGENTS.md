@@ -2,7 +2,7 @@
 
 Python FastAPI service for deterministic stress simulation (Phase 4).
 
-Parent contract: [AGENTS.md](../../AGENTS.md). Audit envelope: [docs/phase4-implementation-spec.md](../../docs/phase4-implementation-spec.md) §5.3.
+Parent contract: [AGENTS.md](../../AGENTS.md). Audit envelope: [docs/history/phase4-implementation-spec.md](../../docs/history/phase4-implementation-spec.md) §5.3.
 
 ## Layout
 

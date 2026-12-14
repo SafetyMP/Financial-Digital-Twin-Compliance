@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { issues, scenarioImpact } from '../lib/demo';
 import { liquidityHandoff, schedules } from '../lib/liquidity-handoff';
-import { openingRecords } from '../lib/northstar-correction-packets';
+import FundingDesk from './FundingDesk';
 import { options, queryFor, type Sponsor } from '../lib/northstar-case';
 import { useNorthstarCase } from './useNorthstarCase';
 import IntradayReplay from './IntradayReplay';
@@ -30,27 +30,9 @@ export default function LiquidityCase() {
   const riskInspector = '/workspace/' + queryFor({...selection, stage: 'snapshot'});
 
   return <main className={styles.case}>
-    <header className={styles.mast}>
-      <strong>Financial Digital Twin</strong><Link href={inspector}>Technical guide</Link>
-    </header>
-    <section className={styles.lead} aria-labelledby="case-title" data-case-opening="finance">
-      <div>
-        <p className={styles.eyebrow}>Northstar Bank · Treasury briefing</p>
-        <h1 id="case-title">Before the funding meeting</h1>
-        <p>You’re Northstar’s independent risk reviewer. A projected <strong>€{openingRecords[1].amount - openingRecords[0].amount} million shortfall</strong> triggered an alert. Now Treasury has sent another file. The chief financial officer (CFO) needs to decide whether to borrow.</p>
-        <p>Unnecessary borrowing costs money. Missing a real gap could delay payments. Check which figures the CFO can use.</p>
-        <a className={styles.action} href="#correction-brief">Make the briefing call</a>
-        <p className={styles.provenance}>All financial data is synthetic. You can replay every choice.</p>
-      </div>
-      <figure className={styles.brief}>
-        <figcaption>10:00 UTC · Funding brief</figcaption>
-        <dl>
-          <div><dt>€{openingRecords[0].amount} million</dt><dd>Assets the bank can turn into cash</dd></div>
-          <div><dt>€{openingRecords[1].amount} million</dt><dd>Projected net outflows over 30 days of stress</dd></div>
-        </dl>
-        <p className={styles.definition}><strong>10:10 UTC · From the CFO</strong><br/>“What changed since 10:00? Show me the records behind your recommendation.”</p>
-      </figure>
-    </section>
+    <FundingDesk inspector={inspector}/>
+    <details className={styles.library}>
+      <summary>Practice four more cases, replay payments or price a pilot</summary>
     <CorrectionBrief />
     <section className={styles.extension} aria-labelledby="extensions-title">
       <p className={styles.eyebrow}>Optional exercises</p>
@@ -189,5 +171,6 @@ export default function LiquidityCase() {
         </details>
       </div>
     </section>
+    </details>
   </main>;
 }

@@ -10,7 +10,7 @@ contact_links:
     url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/ROADMAP.md
     about: Available capabilities, next priorities, and limitations
   - name: Support and contribution guide
-    url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/SUPPORT.md
+    url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SUPPORT.md
     about: Where to get help and what to include in a report
   - name: Security vulnerability
     url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/security/advisories/new

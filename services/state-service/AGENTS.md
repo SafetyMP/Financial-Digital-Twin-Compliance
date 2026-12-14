@@ -44,7 +44,7 @@ Repo gate: `./scripts/run-live-evals.sh --full` requires **≥35%** total covera
 
 ## Context efficiency (state-service work)
 
-- Load this file + the one package you are changing; do not preload `docs/architecture.md` or `docs/roadmap.md`.
+- Load this file + the one package you are changing; do not preload `docs/architecture.md` or `docs/history/roadmap.md`.
 - Grep for symbols before opening `store.go` or `handlers.go` (large files).
 - Never read `agent-transcripts/` to debug — reproduce with `go test` and smoke scripts.
 
