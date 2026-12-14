@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { fundingBrief, type Scenario } from '../lib/funding-brief';
 import { HandoffCard } from './TreasuryHandoff';
 import styles from './FundingDesk.module.css';
@@ -13,14 +12,14 @@ const cases = [
 ] as const;
 
 const reasons = {
-  single: 'The first update replaces the original forecast. Available funds now cover projected payments exactly. Reopen the review and keep the meeting record.',
-  conflict: 'Both updates say they replace the original forecast. The later one never cancels the earlier update. Ask Treasury which forecast stands before the CFO borrows.',
-  successor: 'The amounts are unchanged, but the second update now cancels the first. The CFO can use the higher estimate. Reopen the review and keep the meeting record.',
+  single: 'The first update replaces the original forecast. Available funds now cover projected payments exactly. Overwriting the alert would hide why the CFO considered borrowing.',
+  conflict: 'Both updates replace the original forecast. Picking the newest email would present a disputed €18m gap as settled.',
+  successor: 'The second update explicitly replaces the first. The same €18m now has a clear source. The CFO can use it to reassess funding.',
 };
 
 const amount = (value: number) => '€' + value + 'm';
 
-export default function FundingDesk({ inspector }: { inspector: string }) {
+export default function FundingDesk() {
   const [scenario, setScenario] = useState<Scenario>('conflict');
   const [choice, setChoice] = useState<number | null | undefined>(undefined);
   const draft = useRef<HTMLDivElement>(null);
@@ -81,7 +80,7 @@ export default function FundingDesk({ inspector }: { inspector: string }) {
       </figure>
       <div className={styles.paper} ref={draft}>
           <h2>Which gap can you report?</h2>
-          <p className={styles.hint}>Choose a figure for the {latest.recordedAt.slice(11,16)} briefing or ask Treasury to clarify.</p>
+          <p className={styles.hint}>Decide what the CFO can use at {latest.recordedAt.slice(11,16)} and see who must act next.</p>
           <div className={styles.options} role="group" aria-label="Proposed funding gap">
             {options.map(item => <button key={String(item)} aria-pressed={choice === item} onClick={() => setChoice(item)}>
               {item === null ? 'Withhold figure' : amount(item)}
@@ -92,9 +91,16 @@ export default function FundingDesk({ inspector }: { inspector: string }) {
               <>
                 <div className={styles.comparison}>
                   <p>Latest file alone<b>{amount(lastFileGap)}</b></p>
-                  <p>Twin checks replacements<b>{supportedGap === null ? 'Withheld' : amount(supportedGap)}</b></p>
+                  <p>After checking revisions<b>{supportedGap === null ? 'Withheld' : amount(supportedGap)}</b></p>
                 </div>
                 <p className={styles.outcome}><strong>{choice === supportedGap ? 'Your brief holds up.' : 'Revise the brief.'}</strong> {reasons[scenario]}</p>
+                <div className={styles.record}>
+                  <p><strong>{handoff.data.decision}</strong> · Next owner · {handoff.data.owner}</p>
+                  <p>{supportedGap === null
+                    ? 'Escalate the conflict to Treasury for one confirmed forecast before borrowing.'
+                    : 'Ask risk to compare the replacement with the original and update the funding lead.'}</p>
+                  <p>The handoff keeps the 10:00 meeting’s <b>{amount(originalGap)} gap</b> and {arrivals.length === 1 ? 'the new forecast' : 'both updates'} together so the next reviewer can reconstruct the decision.</p>
+                </div>
               </>}
           </div>
           {choice !== undefined && <details key={scenario} className={styles.export}>
@@ -104,7 +110,6 @@ export default function FundingDesk({ inspector }: { inspector: string }) {
         </div>
       <footer>
         <p>All financial data is synthetic. Nothing is sent. This exercise cannot authorize funding.</p>
-        <div><a href="#correction-brief">More briefing cases</a><Link href={inspector}>Original alert workspace</Link></div>
       </footer>
     </div>
   </section>;

@@ -28,7 +28,9 @@ The amounts describe a fictional exposure. To evaluate this workflow, ask a seco
 
 These sources describe other workflows. They are not a peer-runtime benchmark or a claim that those projects could not implement the same review.
 
-## Practice four additional cases
+## Training archive
+
+Older bookmarks open a separate set of records. **Back to CFO briefing** returns to a fresh sheet.
 
 [Open the packet exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief). This separate exercise compares the 10:00 meeting record with a 10:10 follow-up.
 

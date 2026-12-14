@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { issues, scenarioImpact } from '../lib/demo';
 import { liquidityHandoff, schedules } from '../lib/liquidity-handoff';
 import FundingDesk from './FundingDesk';
@@ -12,7 +13,38 @@ import styles from './LiquidityCase.module.css';
 
 const issue = issues.find((item) => item.id === 'GOV-1042')!;
 const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+// Keep previously published bookmarks reachable without mixing their independent
+// records or selections into the CFO's forecast sheet.
+const bookmarks = new Set([
+  'correction-brief', 'correction-heading', 'correction-packet', 'extensions-title',
+  'payments-desk', 'desk-title', 'settlement-window', 'scenario-title', 'handoff-title',
+  'schedule-date', 'pilot-title', 'reviews', 'minutes', 'technical-title',
+]);
+
 export default function LiquidityCase() {
+  const [target, setTarget] = useState('');
+  useEffect(() => {
+    const read = () => {
+      const key = window.location.hash.slice(1);
+      setTarget(bookmarks.has(key) ? key : '');
+    };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  }, []);
+  useEffect(() => {
+    if (!target) return;
+    const anchor = document.getElementById(target);
+    const exercise = anchor?.closest('details');
+    if (exercise) exercise.open = true;
+    anchor?.scrollIntoView({ block: 'start' });
+  }, [target]);
+  return <main className={styles.case}>
+    {target ? <TrainingArchive/> : <FundingDesk/>}
+  </main>;
+}
+
+function TrainingArchive() {
   const { selection, update } = useNorthstarCase();
   const { outflows: amount, period, action, reviews, minutes, sponsor } = selection;
   const inspector = '/workspace/' + queryFor(selection);
@@ -29,10 +61,11 @@ export default function LiquidityCase() {
   const deskInspector = '/workspace/' + queryFor({...selection, stage: 'settlement'});
   const riskInspector = '/workspace/' + queryFor({...selection, stage: 'snapshot'});
 
-  return <main className={styles.case}>
-    <FundingDesk inspector={inspector}/>
-    <details className={styles.library}>
-      <summary>Practice four more cases, replay payments or price a pilot</summary>
+  return <div className={styles.library}>
+    <header className={styles.archiveBar}>
+      <h1>Training archive</h1>
+      <a href="./">Back to CFO briefing</a>
+    </header>
     <CorrectionBrief />
     <section className={styles.extension} aria-labelledby="extensions-title">
       <p className={styles.eyebrow}>Optional exercises</p>
@@ -171,6 +204,5 @@ export default function LiquidityCase() {
         </details>
       </div>
     </section>
-    </details>
-  </main>;
+  </div>;
 }

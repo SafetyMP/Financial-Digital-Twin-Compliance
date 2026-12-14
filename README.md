@@ -4,14 +4,13 @@
 
 [**Brief the CFO in the interactive case**](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Worked examples](docs/LIQUIDITY-CORRECTION-REVIEW.md) · [Documentation](docs/README.md)
 
-As the risk reviewer, choose what to report. Then change one detail about which file replaces which. The twin preserves the meeting record, identifies the estimate supported at each cutoff and prepares a handoff for the next reviewer. The demo uses fictional records and moves no money.
+As the risk reviewer, choose what to report. Then change one detail about which file replaces which. The twin preserves the meeting record, identifies the estimate supported at each cutoff and prepares a handoff for the next reviewer. Open **Inspect and download the handoff** to trace the source records without leaving your briefing. The demo uses fictional records and moves no money.
 
 ## Choose a starting point
 
 | Your role | What you can try |
 | --- | --- |
 | Treasury or risk lead | [Replay the forecast](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) and compare the result with simply opening the latest file. |
-| Reviewer or trainer | [Practice four source checks](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief) or [trace a separate dollar payment](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#payments-desk). |
 | Developer | [Connect the review workspace](docs/governance-integration.md#compare-treasury-schedules) to save comparisons and reopen the history in PostgreSQL. |
 | Platform engineer | [Run the reference stack](docs/quickstart.md#3-start-the-full-engineering-reference-stack) or [inspect its architecture](docs/architecture.md). |
 
