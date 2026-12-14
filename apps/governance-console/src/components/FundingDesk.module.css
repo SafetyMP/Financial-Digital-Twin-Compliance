@@ -84,6 +84,9 @@
 .comparison p { font-size: .92rem; }
 .comparison b { display: block; font: 500 1.65rem Georgia, serif; margin-top: .25rem; }
 .comparison p:first-child { color: var(--muted); }
+.record { max-width: 65ch; padding: .85rem 1rem; margin: 1rem auto 0; border-left: 3px solid var(--ink); background: #edf2eb; }
+.record p + p { margin-top: .35rem; }
+.record p:last-child { color: var(--muted); font-size: .92rem; }
 .export { margin: 1rem auto 0; max-width: 65ch; }
 .export summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
 .desk footer { border-top: 1px solid var(--rule); margin-top: 1.35rem; padding-top: 1rem; text-align: center; color: var(--muted); font-size: .82rem; }

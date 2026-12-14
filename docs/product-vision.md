@@ -2,6 +2,10 @@
 
 Financial Digital Twin helps governance professionals at financial institutions understand monitored issues, inspect supporting evidence, and record a review in one workspace. Ease of use is the primary product priority: a reviewer should not need to know the service topology to complete the task.
 
+## What changes for a funding meeting
+
+An emailed replacement forecast can erase the reason for a funding alert. In the [CFO briefing](https://safetymp.github.io/Financial-Digital-Twin-Compliance/), the same €18m gap calls for different action depending on which forecast the second update replaces. Risk can reopen a supported estimate. A conflict goes back to Treasury for clarification. Both handoffs retain what the meeting knew and the incoming records so the next reviewer can reconstruct the decision. The exercise produces a local draft. The [connected workflow](governance-integration.md#compare-treasury-schedules) lets a reviewer record an acknowledgement or escalation with the comparison in review history.
+
 ## The review journey
 
 1. **Find what needs attention.** Search and filter the loaded issue queue by severity and review status.

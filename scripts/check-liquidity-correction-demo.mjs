@@ -49,6 +49,10 @@ try {
       const replay = JSON.parse(execFileSync(process.execPath, [
         '--experimental-strip-types', 'apps/governance-console/scripts/replay-handoff.mjs',
       ], { input, encoding: 'utf8' }));
+      const record = await status.innerText();
+      assert.ok(record.includes(replay.owner) && record.includes(replay.decision));
+      assert.match(record, /10:00 meeting’s €8m gap/);
+      if (outflows === null) assert.match(record, /newest email.*Escalate the conflict to Treasury/s);
       assert.equal(replay.input.arrivals.length, count);
       assert.equal(replay.review.meeting.outflows.amount, 100);
       assert.equal(replay.review.followUp.outflows?.amount ?? null, outflows);
