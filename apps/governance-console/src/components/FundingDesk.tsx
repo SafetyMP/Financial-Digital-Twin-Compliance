@@ -61,7 +61,10 @@ function Pilot() {
   const [plan, setPlan] = useState('');
   const { netCapacity, breakEven } = pilotValue(volume, minutes);
   const money = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  return <section className={styles.stage} aria-labelledby="pilot">
+  const scale = Math.max(15000, netCapacity + 12000);
+  return <section className={styles.pilot} aria-labelledby="pilot">
+    <div>
+    <p className={styles.kicker}>Investment decision · Year one</p>
     <h3 id="pilot">Which process would you fund?</h3>
     <p>As CFO, weigh a €12,000 first-year pilot against time freed for other work at €60 per hour. Adjust these assumptions. No time savings have been measured.</p>
     <div className={styles.inputs}>
@@ -74,10 +77,17 @@ function Pilot() {
           onChange={event => { setMinutes(Number(event.target.value)); setPlan(''); }}/>
       </label>
     </div>
+    </div>
+    <div className={styles.pilotChart}>
+      <div>Estimated value of time <b>{money.format(netCapacity + 12000)}</b></div>
+      <div className={styles.measure}><span style={{width: (netCapacity + 12000) / scale * 100 + '%'}}/></div>
+      <div>Pilot cost <b>€12,000</b></div>
+      <div className={styles.measure}><span style={{width: 12000 / scale * 100 + '%'}}/></div>
     <p className={styles.record} aria-live="polite">
       Break-even <b>{breakEven.toLocaleString('en-IE', { maximumFractionDigits: 1 })} minutes per review</b>
       <br/>Estimated value of freed time less pilot cost <b>{money.format(netCapacity)}</b>
     </p>
+    </div>
     <div className={styles.actions} role="group" aria-label="Choose a workflow">
       {['Keep email', 'Test a checklist', 'Pilot shared reviews'].map(option =>
         <button key={option} aria-pressed={option === plan} onClick={() => setPlan(option)}>{option}</button>)}
@@ -122,8 +132,11 @@ function SameCoverage() {
 function FundingChoice({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
   const [funds, setFunds] = useState<number | null>(null);
   const uncertain = brief.supportedGap === null;
-  return <section className={styles.stage} aria-labelledby="funding-choice">
-    <h3 id="funding-choice">CFO · Test a borrowing amount</h3>
+  return <section className={styles.funding} aria-labelledby="funding-choice">
+    <div className={styles.borrow}>
+    <div>
+    <p className={styles.kicker}>03 / 03 · CFO decision</p>
+    <h3 id="funding-choice">Test a borrowing amount</h3>
     <p>{uncertain
       ? 'While Treasury resolves the conflict, test the effect of either forecast. Neither is confirmed.'
       : 'Compare proposed borrowing with the supported shortfall. Extra funds can cost interest. A remaining gap leaves payments exposed.'}</p>
@@ -131,14 +144,22 @@ function FundingChoice({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
       {[0, 8, 18].map(value => <button key={value} aria-pressed={funds === value}
         onClick={() => setFunds(value)}>{value ? 'Borrow ' + amount(value) : 'No borrowing'}</button>)}
     </div>
+    </div>
+    <div className={styles.exposure} role="status">
+      <div className={styles.axis}><span>Still uncovered</span><span>Unused borrowing</span></div>
+      {fundingOutcomes(brief, funds ?? 0).map(row => <div key={row.time}>
+        <p>{uncertain ? 'If Treasury confirms ' : 'Using '}{row.time} · {amount(row.gap)} gap</p>
+        <div className={styles.balance} aria-hidden="true">
+          <span style={{ width: row.uncovered / 18 * 50 + '%' }}/>
+          <span style={{ width: row.unused / 18 * 50 + '%' }}/>
+        </div>
+        <b>{row.unused ? amount(row.unused) + ' in unused borrowing' :
+          row.uncovered ? amount(row.uncovered) + ' still uncovered' : 'The projected gap is exactly covered'}</b>
+      </div>)}
+      {funds === null && <p>Before borrowing · Choose an amount to compare.</p>}
+    </div>
+    </div>
     {funds !== null && <>
-      <div role="status" className={styles.record}>
-        {fundingOutcomes(brief, funds).map(row => <p key={row.time}>
-          {uncertain ? 'If Treasury confirms ' : 'Using '}{row.time} · {amount(row.gap)} gap<br/>
-          <b>{row.unused ? amount(row.unused) + ' in unused borrowing' :
-            row.uncovered ? amount(row.uncovered) + ' still uncovered' : 'The projected gap is exactly covered'}</b>
-        </p>)}
-      </div>
       <SameCoverage/>
       <Pilot key={funds}/>
     </>}
@@ -162,6 +183,7 @@ export default function FundingDesk() {
   const { handoff, latest, originalGap, lastFileGap, supportedGap } = brief;
   const expected = handoff.review.followUp.outflows?.id ?? 'withhold';
   const { assets, original, arrivals } = handoff.data.input;
+  const fork = arrivals.length === 2 && arrivals[1].supersedes === original.id;
   const firstGap = Math.max(0, arrivals[0].amount - assets.amount);
   const options = firstGap === lastFileGap ? [firstGap, originalGap, null] : [lastFileGap, firstGap, null];
   return <section className={styles.desk} data-case-opening="finance" aria-labelledby="funding-question">
@@ -175,48 +197,72 @@ export default function FundingDesk() {
           </svg>
           Northstar Bank
         </strong>
-        <span>Financial Digital Twin<br/>Synthetic case · 14 Nov</span>
+        <span>Financial Digital Twin</span>
+        <CutoffReplay key={scenario} brief={brief}/>
       </header>
-      <h1 id="funding-question">How much is the bank short?</h1>
-      <p className={styles.intro}>As independent risk reviewer, brief the CFO before she borrows. Too much costs interest. Too little could delay payments.</p>
-      <p className={styles.memo}>
-        <b>10:00 meeting</b> &nbsp; The bank has <b>€{assets.amount} million</b> available against <b>€{original.amount} million</b> due over 30 days of stress. Treasury has revised that <b>€{originalGap} million shortfall</b>.
-      </p>
+      <div className={styles.hero}>
+        <div>
+          <p className={styles.kicker}>Treasury &nbsp; / &nbsp; 14 November &nbsp; / &nbsp; Synthetic case</p>
+          <h1 id="funding-question">How much is the bank short?</h1>
+          <p className={styles.intro}>As independent risk reviewer, brief the CFO before she borrows. Too much costs interest. Too little could delay payments.</p>
+        </div>
+        <aside className={styles.memo}>
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            {Array.from({length: 32}, (_, i) => <ellipse key={i} cx="90" cy="90" rx="87" ry="41" transform={'rotate(' + (i * 5.625) + ' 90 90)'}/>)}
+          </svg>
+          <b>10:00 meeting</b>
+          <span>€{assets.amount} million available against €{original.amount} million due over 30 days of stress.</span>
+          <strong>€{originalGap} million shortfall</strong>
+        </aside>
+      </div>
       <div className={styles.tabs} role="group" aria-label="Replay Treasury updates">
         {cases.map(([key, time, label]) => <button key={key} aria-pressed={scenario === key}
           onClick={() => { if (scenario !== key) { setScenario(key); setChoice(undefined); setCitation(''); } }}>
           <b>{time}</b> {label}
         </button>)}
       </div>
-      <figure className={styles.ledger}>
-        <figcaption>
-          <strong>30-day forecast</strong>
-          <div><span>Available · {amount(assets.amount)}</span><span>Shortfall</span></div>
-        </figcaption>
-        <div className={styles.headings} aria-hidden="true">
-          <span>At the desk</span><span>Replaces</span><span>Net due</span><span>How much is covered?</span><span>Gap</span>
-        </div>
-        {[{ ...original, supersedes: null }, ...arrivals].map((row, i) => {
-          const gap = Math.max(0, row.amount - assets.amount);
-          const replaces = row.supersedes === original.id ? '10:00 original' : '10:05 update';
-          return <div key={row.id} className={styles.entry}>
-            <b>{i ? row.recordedAt.slice(11,16) + ' update' : '10:00 original'}</b>
-            <span>{i ? <><em>Replaces </em>{replaces}</> : 'Meeting record'}</span>
-            <strong>{amount(row.amount)}<em> due</em></strong>
-            <div className={styles.track} aria-hidden="true">
-              <div style={{ width: Math.min(assets.amount, row.amount) / 110 * 100 + '%' }}/>
-              <span style={{ width: gap / 110 * 100 + '%' }}/>
-            </div>
-            <strong>{amount(gap)}<em> gap</em></strong>
-          </div>;
-        })}
-      </figure>
-      <div className={styles.paper} ref={draft}>
+      <div className={styles.review}>
+        <figure className={styles.ledger}>
+          <figcaption><strong>Forecast history</strong><span>{arrivals.length === 1 ? '1 update' : fork ? '2 competing updates' : '2 linked updates'}</span></figcaption>
+          <div className={styles.graph}>
+            <svg viewBox={arrivals.length === 1 ? '0 0 60 200' : '0 0 60 300'} preserveAspectRatio="none" aria-hidden="true">
+              <path d="M51 50 H34 Q25 50 25 60 V140 Q25 150 34 150 H51"/>
+              <path d="M43 142 L51 150 43 158"/>
+              {arrivals.length === 2 && <>
+                <path d={fork ? 'M51 50 H14 Q5 50 5 60 V240 Q5 250 14 250 H51' : 'M51 150 H34 Q25 150 25 160 V240 Q25 250 34 250 H51'}/>
+                <path d="M43 242 L51 250 43 258"/>
+              </>}
+              <circle cx="51" cy="50" r="4"/>
+            </svg>
+            {[{ ...original, supersedes: null }, ...arrivals].map((row, i) => {
+              const gap = Math.max(0, row.amount - assets.amount);
+              return <div key={row.id} className={styles.entry} data-cited={row.id === citation}>
+                <div>
+                  <b>{i ? row.recordedAt.slice(11,16) + ' update' : '10:00 original'}</b>
+                  <small>{i ? 'Replaces ' + (row.supersedes === original.id ? '10:00' : '10:05') : 'Meeting record'}</small>
+                </div>
+                <div>
+                  <strong>{amount(row.amount)}</strong> due
+                  <div className={styles.track} aria-hidden="true">
+                    <div style={{ width: Math.min(assets.amount, row.amount) / 110 * 100 + '%' }}/>
+                    <span style={{ width: gap / 110 * 100 + '%' }}/>
+                  </div>
+                </div>
+                <div><strong>{amount(gap)}</strong><small>gap</small></div>
+              </div>;
+            })}
+          </div>
+          <p className={styles.legend}><span>Available · {amount(assets.amount)}</span><span>Shortfall</span></p>
+          <p className={styles.readout} aria-live="polite">{fork ? 'Two updates point back to 10:00. Which one can the bank rely on?' : arrivals.length === 1 ? 'The 10:05 forecast replaces the original. Later records are outside this cutoff.' : 'Only one reference changed. The 10:07 forecast now replaces the 10:05 update.'}</p>
+        </figure>
+        <div className={styles.paper} ref={draft}>
+          <p className={styles.kicker}>{choice === undefined ? '01 / 03 · Risk review' : '02 / 03 · Source check'} &nbsp; · &nbsp; {latest.recordedAt.slice(11,16)} UTC</p>
           <h2>Which gap can you report?</h2>
-          <p className={styles.hint}>Decide what the CFO can use at {latest.recordedAt.slice(11,16)} and see who must act next.</p>
-          <div className={styles.options} role="group" aria-label="Proposed funding gap">
-            {options.map(item => <button key={String(item)} aria-pressed={choice === item} onClick={() => { setChoice(item); setCitation(''); }}>
-              {item === null ? 'Withhold figure' : amount(item)}
+          {choice === undefined && <p className={styles.instruction}>Choose the figure to put in the CFO’s brief. A colleague will check your source.</p>}
+          <div className={styles.options} data-chosen={choice !== undefined} role="group" aria-label="Proposed funding gap">
+            {options.map(item => <button key={String(item)} aria-label={item === null ? 'Withhold figure' : amount(item)} aria-pressed={choice === item} onClick={() => { setChoice(item); setCitation(''); }}>
+              <strong>{item === null ? 'Withhold figure' : amount(item)}</strong>
+              <small aria-hidden="true">{item === null ? 'Ask Treasury' : item === 0 ? 'Fully covered' : 'Projected gap'}</small>
             </button>)}
           </div>
           {choice !== undefined && <section className={styles.stage} aria-labelledby="receiver">
@@ -234,15 +280,19 @@ export default function FundingDesk() {
               <button aria-pressed={citation === 'withhold'} onClick={() => setCitation('withhold')}>Withhold update</button>
             </div>
           </section>}
-          <div role="status" aria-atomic="true" ref={finding} data-testid="review-finding">
+        </div>
+      </div>
+      <div className={styles.finding} role="status" aria-atomic="true" ref={finding} data-testid="review-finding">
             {citation &&
               <>
                 <div className={styles.comparison}>
                   <p>Latest file alone<b>{amount(lastFileGap)}</b></p>
                   <p>After checking revisions<b>{supportedGap === null ? 'Withheld' : amount(supportedGap)}</b></p>
                 </div>
+                <div>
                 <p className={styles.outcome}><strong>{citation === expected ? 'Source check passed.' : 'Check the source again.'}</strong> {expected === 'withhold' ? 'No single revision supports an updated figure.' : 'Cite ' + expected + ' for the current estimate.'}</p>
                 <p className={styles.outcome}><strong>{choice === supportedGap ? 'Your brief holds up.' : 'Revise the brief.'}</strong> {reasons[scenario]}</p>
+                </div>
                 <div className={styles.record}>
                   <p><strong>{handoff.data.decision}</strong> · Next owner · {handoff.data.owner}</p>
                   <p>{supportedGap === null
@@ -258,8 +308,6 @@ export default function FundingDesk() {
           </details>}
           {citation && citation !== expected && <p className={styles.hint}>Choose another source above to continue to the CFO.</p>}
           {citation === expected && <FundingChoice brief={brief}/>}
-        </div>
-      <CutoffReplay key={scenario} brief={brief}/>
       <footer>
         <p>All financial data is synthetic. Nothing is sent. This exercise cannot authorize funding.</p>
       </footer>
