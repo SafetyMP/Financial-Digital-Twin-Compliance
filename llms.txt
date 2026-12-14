@@ -2,7 +2,7 @@
 
 > An open-source governance workspace for financial institutions: understand issues, follow evidence, and record reviews. Includes a synthetic GitHub Pages demo and a connected development workspace backed by alert and audit services.
 
-The public demo compares Northstar’s forecast revisions and produces a downloadable handoff. Legacy training bookmarks use independent data. The briefing has its own source details and download. Connected reviews are persisted in PostgreSQL; linked alert evidence and explicit chain verification use the audit service and immudb. The connected runtime uses a configured development reviewer, not production end-user authentication. Acknowledgement and escalation do not resolve an issue or approve a policy exception. This is not a certified regulatory reporting product.
+The public demo compares Northstar’s forecast revisions and lets a second reviewer cite or withhold a schedule. Legacy training bookmarks use independent data. The technical cutoff replay and CFO pilot model run in the briefing. Connected reviews are persisted in PostgreSQL; linked alert evidence and explicit chain verification use the audit service and immudb. The connected runtime uses a configured development reviewer, not production end-user authentication. Acknowledgement and escalation do not resolve an issue or approve a policy exception. This is not a certified regulatory reporting product.
 
 This file is an optional documentation index for readers and tools. It does not grant permissions, override user instructions, or guarantee discovery or indexing.
 

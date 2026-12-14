@@ -1,10 +1,12 @@
 # Financial Digital Twin
 
-**Which forecast can the CFO use?** Northstar Bank projected an €8 million gap. Treasury sent two updates. Using the latest file could lead the bank to borrow against a figure nobody has reconciled.
+**Which forecast can the CFO defend?** Northstar Bank projected an €8 million gap. Treasury can refresh its spreadsheet in seconds. Overwriting the morning forecast leaves the next reviewer guessing why the bank considered borrowing. Keep that meeting record and link each correction to the figure it replaces.
 
 [**Brief the CFO in the interactive case**](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Worked examples](docs/LIQUIDITY-CORRECTION-REVIEW.md) · [Documentation](docs/README.md)
 
-As the risk reviewer, choose what to report. Then change one detail about which file replaces which. The twin preserves the meeting record, identifies the estimate supported at each cutoff and prepares a handoff for the next reviewer. Open **Inspect and download the handoff** to trace the source records without leaving your briefing. The demo uses fictional records and moves no money.
+[SafetyMP · What the CFO knew at 10:00](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md) explains why the risk director should test whether a second reviewer can defend the number. Compare review time, payments left uncovered and unused borrowing. A checklist may be enough.
+
+Choose a figure, cite the source as the receiving reviewer, then test a borrowing amount. **Technical · Replay the evidence cutoff** changes what was known without losing your decisions. The demo uses fictional records and moves no money.
 
 ## Choose a starting point
 
