@@ -14,7 +14,7 @@
 
 ## Choose a starting point
 
-[Run the console](#run-the-demo) · [Pipeline and services](#pipeline-and-services) · [Specialist tools](#specialist-tools) · [Build and integration checks](#build-and-integration-checks)
+[Local demo](#run-the-demo) · [Connected review](#run-the-connected-workspace) · [Pipeline and services](#pipeline-and-services) · [Specialist tools](#specialist-tools) · [Build and integration checks](#build-and-integration-checks)
 
 | Code path | How it works |
 | --- | --- |
@@ -40,6 +40,33 @@ Choose **Explore the platform** inside Technical for [20 feature comparisons](ap
 
 [Worked examples](docs/product/liquidity-correction.md) · [Why the meeting record matters](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md)
 
+## Run the connected workspace
+
+Use the [connected app](apps/governance-live/src/app/page.tsx) on a trusted development machine with synthetic data. The following commands assume Node 22 and [running alert and audit services](docs/governance-integration.md#run-with-existing-services) with PostgreSQL, Kafka and immudb. The alert service needs its review migration 003. For a new environment, follow the [full stack setup](docs/quickstart.md#3-start-the-full-engineering-reference-stack) instead.
+
+From the repository root, install both apps because the connected server imports the shared UI. The tests check the gateway and adapter without starting the upstream services.
+
+```sh
+npm ci --prefix apps/governance-console
+npm ci --prefix apps/governance-live
+npm test --prefix apps/governance-live
+npm run build --prefix apps/governance-live
+ALERT_SERVICE_URL=http://127.0.0.1:8085 \
+AUDIT_SERVICE_URL=http://127.0.0.1:8090 \
+GOVERNANCE_ORIGIN=http://127.0.0.1:3006 \
+GOVERNANCE_PRINCIPAL=governance-reviewer-dev \
+npm start --prefix apps/governance-live
+```
+
+Open [127.0.0.1:3006](http://127.0.0.1:3006). The [gateway](apps/governance-live/src/lib/gateway.ts) requires the configured origin for writes and supplies a development reviewer identity. There is no end-user authentication. If the alert service requires `INTERNAL_API_TOKEN`, configure the matching secret on the server only. Keep this app on loopback.
+
+1. Select an alert in **Overview**. An empty queue needs upstream alerts. A service failure never substitutes demo records. **Twin explorer** shows the selected entity and signal.
+2. Open **Evidence**. A PostgreSQL index entry alone cannot establish ledger integrity. When a ledger record is available, **Verify audit chain** runs a separate service-wide check. Check the number of entries covered.
+3. In **Review**, acknowledge or escalate. For a `BASEL-M001` alert with a named entity, leave the note empty to [compare Treasury schedules](docs/governance-integration.md#compare-treasury-schedules). Saving appends a PostgreSQL review and updates the alert status. The issue remains unresolved and nobody is notified.
+4. Revisit **Review history**. The optional **Export review pack** contains the loaded issues and review records. Use **Load more issues** to extend that scope. Protect exported notes like the original evidence.
+
+The [Investigation desk](apps/governance-console/src/components/InvestigationDesk.tsx) groups loaded alerts independently of queue filters. Start with missing references, eligible Treasury cases, escalations or the latest reproducible handoffs. Its [five specialist consoles](packages/console-shell/src/journeys.ts) require separate processes in the full stack. Each opens without passing the alert or its credentials. The isolated [browser integration tests](scripts/governance-e2e/README.md) exercise the review path without starting those consoles.
+
 ## Pipeline and services
 
 | Function | Implementation | What to check |
@@ -53,14 +80,14 @@ Choose **Explore the platform** inside Technical for [20 feature comparisons](ap
 | Query exposures | [Neo4j graph](services/graph-service/internal/graph/store.go), [instrument feed](services/graph-service/internal/consumer/instruments_handler.go) | [Nodes and edges](services/graph-service/internal/consumer/handler_test.go), [paths and centrality](scripts/smoke-test-phase7-graph.sh) |
 | Simulate stress | [Scenario model](services/simulation-service/simulation_service/scenario.py), [API](services/simulation-service/simulation_service/main.py) | [Deterministic capital ceiling](services/simulation-service/tests/test_scenario.py), [contagion and detection replay](services/simulation-service/tests/test_phase7.py) |
 
-In the connected app, open the [Investigation desk](docs/governance-integration.md#investigation-desk) to find missing evidence references, eligible Treasury alerts, escalations and recent handoffs. It links to five local consoles. [Grouping rules](apps/governance-console/src/lib/investigations.ts) · [Browser checks](scripts/governance-e2e/investigations.mjs)
+[Investigation workflow](docs/governance-integration.md#investigation-desk) · [Grouping rules](apps/governance-console/src/lib/investigations.ts) · [Browser checks](scripts/governance-e2e/investigations.mjs)
 
 ## Specialist tools
 
 <details>
 <summary>Seven interfaces, command-line tools and experimental integrations</summary>
 
-- The [static console](apps/governance-console/) and [connected workspace](apps/governance-live/) share review components. Test [payment priority and credit](apps/governance-console/src/lib/intraday.test.ts), [receipt timestamps and hashes](apps/governance-console/src/lib/northstar-case.test.ts), [issue search and sensitivity](apps/governance-console/src/lib/demo.test.ts) and [service failure handling](apps/governance-console/src/lib/connected.test.ts).
+- The [static console](apps/governance-console/) and [connected workspace](apps/governance-live/) share TypeScript models. Only the connected app saves reviews to PostgreSQL. Test [payment priority and credit](apps/governance-console/src/lib/intraday.test.ts), [receipt timestamps and hashes](apps/governance-console/src/lib/northstar-case.test.ts), [issue search and sensitivity](apps/governance-console/src/lib/demo.test.ts) and [service failure handling](apps/governance-console/src/lib/connected.test.ts).
 - Five diagnostic apps share the [console shell](packages/console-shell/). Inspect [alerts](apps/alert-console/), [ledger entries](apps/audit-explorer/), [relationships](apps/graph-explorer/), [stress runs](apps/simulation-console/) or [report fixtures](apps/report-console/). The [proxy smoke test](scripts/smoke-ui-proxies.sh) covers the first four roots and three proxies.
 - The [replay CLI](apps/governance-console/scripts/replay-handoff.mjs) accepts exact fictional notes on standard input. The [proposal CLI](scripts/phase7/reg2policy.sh) checks known draft policies without deployment. See [CLI assertions](apps/governance-console/src/lib/funding-brief.test.ts) and the [proposal smoke test](scripts/smoke-test-phase7-reg2policy.sh).
 - The [reporting service](services/reporting-service/reporting_service/) generates FINREP, AnaCredit and DORA examples. [Schema tests](services/reporting-service/tests/test_generators.py) exercise pinned XML fixtures and a generic SDMX envelope. The [submission check](scripts/smoke-test-phase5.sh) needs MinIO Object Lock beyond the default setup.
@@ -81,9 +108,8 @@ Run focused checks from the repository root with the matching Go, Maven or Pytho
 
 
 - [Build the static export](docs/quickstart.md#1-try-the-public-demo) with Elan and the [pinned Lean toolchain](lean-toolchain). Prebuild checks reconcile the payment replay and compare the [Lean classifier](apps/governance-console/formal/LiquidityCorrection.lean) with generated TypeScript. Source selection has separate tests.
-- [Connect existing services](docs/governance-integration.md#run-with-existing-services) or [start the full reference stack](docs/quickstart.md#3-start-the-full-engineering-reference-stack). [Compare and save Treasury schedules](docs/governance-integration.md#compare-treasury-schedules) on port 3006.
-- Run `npm ci --prefix apps/governance-live` and `npm test --prefix apps/governance-live` for gateway and adapter tests. See [review retry and rollback tests](services/alert-service/internal/store/reviews_test.go), [Docker integration tests](scripts/governance-e2e/README.md) and [verification scope](docs/README.md#verification-and-scope).
+- Check [gateway validation](apps/governance-live/src/lib/gateway.test.ts), [review retry and rollback tests](services/alert-service/internal/store/reviews_test.go), [Docker integration tests](scripts/governance-e2e/README.md) and [verification scope](docs/README.md#verification-and-scope).
 
-The connected workspace uses a configured development identity without end-user authentication. Neither mode authenticates bank records, grants approvals or files regulatory reports.
+Neither mode authenticates bank records, grants approvals or files regulatory reports.
 
 [Roadmap](docs/product/roadmap.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](.github/SECURITY.md) · [Changelog](docs/history/changelog.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)
