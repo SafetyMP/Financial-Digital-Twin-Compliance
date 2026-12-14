@@ -48,6 +48,19 @@ Review history is PostgreSQL application data. It is not written to immudb, is n
 
 Twin explorer in connected mode visualizes the selected alert's entity and signal; it is not a query of the graph service. The synthetic Scenario lab is available only in the Pages demo. No additional Cedar policy evaluation or regulatory report submission is implied.
 
+## Investigation desk
+
+The connected sidebar opens **Investigation desk**. It groups loaded records independently of the queue filters. Use **Load more issues** to extend that scope. **Inspect evidence** and **Open review** clear the filters and open the selected alert. Opening a record never saves a review.
+
+| Group | Selection |
+| --- | --- |
+| Missing reference | The alert lacks an audit reference. A populated reference alone cannot establish ledger availability or integrity. |
+| Treasury schedules | A named subject has a BASEL-M001 alert. Choose **Open review** and compare the two schedules. |
+| Escalated | The current status from the alert service is Escalated. |
+| Latest handoffs | The latest review note reproduces the full comparison for this alert. An ordinary follow-up leaves earlier handoffs in Review history. |
+
+Specialist links use the [shared console destinations](../packages/console-shell/src/journeys.ts). They open separate local apps in a new tab without passing an alert ID, a note or a token. Start the [full development stack](quickstart.md#3-start-the-full-engineering-reference-stack) on the same machine before using them. The isolated integration stack runs the governance workspace without those extra consoles. Simulation uses a deterministic test scenario and reporting remains experimental.
+
 ## Compare Treasury schedules
 
 Independent risk can attach a 30-day schedule comparison when reviewing a liquidity alert. This is a manual comparison within the development workspace. Use synthetic records only.

@@ -1,12 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { InvestigationDesk, type Tool } from './InvestigationDesk';
+import { canCompare } from '../lib/investigations';
 import { TreasuryEditor, ReviewNote } from './TreasuryHandoff';
 import { issues as demoIssues, filterIssues, summarize, validateReviews, scenarioImpact, type Review, type Issue } from '../lib/demo';
 
 import { fetchWorkspace, fetchEvidence, fetchReviews, saveReview, verifyLedger } from '../lib/connected';
 
-type View = 'Overview' | 'Review history' | 'Twin explorer' | 'Scenario lab';
+type View = 'Investigation desk' | 'Overview' | 'Review history' | 'Twin explorer' | 'Scenario lab';
 const storageKey = 'financial-twin-governance-reviews-v1';
 function Icon({ name, size = 20 }: { name: string; size?: number }) {
   const paths: Record<string, React.ReactNode> = {
@@ -26,7 +28,7 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 }
 function Badge({ value }: { value: string }) { return <span className={`badge ${value.toLowerCase()}`}>{value === 'Critical' && <span className="dot"/>}{value}</span>; }
 
-export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connected' }) {
+export default function Workspace({ mode = 'demo', consoles = [] }: { mode?: 'demo' | 'connected'; consoles?: Tool[] }) {
   const connected = mode === 'connected';
   const [backendIssues, setBackendIssues] = useState<Issue[]>([]);
   const issues = connected ? backendIssues : demoIssues;
@@ -90,20 +92,21 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
   ).sort((a,b) => Number(b.severity === 'Critical') - Number(a.severity === 'Critical') || Date.parse(b.detectedAt) - Date.parse(a.detectedAt)) : filterIssues(issues, query, severity, status, reviews);
   const emptyIssue: Issue = { id:'',title:'No issue selected',entity:'',entityType:'',severity:'Unknown',rule:'',category:'Other',observed:'',threshold:'',summary:'',impact:'',owner:'',detectedAt:'',evidence:[] };
   const active = (view === 'Overview' && filtered.length ? (filtered.find(i => i.id === selected) || filtered[0]) : issues.find(i => i.id === selected) || issues[0]) || emptyIssue;
-  const treasuryKey = connected && active.rule === 'BASEL-M001' && active.entity !== 'Entity not provided'
+  const treasuryKey = connected && canCompare(active)
     ? JSON.stringify([active.id, active.entity, active.rule, active.observed, active.evidenceRef]) : '';
   useEffect(() => { setEditingTreasury(''); }, [treasuryKey, tab, view]);
   const currentReview = reviews.find(r => r.issueId === active.id);
-  useEffect(() => { setNote(''); setSaveError(''); setVerification(null); setVerifyError(''); setVerifying(false); verifyGeneration.current++; }, [active.id]);
+  useEffect(() => { setNote(''); setSaveError(''); }, [active.id]);
+  useEffect(() => { setVerification(null); setVerifyError(''); setVerifying(false); verifyGeneration.current++; }, [active.id, active.evidenceRef, view, tab]);
   useEffect(() => {
-    if (!connected || !active.id || tab !== 'Evidence') return;
+    if (!connected || view !== 'Overview' || !active.id || tab !== 'Evidence') return;
     let cancelled = false;
     setEvidence(null); setEvidenceError(''); setEvidenceLoading(true);
     fetchEvidence(active.id).then(result => { if (!cancelled) setEvidence(result); })
       .catch(error => { if (!cancelled) setEvidenceError(error instanceof Error ? error.message : 'Evidence unavailable.'); })
       .finally(() => { if (!cancelled) setEvidenceLoading(false); });
     return () => { cancelled = true; };
-  }, [connected, active.id, active.evidenceRef, tab]);
+  }, [connected, active.id, active.evidenceRef, tab, view]);
   const scenario = scenarioImpact(category, adjustment);
   function selectIssue(id: string) { setSelected(id); setTab('Summary'); setNote(''); setNotice(''); if (window.innerWidth < 1100) setTimeout(() => { detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); detailRef.current?.focus({ preventScroll: true }); }, 0); }
   function persist(next: Review[], message: string) { setReviews(next); try { localStorage.setItem(storageKey, JSON.stringify(next)); setNotice(message); } catch { setNotice(`${message} Storage is unavailable; this change lasts only until you leave the page.`); } }
@@ -140,7 +143,7 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
     const blob = new Blob([JSON.stringify({ demo: false, data: 'Alert-service snapshot and persisted review records; review history is not an immudb ledger', exportedAt: new Date().toISOString(), scope: { loadedIssues:issues.length, hasMore }, issues: issues.map(i => ({ id:i.id, title:i.title, entity:i.entity, rule:i.rule, observed:i.observed, threshold:i.threshold, status:issueStatus(i), evidenceRef:i.evidenceRef })), reviews }, null, 2)], { type:'application/json' });
     const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='financial-twin-review.json'; a.click(); URL.revokeObjectURL(url); setNotice('Review pack exported for the loaded issues. This is a service snapshot, not a verified ledger export.');
   }
-  const navigation: [View,string][] = connected ? [['Overview','grid'],['Twin explorer','nodes'],['Review history','clock']] : [['Overview','grid'],['Twin explorer','nodes'],['Scenario lab','sliders'],['Review history','clock']];
+  const navigation: [View,string][] = connected ? [['Overview','grid'],['Twin explorer','nodes'],['Review history','clock'],['Investigation desk','search']] : [['Overview','grid'],['Twin explorer','nodes'],['Scenario lab','sliders'],['Review history','clock']];
   return <div className="workspace">
     <a className="skip-link" href="#main">Skip to workspace</a>
     <aside className="sidebar" aria-label="Workspace navigation">
@@ -152,14 +155,22 @@ export default function Workspace({ mode = 'demo' }: { mode?: 'demo' | 'connecte
       <div className="sidebar-bottom"><span className="avatar">GP</span><span>Governance professional<small>{connected ? "Service-backed workspace" : "Demo workspace"}</small></span></div>
     </aside>
     <div className="main-shell">
-      <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> <strong>{view}</strong></div><div className="top-actions"><span className="demo-pill"><span className="dot"/>{connected ? "Connected development stack" : "Synthetic demo"}</span><button className="icon-button" aria-label="Show demo guide" onClick={() => setGuide(!guide)}><Icon name="book"/></button><span className="avatar light">GP</span></div></header>
+      <header className="topbar"><div className="breadcrumb">Workspace <span>/</span> <strong>{view}</strong></div><div className="top-actions"><span className="demo-pill"><span className="dot"/>{connected ? "Connected development stack" : "Synthetic demo"}</span><button className="icon-button" aria-label={connected ? "Show review guide" : "Show demo guide"} onClick={() => setGuide(!guide)}><Icon name="book"/></button><span className="avatar light">GP</span></div></header>
       <main id="main" tabIndex={-1}>
-        <div className="page-heading"><div><div className="eyebrow">YOUR GOVERNANCE WORKSPACE</div><h1>{view === 'Overview' ? 'See the risk. Understand the why.' : view}</h1><p>{view === 'Overview' ? 'A clear view of what needs attention, with the context to review it.' : view === 'Twin explorer' ? 'Connect an institution, its financial signals, and the issues that need review.' : view === 'Scenario lab' ? 'Explore how a change in assumptions could affect a monitoring threshold.' : 'Keep review decisions and their context in one place.'}</p></div>{connected && <button className="button secondary" onClick={exportReviews} disabled={saving || (connected && (loading || !!loadError))}><Icon name="download" size={17}/>Export review pack</button>}</div>
+        <div className="page-heading"><div><div className="eyebrow">YOUR GOVERNANCE WORKSPACE</div><h1>{view === 'Overview' ? 'See the risk. Understand the why.' : view}</h1><p>{view === 'Overview' ? 'A clear view of what needs attention, with the context to review it.' : view === 'Twin explorer' ? 'Connect an institution, its financial signals, and the issues that need review.' : view === 'Scenario lab' ? 'Explore how a change in assumptions could affect a monitoring threshold.' : view === 'Investigation desk' ? 'Find missing evidence, review Treasury handoffs and open specialist tools.' : 'Keep review decisions and their context in one place.'}</p></div>{connected && <button className="button secondary" onClick={exportReviews} disabled={saving || (connected && (loading || !!loadError))}><Icon name="download" size={17}/>Export review pack</button>}</div>
         <div className="demo-banner"><span><Icon name="shield" size={17}/><strong>{connected ? "Service-backed review." : "A safe space to explore."}</strong> {connected ? "Notes and decisions are persisted by the alert service. Development access uses a configured reviewer identity." : "All financial data is synthetic. Reviews stay in this browser."}</span><button onClick={() => setGuide(!guide)} aria-expanded={guide}>{connected ? "Review guide" : "Demo guide"} <span>↗</span></button></div>
         {guide && <section className="guide panel"><div><h2>Your first review, in three steps</h2><p>1. Select an issue. 2. Read the cause and evidence. 3. Acknowledge or escalate with a note.</p><p>{connected ? "This workspace reads alerts and linked evidence from the existing services. Reviews are stored in PostgreSQL; they are not immudb audit entries. Verify audit chain explicitly checks the audit service ledger. Connected mode is for a trusted development environment, not public or production access." : "This static demo does not connect to institutions, run Cedar policies, verify an immudb ledger, or submit reports. Review notes are saved on this device; use fictional notes only."}</p></div><button className="button secondary" onClick={() => setGuide(false)}>Close guide</button></section>}
         {connected && <div className="connection-bar" data-testid="connection-status"><span>{loading ? 'Loading backend issues…' : loadError ? 'Backend refresh failed. Displayed records may be stale; review actions are disabled.' : `Connected · ${issues.length} loaded issues${hasMore ? ' · more available' : ''}`}</span><button className="button secondary" disabled={loading || saving} onClick={()=>void refresh()}>Refresh issues</button></div>}
         {loadError && <div className="error-message" role="alert">{loadError} No synthetic data has been substituted.</div>}
         <div className="announcement" role="status" aria-live="polite">{notice}</div>
+        {connected && view === 'Investigation desk' && <InvestigationDesk
+          issues={issues} reviews={reviews} consoles={consoles} disabled={loading || saving || !!loadError} hasMore={hasMore}
+          loadMore={() => void refresh(nextOffset)}
+          open={(id, section) => {
+            setQuery(''); setSeverity('All'); setStatus('All');
+            selectIssue(id); setTab(section); setView('Overview');
+            requestAnimationFrame(() => detailRef.current?.focus());
+          }}/>}
         {view === 'Overview' && <>
           <section className="metrics" aria-label="Review queue summary">
             <div className="metric"><div className="metric-top">Needs review <span className="metric-icon blue"><Icon name="grid"/></span></div><strong>{counts.open.toString().padStart(2,'0')}</strong><span>{connected ? "Open issues among loaded records" : "Open issues across the demo portfolio"}</span></div>

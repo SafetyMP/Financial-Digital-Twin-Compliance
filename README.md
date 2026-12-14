@@ -53,6 +53,8 @@ Choose **Explore the platform** inside Technical for [20 feature comparisons](ap
 | Query exposures | [Neo4j graph](services/graph-service/internal/graph/store.go), [instrument feed](services/graph-service/internal/consumer/instruments_handler.go) | [Nodes and edges](services/graph-service/internal/consumer/handler_test.go), [paths and centrality](scripts/smoke-test-phase7-graph.sh) |
 | Simulate stress | [Scenario model](services/simulation-service/simulation_service/scenario.py), [API](services/simulation-service/simulation_service/main.py) | [Deterministic capital ceiling](services/simulation-service/tests/test_scenario.py), [contagion and detection replay](services/simulation-service/tests/test_phase7.py) |
 
+In the connected app, open the [Investigation desk](docs/governance-integration.md#investigation-desk) to find missing evidence references, eligible Treasury alerts, escalations and recent handoffs. It links to five local consoles. [Grouping rules](apps/governance-console/src/lib/investigations.ts) · [Browser checks](scripts/governance-e2e/investigations.mjs)
+
 ## Specialist tools
 
 <details>

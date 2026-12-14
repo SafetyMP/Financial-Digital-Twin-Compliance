@@ -4,6 +4,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY apps/governance-console/package.json apps/governance-console/package-lock.json ./apps/governance-console/
 COPY apps/governance-live/package.json apps/governance-live/package-lock.json ./apps/governance-live/
 RUN npm ci --ignore-scripts --prefix apps/governance-console && npm ci --ignore-scripts --prefix apps/governance-live
+COPY packages/console-shell/src/journeys.ts ./packages/console-shell/src/journeys.ts
 COPY apps/governance-console/src ./apps/governance-console/src
 COPY apps/governance-live ./apps/governance-live
 WORKDIR /repo/apps/governance-live

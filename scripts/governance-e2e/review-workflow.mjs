@@ -1,3 +1,4 @@
+import { checkDesk, checkDeskHandoff } from './investigations.mjs';
 import { submitComparison, checkComparison } from './treasury.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -53,6 +54,8 @@ try {
   await page.locator('.issue-row').filter({ hasText: ids[0] }).waitFor();
   assert.equal(await page.locator('.issue-row').count(), 2);
   assert.equal(await page.getByText('GOV-1042', { exact: true }).count(), 0);
+  await checkDesk(page, ids[1]);
+  results.passed.push('Loaded-issue desk reaches the selected evidence and labels five local specialist consoles');
   await page.locator('.issue-row').filter({ hasText: ids[0] }).click();
   await page.getByRole('button', { name: 'Review this issue', exact: true }).click();
   await page.getByText('Linked audit ledger record', { exact: true }).waitFor();
@@ -83,6 +86,7 @@ try {
     assert.equal(await page.getByRole('textbox', { name: 'Search issues' }).isDisabled(), true);
     assert.equal(await page.getByLabel('Severity', { exact: true }).isDisabled(), true);
     assert.equal(await page.getByLabel('Review status', { exact: true }).isDisabled(), true);
+    assert.equal(await page.getByRole('button', { name: 'Investigation desk', exact: true }).isDisabled(), true);
     assert.equal(await page.getByRole('button', { name: 'Review history', exact: true }).isDisabled(), true);
     assert.equal(await page.getByRole('textbox', { name: 'Review note (optional)' }).isDisabled(), true);
     await page.screenshot({ path: `${output}/review-in-flight.png`, fullPage: true });
@@ -125,6 +129,7 @@ try {
   mobile.setDefaultTimeout(15000);
   await mobile.goto(base);
   await mobile.locator('.issue-row').filter({ hasText: ids[0] }).waitFor();
+  await checkDesk(mobile, ids[0]);
   await mobile.getByRole('button', { name: 'Review history', exact: true }).click();
   await mobile.getByText(firstNote, { exact: true }).waitFor();
   await mobile.getByText(secondNote, { exact: true }).waitFor();
@@ -165,6 +170,7 @@ try {
   await page.reload();
   await page.locator('.issue-row').filter({ hasText: ids[0] }).waitFor();
   await checkComparison(page);
+  await checkDeskHandoff(page, ids[0]);
   results.passed.push('Treasury handoff persists as a reviewer note and replays the unchanged amount with a new source');
   compose('stop', 'alert-service');
   serviceStopped = true;

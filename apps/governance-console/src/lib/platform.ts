@@ -145,14 +145,14 @@ export const platforms = {
   'Decisions and audit': {
     reviews: {
       title: 'Connected governance', mode: 'Integration',
-      description: 'The Next.js gateway checks origin and uses a configured development reviewer. The alert service saves acknowledgement or escalation in PostgreSQL. The review records a decision without resolving the alert.',
+      description: 'The Investigation desk groups loaded alerts by evidence gaps, Treasury eligibility, escalations and handoffs. Next.js checks origin and supplies the development reviewer. PostgreSQL records decisions without resolving alerts.',
       examples: [
         ['Retry same review', 'One history entry', 'Compare concurrent retries with the same request key. Reload after restart and check who recorded the note.'],
         ['Status write fails', 'History rolls back', 'The transaction cannot leave a new history row if it fails to update alert status.'],
         ['Client supplies actor', 'Request rejected', 'The server supplies the configured reviewer. This is a development identity, without end-user authentication.'],
       ],
-      sources: { 'Connected app': 'apps/governance-live/src/app/page.tsx', 'Gateway': 'apps/governance-live/src/lib/gateway.ts', 'Transaction': alerts+'store/reviews.go' },
-      checks: { 'Retries and rollback': alerts+'store/reviews_test.go', 'Origin and actor': 'apps/governance-live/src/lib/gateway.test.ts', 'Restart and history': 'scripts/governance-e2e/review-workflow.mjs' },
+      sources: { 'Investigation desk': ui+'components/InvestigationDesk.tsx', 'Connected app': 'apps/governance-live/src/app/page.tsx', 'Gateway': 'apps/governance-live/src/lib/gateway.ts', 'Transaction': alerts+'store/reviews.go' },
+      checks: { 'Loaded scope': lib+'investigations.test.ts', 'Desk navigation': 'scripts/governance-e2e/investigations.mjs', 'Retries and rollback': alerts+'store/reviews_test.go', 'Origin and actor': 'apps/governance-live/src/lib/gateway.test.ts', 'Restart and history': 'scripts/governance-e2e/review-workflow.mjs' },
     },
     authorization: {
       title: 'Cedar access policies', mode: 'Local',
