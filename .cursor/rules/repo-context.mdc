@@ -13,13 +13,13 @@ handoff or this editor configuration authorizes new work.
 Load context progressively:
 
 - Governance demo/shared UI: `apps/governance-console/AGENTS.md` and
-  `docs/governance-redesign.md`.
+  `docs/history/governance-redesign.md`.
 - Connected runtime/gateway: `apps/governance-live/AGENTS.md` and
   `docs/governance-integration.md`.
 - Backend: `services/<service>/AGENTS.md`, then the relevant phase spec.
 - Envelopes, idempotency, CDC, outbox: `docs/data-flow.md` and `contracts/kafka/`.
 - Setup: `docs/quickstart.md`; operational gotchas and historical gates:
-  `docs/agent-guide.md`.
+  `docs/contributors/agent-guide.md`.
 
 Preserve synthetic/demo versus connected-development labels, PostgreSQL review
 history versus ledger evidence, and explicit verification. Run the checks for the

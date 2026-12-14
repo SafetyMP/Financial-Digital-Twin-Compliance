@@ -1,7 +1,7 @@
 ---
 description: Run Phase 2 verification — smoke tests first, no transcript archaeology.
 ---
-Verify Phase 2 integration per [docs/handoff-verification-agent.md](../../docs/handoff-verification-agent.md).
+Verify Phase 2 integration per [docs/contributors/handoff-verification-agent.md](../../docs/contributors/handoff-verification-agent.md).
 
 **Session hygiene**: Use a **fresh chat** if this thread already did analysis or long implementation. Do not Read `agent-transcripts/`, `evals/live-model/README.md`, or superpowers skills.
 

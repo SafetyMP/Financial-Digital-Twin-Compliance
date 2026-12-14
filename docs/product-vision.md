@@ -16,7 +16,7 @@ Acknowledgement records that a review happened. Escalation records a follow-up s
 
 | Experience | Audience and purpose | Data and persistence |
 | --- | --- | --- |
-| [Public interactive demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Challenge Northstar’s 30-day liquidity estimate and inspect its evidence | Synthetic fixtures; selected assumptions and handoff travel in the case URL |
+| [Public interactive demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Challenge Northstar’s 30-day liquidity estimate and inspect its evidence | Fictional records and a downloadable handoff. Only the separate worksheet and payment selections travel in the case URL. |
 | [Connected development workspace](governance-integration.md) | Exercise the connected review queue against the alert and audit services | Actual service records from a development stack; review history in PostgreSQL; linked audit entries in immudb |
 | [Engineering reference stack](architecture.md) | Develop and verify ingestion, monitoring, policy, and audit capabilities | Mock banking sources, Debezium, Kafka, per-record Flink processing, Cedar/Zen, and backing stores |
 
@@ -41,4 +41,4 @@ Connected access currently uses a configured development reviewer identity, not 
 
 The [public roadmap](../ROADMAP.md) prioritizes measured review usability, stronger identity and access controls, evidence clarity, and reliable operation. Historical phase plans describe how the reference stack grew; they do not replace this product direction or establish delivery commitments.
 
-Start with the [quickstart](quickstart.md), [documentation map](README.md), or [contributor guide](../CONTRIBUTING.md).
+Start with the [quickstart](quickstart.md), [documentation map](README.md), or [contributor guide](../.github/CONTRIBUTING.md).

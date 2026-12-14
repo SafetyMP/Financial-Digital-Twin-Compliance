@@ -2,7 +2,7 @@
 
 Python FastAPI service for supervisory report generation (Phase 5 / ADR-011).
 
-Parent: [AGENTS.md](../../AGENTS.md) · Spec: [phase5-implementation-spec.md](../../docs/phase5-implementation-spec.md)
+Parent: [AGENTS.md](../../AGENTS.md) · Spec: [phase5-implementation-spec.md](../../docs/history/phase5-implementation-spec.md)
 
 ## Layout
 

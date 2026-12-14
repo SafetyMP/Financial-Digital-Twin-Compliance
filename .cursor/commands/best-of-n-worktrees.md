@@ -1,7 +1,7 @@
 ---
 description: Create N git worktrees for best-of-N parallel agent attempts with compare/handoff helpers.
 ---
-Run a **best-of-N** batch per [docs/handoff-worktree-agent.md](../../docs/handoff-worktree-agent.md) § Best-of-N.
+Run a **best-of-N** batch per [docs/contributors/handoff-worktree-agent.md](../../docs/contributors/handoff-worktree-agent.md) § Best-of-N.
 
 Load the **`agent-worktrees`** skill (`~/.cursor/skills/agent-worktrees/SKILL.md`) for global patterns.
 

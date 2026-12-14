@@ -5,7 +5,7 @@ The monitoring job on main is per-record streaming in `jobs/compliance-cep`. `po
 **Status**: Accepted  
 **Date**: 2026-06-13  
 **Deciders**: Platform Architecture Team  
-**Implements**: [phase2-implementation-spec.md](../phase2-implementation-spec.md)
+**Implements**: [phase2-implementation-spec.md](../history/phase2-implementation-spec.md)
 
 ## Context
 
@@ -80,4 +80,4 @@ Phase 2 adds real-time compliance monitoring (Flink CEP), Redis features, Alert 
 
 - [ADR-001: Kafka + Flink](./001-kafka-flink-streaming.md)
 - [ADR-007: Phase 1 Foundation](./007-phase1-foundation-decisions.md)
-- [phase2-implementation-spec.md](../phase2-implementation-spec.md)
+- [phase2-implementation-spec.md](../history/phase2-implementation-spec.md)

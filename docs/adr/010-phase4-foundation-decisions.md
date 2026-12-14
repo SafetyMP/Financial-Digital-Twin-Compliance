@@ -5,7 +5,7 @@
 **Status**: Accepted  
 **Date**: 2026-06-29  
 **Deciders**: Platform Architecture Team  
-**Implements**: [phase4-implementation-spec.md](../phase4-implementation-spec.md)
+**Implements**: [phase4-implementation-spec.md](../history/phase4-implementation-spec.md)
 
 ## Context
 
@@ -62,6 +62,6 @@ Roadmap open items D5 (simulation scope) and D7 (graph DB) are resolved here for
 
 ## References
 
-- [roadmap.md](../roadmap.md) — Phase 4 scope
+- [roadmap.md](../history/roadmap.md) — Phase 4 scope
 - [ADR-006](./006-polyglot-language-strategy.md) — Go + Python split
 - [ADR-009](./009-phase3-foundation-decisions.md) — audit write path

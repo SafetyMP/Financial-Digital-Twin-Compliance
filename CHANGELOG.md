@@ -8,7 +8,12 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Governance workspace
+## [0.3.0] — 2026-12-13
+
+- Compare conflicting updates on the CFO desk. Replay the exported handoff locally to check which forecast the reviewer could use.
+- Find operating guides, developer references and historical notes in the [documentation directory](docs/README.md).
+
+### Earlier governance workspace changes
 
 - Introduced Northstar’s funding decision with the original figures and the cost of getting the decision wrong. The separate dollar exercise now opens with the payments desk’s timing decision.
 - Reoriented the product around governance professionals at financial institutions: a unified issue queue, contextual summaries, evidence inspection, acknowledgement/escalation, notes, review history, and exports.
@@ -25,7 +30,7 @@ These retained implementation notes describe the earlier reference-stack work. C
 
 - **CECT r1 (Phase 5–7)** — reporting, hardening overlay, and cutting-edge leapfrog capabilities (corporate program `cect` revision 1, user-approved)
 - Reporting Service: local-name XML for FINREP F01, AnaCredit Table 2, and the DORA ICT register. Not an XBRL or SDMX filing. The service requests MinIO object lock; Compose runs one drive, so that lock cannot complete. Report Console lifecycle
-- Hardening: Keycloak, `oidc-edge`, nginx `tls-edge`, and Jaeger all-in-one with OTLP enabled. DR runbooks cover Kafka, Flink, and immudb. See [docs/explainability.md](docs/explainability.md)
+- Hardening: Keycloak, `oidc-edge`, nginx `tls-edge`, and Jaeger all-in-one with OTLP enabled. DR runbooks cover Kafka, Flink, and immudb. See [docs/reference/explainability.md](docs/reference/explainability.md)
 - Phase 7: control-effectiveness twin, contagion→audit (on-demand), reg→policy proposal CI (no auto-deploy), graph path/centrality APIs
 - Site harness wrappers: `./scripts/harness/verify.sh`, `./scripts/harness/adversarial.sh`, `./scripts/check-cutting-edge-claims.sh`
 - ADRs 011–013 and phase5–7 implementation specs
@@ -48,7 +53,7 @@ First semver release: Phase 1–3 local stack, GHCR deploy for eight application
 ### Added
 
 - GHCR publish and deploy stack for Phase 3 (`audit-service`, `cedar-service`, `decision-service`, `audit-explorer`)
-- Public [ROADMAP.md](ROADMAP.md) and [SUPPORT.md](SUPPORT.md)
+- Public [ROADMAP.md](ROADMAP.md) and [.github/SUPPORT.md](.github/SUPPORT.md)
 - Policy & audit stack: Cedar Service, Decision Service (Zen), Audit Service (immudb), Audit Explorer UI
 - Phase 3b: Flink CEP calls Decision Service for INT-M001, INT-M002, and BASEL-M001 when `CEP_DECISION_SERVICE_URL` is set
 - Agent git worktrees, dependency waves, and `./scripts/demo-agent-workflows.sh`

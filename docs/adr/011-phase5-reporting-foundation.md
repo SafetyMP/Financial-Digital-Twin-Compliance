@@ -5,7 +5,7 @@ What shipped is local-name XML from `services/reporting-service/reporting_servic
 **Status**: Accepted (planning)  
 **Date**: 2026-07-25  
 **Deciders**: Platform Architecture Team  
-**Implements**: CECT master-spec §2.1; site [phase5-implementation-spec.md](../phase5-implementation-spec.md) (authored with this ADR)  
+**Implements**: CECT master-spec §2.1; site [phase5-implementation-spec.md](../history/phase5-implementation-spec.md) (authored with this ADR)\
 **Supersedes (partial)**: ADR-009 D19 for *regulatory report artifacts* only (MinIO Object Lock required for Phase 5 exit; filesystem stub remains for non-report audit blobs in Phase 3 paths)
 
 ## Context
@@ -99,4 +99,4 @@ Inputs: State Service / seed mirrors and taxonomy maps. Outputs: validated artif
 
 - CECT `master-spec.md` §2.1, §0 CR-4/CR-5/CR-6  
 - [ADR-003](./003-immudb-audit-ledger.md), [ADR-006](./006-polyglot-language-strategy.md), [ADR-009](./009-phase3-foundation-decisions.md)  
-- [roadmap.md](../roadmap.md) — Phase 5
+- [roadmap.md](../history/roadmap.md) — Phase 5

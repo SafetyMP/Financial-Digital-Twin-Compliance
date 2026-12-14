@@ -62,7 +62,7 @@ Cedar/Zen continue to receive a resolved principal/roles from validated tokens (
 **Decision**:
 
 1. DR runbooks under `docs/` for **Kafka**, **Flink**, and **immudb** recovery procedures (tested enough to be executable, not prose-only).  
-2. Regulator-facing **`docs/explainability.md`** covering risk scores and policy decisions with audit linkage.  
+2. Regulator-facing **`docs/reference/explainability.md`** covering risk scores and policy decisions with audit linkage.\
 3. **`docs/deployment.md`** lists residual gaps (HA immudb, full K8s/Terraform, multi-tenant SaaS, etc.).
 
 Full Kubernetes/Terraform/immudb HA from the original roadmap Phase 6 wish-list are **reference-documented residuals**, not silent pass criteria for CECT AC-A-P6-* unless separately evidenced.
@@ -103,4 +103,4 @@ Full Kubernetes/Terraform/immudb HA from the original roadmap Phase 6 wish-list 
 
 - CECT `master-spec.md` §2.2, §0 CR-3/CR-4/CR-5  
 - [ADR-009](./009-phase3-foundation-decisions.md) D20  
-- [roadmap.md](../roadmap.md) — Phase 6
+- [roadmap.md](../history/roadmap.md) — Phase 6

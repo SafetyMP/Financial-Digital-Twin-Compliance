@@ -40,7 +40,7 @@ Environment: AUDIT_SERVICE_URL, CEDAR_SERVICE_URL, DECISION_SERVICE_URL,
 AUDIT_EXPLORER_URL, ALERT_CONSOLE_URL, ALERT_SERVICE_URL, ALERT_DB_URL
 
 Full automated proof: ./scripts/smoke-test-phase3.sh
-Runbook: docs/demo-phase3.md
+Runbook: docs/history/demo-phase3.md
 EOF
 }
 
@@ -173,4 +173,4 @@ if [[ -n "$sample_ref" ]]; then
   echo "  ${EXPLORER_URL}/entries/${sample_ref}"
 fi
 echo ""
-echo "Demo prep OK. See docs/demo-phase3.md for the presentation script."
+echo "Demo prep OK. See docs/history/demo-phase3.md for the presentation script."

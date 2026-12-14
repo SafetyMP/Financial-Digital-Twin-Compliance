@@ -43,7 +43,7 @@ go run ./cmd/server
 
 Repo gate: `./scripts/run-live-evals-phase2.sh --full` requires **≥25%** total coverage and package `_test.go` files in every package above.
 
-From repo root: see [AGENTS.md](../../AGENTS.md) and [docs/phase2-implementation-spec.md](../../docs/phase2-implementation-spec.md).
+From repo root: see [AGENTS.md](../../AGENTS.md) and [docs/history/phase2-implementation-spec.md](../../docs/history/phase2-implementation-spec.md).
 
 ## Kafka contracts
 

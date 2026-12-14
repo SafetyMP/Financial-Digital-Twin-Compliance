@@ -5,7 +5,7 @@
 **Status**: Accepted  
 **Date**: 2026-06-15  
 **Deciders**: Platform Architecture Team  
-**Implements**: [phase3-implementation-spec.md](../phase3-implementation-spec.md)
+**Implements**: [phase3-implementation-spec.md](../history/phase3-implementation-spec.md)
 
 ## Context
 
@@ -95,4 +95,4 @@ Both return a shared **`RuleDecision`** JSON shape and publish audit intents to 
 - [ADR-002: Cedar + Zen](./002-cedar-decision-engine.md)
 - [ADR-003: immudb](./003-immudb-audit-ledger.md)
 - [ADR-008: Phase 2 Foundation](./008-phase2-foundation-decisions.md)
-- [phase3-implementation-spec.md](../phase3-implementation-spec.md)
+- [phase3-implementation-spec.md](../history/phase3-implementation-spec.md)

@@ -8,7 +8,7 @@ body:
       value: |
         Describe the task you were trying to complete. Use synthetic examples and remove credentials, tokens, and customer data from logs or screenshots.
         For vulnerabilities, use [private reporting](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/security/advisories/new), not this form.
-        [Support expectations](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/SUPPORT.md)
+        [Support expectations](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SUPPORT.md)
   - type: dropdown
     id: mode
     attributes:

@@ -4,16 +4,14 @@
 
 ## Choose a path
 
-| Goal | Start here |
+| You want to… | Start here |
 | --- | --- |
-| Review a correction to the CFO’s brief | [Public synthetic demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) and [worked examples](LIQUIDITY-CORRECTION-REVIEW.md) |
-| Understand the audience, scope, and direction | [Product vision](product-vision.md) and [public roadmap](../ROADMAP.md) |
-| Run the demo or connected workspace | [Quickstart](quickstart.md) |
-| Understand review persistence and service boundaries | [Connected integration](governance-integration.md) |
-| Develop or diagnose the backend | [Architecture](architecture.md), [data flow](data-flow.md), [capability map](phase-journeys.md) |
-| Contribute a change | [Contributing](../CONTRIBUTING.md) and [agent instructions](../AGENTS.md) |
-| Publish or operate the project | [Deployment](deployment.md) and [GitHub setup](github-setup.md) |
-| Understand the redesign rationale | [Redesign record](governance-redesign.md) |
+| Decide what to tell the CFO | [Interactive case](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Worked examples and replay instructions](LIQUIDITY-CORRECTION-REVIEW.md) |
+| Evaluate the product | [Audience and limits](product-vision.md) · [Current priorities](../ROADMAP.md) |
+| Install or connect the workspace | [Quickstart](quickstart.md) · [Compare and save Treasury schedules](governance-integration.md#compare-treasury-schedules) |
+| Develop a component | [Architecture](architecture.md) · [Data flow](data-flow.md) · [Technical reference](reference/README.md) |
+| Run a deployment | [Deployment](deployment.md) · [Runbooks](runbooks/) |
+| Contribute or maintain the project | [Contribution guide](../.github/CONTRIBUTING.md) · [Maintainer guides](contributors/README.md) |
 
 ## Repository map
 
@@ -33,6 +31,7 @@
 
 ## Follow Northstar's decisions into the code
 
+- **CFO briefing.** [The case model](../apps/governance-console/src/lib/funding-brief.ts) reuses the [connected comparison](../apps/governance-console/src/lib/treasury-review.ts). [Decision tests](../apps/governance-console/src/lib/funding-brief.test.ts) check that changing one replacement link alters the supported figure while preserving the meeting record.
 - **Treasury, USD payment timing.** The settlement model starts with the opening cash statement, posts each incoming transfer and tries the released orders against cash and available credit at eight timestamps. Inspect which order settles at each cutoff, then replay the same receipts with the other release instruction. [Payment replay](../apps/governance-console/src/lib/intraday.ts) · [Cutoff tests](../apps/governance-console/src/lib/intraday.test.ts)
 - **Independent risk, EUR 30-day coverage.** The browser lets the reviewer challenge the outflow schedule behind the alert. The connected Flink job reads the ratio already supplied by the twin and checks it against the monitoring threshold. The reviewer still needs Treasury’s dated inputs to substantiate the figure. [Source schedules and review handoff](../apps/governance-console/src/lib/liquidity-handoff.ts) · [Flink threshold check](../jobs/compliance-cep/src/main/java/com/digitaltwin/jobs/cep/patterns/LcrChecker.java)
 - **Engineering, evidence that survives the session.** The demo encodes selections in the inspector link and checks a fixture fingerprint. In the connected workspace the server calls the alert and audit services, and the alert service stores review notes in PostgreSQL. [Inspector link and receipt tests](../apps/governance-console/src/lib/northstar-case.test.ts) · [Server gateway](../apps/governance-live/src/lib/gateway.ts) · [Review store](../services/alert-service/internal/store/reviews.go)
@@ -56,10 +55,10 @@ A green workflow verifies its stated test boundary. It does not establish produc
 ## Operations and reference
 
 - Recover [Kafka](runbooks/kafka-recovery.md), [Flink](runbooks/flink-recovery.md) or [immudb](runbooks/immudb-recovery.md).
-- Consult the [domain model](domain-model.md), [compliance mapping](compliance-mapping.md), [explainability guide](explainability.md) and [architecture decisions](adr/README.md).
+- Consult the [domain model](reference/domain-model.md), [compliance mapping](reference/compliance-mapping.md), [explainability guide](reference/explainability.md) and [architecture decisions](adr/README.md).
 
 ## Engineering history
 
-The [engineering roadmap](roadmap.md), [phase handoffs](handoffs/README.md) and [review checklists](review/) preserve earlier goals and verification records. Use the [public roadmap](../ROADMAP.md) for current priorities.
+The [history index](history/README.md) groups previous roadmaps, handoffs and demonstrations. Use the [public roadmap](../ROADMAP.md) for current priorities.
 
-[Contributing](../CONTRIBUTING.md) · [Support](../SUPPORT.md) · [Security](../SECURITY.md) · [Code of conduct](../CODE_OF_CONDUCT.md)
+[Contributing](../.github/CONTRIBUTING.md) · [Support](../.github/SUPPORT.md) · [Security](../SECURITY.md) · [Code of conduct](../.github/CODE_OF_CONDUCT.md)

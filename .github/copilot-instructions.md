@@ -1,7 +1,7 @@
 # Repository instructions
 
 Read [AGENTS.md](../AGENTS.md), then the nearest scoped `AGENTS.md` for the files
-being changed. Use [docs/agent-guide.md](../docs/agent-guide.md) for detailed
+being changed. Use [docs/contributors/agent-guide.md](../docs/contributors/agent-guide.md) for detailed
 verification and operational references; do not load the whole history by default.
 
 Financial Digital Twin is a governance workspace for financial institutions:

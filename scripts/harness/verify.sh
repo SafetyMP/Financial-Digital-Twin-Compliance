@@ -53,7 +53,7 @@ test -d services/reporting-service/reporting_service || fail "missing reporting-
 test -x scripts/smoke-test-phase6-oidc.sh || fail "missing phase6 oidc smoke"
 test -x scripts/smoke-test-phase6-harden.sh || fail "missing phase6 harden smoke"
 test -f docker-compose.hardening.yml || fail "missing hardening compose"
-test -f docs/explainability.md || fail "missing explainability"
+test -f docs/reference/explainability.md || fail "missing explainability"
 test -f docs/deployment.md || fail "missing deployment.md"
 
 # Phase 7 cutting-edge (ADR-013) hermetic gates

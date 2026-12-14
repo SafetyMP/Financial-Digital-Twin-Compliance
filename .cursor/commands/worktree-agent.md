@@ -1,7 +1,7 @@
 ---
 description: Create an isolated git worktree for a parallel agent track (backend, frontend, docs).
 ---
-Start or continue an **isolated agent session** on a git worktree per [docs/handoff-worktree-agent.md](../../docs/handoff-worktree-agent.md).
+Start or continue an **isolated agent session** on a git worktree per [docs/contributors/handoff-worktree-agent.md](../../docs/contributors/handoff-worktree-agent.md).
 
 **Default remains serial** — use worktrees only when tracks have non-overlapping file boundaries (see [AGENTS.md](../../AGENTS.md) § Parallel work). Parent owns docker compose and smoke tests from the main repo root.
 

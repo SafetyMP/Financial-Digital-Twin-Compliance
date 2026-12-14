@@ -2,7 +2,7 @@
 
 The portable [AGENTS.md](../AGENTS.md) is the working contract for this governance
 workspace. Read the nearest app/service contract for the files being changed;
-[docs/agent-guide.md](../docs/agent-guide.md) holds detailed operational guidance.
+[docs/contributors/agent-guide.md](../docs/contributors/agent-guide.md) holds detailed operational guidance.
 No personal harness installation or global plugin configuration is required.
 
 ## Current workflow
@@ -34,5 +34,5 @@ new evaluation, schedule, benchmark, or external action.
 
 Use current source and live command output instead of private transcript or
 terminal archaeology. Keep evaluation answer material separate from a live task.
-See [the detailed guide](../docs/agent-guide.md#phase-completion-and-evaluation-criteria)
-for retained criteria and [contributing](../CONTRIBUTING.md) for normal development.
+See [the detailed guide](../docs/contributors/agent-guide.md#phase-completion-and-evaluation-criteria)
+for retained criteria and [contributing](../.github/CONTRIBUTING.md) for normal development.

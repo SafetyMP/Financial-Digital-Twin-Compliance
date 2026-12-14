@@ -1,7 +1,7 @@
 ---
 description: Orchestrate parallel child agents — compare, merge, verify-worktree-merge, smoke from main root, cleanup worktrees.
 ---
-You are the **parent agent** on the main repo root per [docs/handoff-parallel-parent.md](../../docs/handoff-parallel-parent.md).
+You are the **parent agent** on the main repo root per [docs/contributors/handoff-parallel-parent.md](../../docs/contributors/handoff-parallel-parent.md).
 
 Load **`22-parallel-agents`** (`~/.cursor/rules/22-parallel-agents.mdc`) and repo **`worktrees-repo`** rule when worktrees are involved.
 
