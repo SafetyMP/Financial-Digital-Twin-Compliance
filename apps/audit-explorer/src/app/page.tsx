@@ -66,7 +66,7 @@ export default function HomePage() {
         </div>
         <button
           onClick={runVerify}
-          className="rounded bg-emerald-700 px-4 py-2 text-sm hover:bg-emerald-600"
+          className="rounded bg-emerald-700 px-4 py-2 text-sm hover:bg-emerald-800"
         >
           Verify chain
         </button>
@@ -93,7 +93,7 @@ export default function HomePage() {
         }}
       >
         <input
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="rounded border border-slate-500 bg-slate-900 px-3 py-2 text-sm"
           placeholder="ruleCode e.g. BASEL-M001"
           value={ruleCode}
           onChange={(e) => setRuleCode(e.target.value)}
@@ -133,8 +133,8 @@ export default function HomePage() {
               <Link href={`/entries/${e.entryId}`} className="font-medium hover:underline">
                 {e.entryId}
               </Link>
-              <p className="mt-1 text-xs text-slate-500">{new Date(e.recordedAt).toLocaleString()}</p>
-              <p className="mt-2 truncate font-mono text-xs text-slate-500">{e.payloadHash}</p>
+              <p className="mt-1 text-xs text-slate-400">{new Date(e.recordedAt).toLocaleString()}</p>
+              <p className="mt-2 truncate font-mono text-xs text-slate-400">{e.payloadHash}</p>
             </li>
           ))}
           {entries.length === 0 && (

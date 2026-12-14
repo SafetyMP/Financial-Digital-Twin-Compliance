@@ -21,7 +21,7 @@ The evidence view distinguishes a full ledger record from the audit API's index 
 
 [Quickstart](quickstart.md) · [Integration contract](governance-integration.md) · [Data flow](./data-flow.md)
 
-The reference stack below provides ingestion, monitoring, policy, audit, graph, and simulation capabilities. Broader context diagrams retain original design targets; they are not a claim that all external systems, regulatory feeds, deployment targets, or identity integrations are connected. The Flink job is per-record streaming (`flink-streaming-java`, no `flink-cep` artifact). Cedar is `cedar-go`. The audit client atomically writes entry/head with `SetAll` and reads with `VerifiedGet`. Reporting is a local-name XML fixture, not a regulatory filing engine.
+The reference stack below provides ingestion, monitoring, policy, audit, graph, and simulation capabilities. Broader context diagrams retain original design targets; they are not a claim that all external systems, regulatory feeds, deployment targets, or identity integrations are connected. The Flink job is per-record streaming (`flink-streaming-java`, no `flink-cep` artifact). Cedar is `cedar-go`. The audit client atomically writes entry/head with `SetAll` and reads with `VerifiedGet`. Reporting validates synthetic XML examples without filing them.
 
 ## Implementation status
 
@@ -103,7 +103,7 @@ flowchart TB
 | Monitor compliance | Per-record Flink streaming plus Java checkers for velocity, exposure, and LCR. Not the `flink-cep` library |
 | Evaluate rules | Cedar (`cedar-go`) and, when configured, GoRules Zen |
 | Record audit evidence | Atomic entry/head writes with immudb `SetAll`; inclusion-proof reads with `VerifiedGet`; explicit application hash-chain verification |
-| Generate reports | Local-name XML fixture in `services/reporting-service`. Not an XBRL taxonomy filing or SDMX, and not on the payment path |
+| Generate reports | Synthetic FINREP, AnaCredit and DORA examples in `services/reporting-service`. No regulatory submission. |
 | Provide dashboards | Alerts, graph viz, scenario control, audit explorer |
 
 ---
@@ -280,7 +280,7 @@ See [ADR-003](./adr/003-immudb-audit-ledger.md).
 
 #### Reporting Service (Python)
 
-`services/reporting-service` string-builds XML. `generate_finrep_f01` uses an `xbrl` root and a `http://digitaltwin.local/...` taxonomy. AnaCredit and DORA generators use the same local namespace style. `validate.py` checks XML local names with `lxml`. This is not an XBRL taxonomy filing, not SDMX, and not on the payment path.
+[Reporting validation](../services/reporting-service/reporting_service/validate.py) checks FINREP facts against a pinned taxonomy and DORA assets against an ICT schema. The AnaCredit example uses the SDMX generic message envelope. These checks cover [synthetic fixtures](../services/reporting-service/tests/test_generators.py) only.
 
 ### 4.5 API Layer
 
@@ -303,7 +303,7 @@ See [ADR-003](./adr/003-immudb-audit-ledger.md).
 | Alert Console | React components | Live alert feed, acknowledge/escalate |
 | Simulation Control | React forms | Scenario parameters, run/compare |
 | Audit Explorer | React + audit-service API | Search indexed entries, retrieve linked ledger records, request explicit chain verification |
-| Report Console | Next.js | Views the local-name XML fixture. Not an XBRL viewer |
+| Report Console | Next.js | Creates and checks synthetic reporting examples |
 
 ---
 

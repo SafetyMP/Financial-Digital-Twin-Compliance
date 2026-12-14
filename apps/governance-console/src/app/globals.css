@@ -12,3 +12,17 @@
 @media(max-width:480px){nav{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:5px}.nav-item{width:100%;font-size:11px;padding:11px}.nav-item svg{width:17px;height:17px}}
 
 .connection-bar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;font-size:12px;color:#53657e}.error-message{background:#fff0f1;border:1px solid #ebc4c9;border-radius:6px;color:#9b3442;font-size:12px;padding:13px;margin:12px 0}.load-more{text-align:center;padding:16px;border-top:1px solid var(--line)}.load-more p{font-size:11px;color:#62738b;margin-top:8px}.verification-result{font-size:12px;line-height:1.8;padding:13px 0;color:#4e627d}.raw-evidence{margin:16px 0;font-size:12px}.raw-evidence summary{cursor:pointer;color:#315da9}.raw-evidence pre{overflow:auto;max-height:300px;font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#f3f6fa}.review-followup{margin-top:22px}.button:disabled,.nav-item:disabled,.issue-row:disabled{cursor:wait;opacity:.6}.badge.unknown{background:#f0f2f6;color:#52637a;border:1px solid #dbe2ec}.issue-detail .detail-body>.button{margin-top:12px}.issue-copy strong,.detail-header h2,.metadata dd{overflow-wrap:anywhere}.issue-detail .eyebrow span{overflow-wrap:anywhere;max-width:70%;text-align:right}
+
+/* The light workspace and the dark navigation rail need different focus rings. */
+.main-shell { --muted: #526176; --focus: var(--blue); }
+.main-shell :focus-visible,
+.main-shell .search:focus-within { outline-color: var(--focus); }
+.main-shell summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.main-shell .breadcrumb, .main-shell .breadcrumb span, .main-shell .count,
+.main-shell .tabs button:not(.active), .main-shell .demo-banner,
+.main-shell .badge.open, .main-shell .empty, .main-shell .history-row p,
+.main-shell .history-row small, .main-shell .explorer label { color: var(--muted); }
+.main-shell .badge.warning { color: #79531b; }
+.main-shell .timeline .step { color: #365993; }
+.main-shell .search, .main-shell select, .main-shell textarea { border-color: #75859b; }
+.sidebar .nav-count { color: #fff; }

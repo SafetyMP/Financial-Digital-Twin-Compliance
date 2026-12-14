@@ -34,7 +34,7 @@ The governance redesign and backend integration are on `main`. Historical releas
 - **Review versus resolution:** acknowledgement and escalation append review history. They do not resolve an issue, approve a policy exception, or notify a team.
 - **Evidence custody:** review history lives in PostgreSQL; linked alert evidence uses the audit service and immudb. Review notes are not immutable ledger receipts.
 - **Graph and scenarios:** connected twin exploration shows selected-alert context. Live graph integration and connected scenarios are not implemented in the governance workspace.
-- **Reporting:** the reporting service validates XML local names in fixtures. It is not an XBRL/SDMX engine or regulator-ready filing workflow. Its single-drive MinIO setup does not satisfy the existing object-lock submission smoke requirement.
+- **Reporting:** the reporting service validates XML fixtures and a generic SDMX envelope. It does not file reports. Its single-drive MinIO setup does not satisfy the existing object-lock submission smoke requirement.
 - **Extended capabilities:** Phase 5–7 specifications, overlays, and scripts remain available as engineering records. They are not a claim that the governance product has completed those journeys or that every extended smoke passes in default CI.
 - **Operations:** production tenancy, secrets management, high availability, institutional-scale performance, and production release qualification remain separate work.
 

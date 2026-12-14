@@ -39,7 +39,7 @@ The public case and evidence inspector live in `apps/governance-console`. The co
 
 The redesign and connected workflow are merged into `main`. The [verified baseline at `4003b94`](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/commit/4003b94487ebc59bbd63fbdf93b316572e4b093d) passed the [governance browser workflow](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646897572) and the [full CI Phase 1–4 smoke and coverage checks](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646873895) on 14 November 2026. These are implementation checks, not evidence of improved customer engagement or a usability study.
 
-Connected access currently uses a configured development reviewer identity, not authenticated end-user identity. Multi-user production access, operational readiness, and usability validation need further work. The connected Twin explorer shows the selected alert's entity and signal; it does not query the graph service. The public case uses a synthetic 30-day projection. Regulatory reporting remains a local-name XML fixture, not certified filing capability.
+Connected access currently uses a configured development reviewer identity, not authenticated end-user identity. Multi-user production access, operational readiness, and usability validation need further work. The connected Twin explorer shows the selected alert's entity and signal; it does not query the graph service. The public case uses a synthetic 30-day projection. The reporting service validates XML fixtures without submitting regulatory filings.
 
 ## Direction
 

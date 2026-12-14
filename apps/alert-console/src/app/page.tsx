@@ -18,7 +18,7 @@ type Alert = {
 const POLL_MS = 5000;
 
 function severityClass(severity: string) {
-  if (severity === "Critical") return "bg-red-600";
+  if (severity === "Critical") return "bg-red-700";
   if (severity === "Warning") return "bg-amber-500 text-black";
   return "bg-slate-600";
 }
@@ -123,7 +123,7 @@ export default function HomePage() {
                       {alert.severity}
                     </span>
                     <span className="font-mono text-xs text-slate-400">{alert.ruleCode}</span>
-                    <span className="text-xs text-slate-500">{alert.status}</span>
+                    <span className="text-xs text-slate-400">{alert.status}</span>
                   </div>
                   <Link href={`/alerts/${alert.alertId}`} className="font-medium hover:underline">
                     {alert.summary}
@@ -131,7 +131,7 @@ export default function HomePage() {
                   <p className="mt-1 text-sm text-slate-400">
                     {alert.personaType} · {alert.personaId}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     {new Date(alert.detectedAt).toLocaleString()}
                   </p>
                 </div>

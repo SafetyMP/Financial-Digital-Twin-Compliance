@@ -1,0 +1,18 @@
+.desk { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(290px,1fr); gap:18px; align-items:start; overflow-wrap:anywhere; }
+.desk section { padding:22px; }
+.desk h2 { font-size:18px; }
+.desk h3 { font-size:15px; }
+.desk p { margin:6px 0; font-size:13px; line-height:1.55; color:#4d6079; }
+.desk small { font-size:12px; color:#455876; }
+.desk article, .tool, .desk details { padding:14px 0; border-top:1px solid #dbe3ee; margin-top:12px; }
+.desk article { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+.tool { padding-bottom:0; }
+.tool small { margin-left:6px; }
+.desk a, .desk summary { color:#244fae; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.filters, .actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+.filters { margin:16px 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.filters button { transition:none; min-height:44px; display:flex; justify-content:space-between; align-items:center; gap:6px; background:#fff; border:1px solid #abb9cc; color:#193a6a; border-radius:6px; font-size:13px; padding:10px; }
+.filters button[aria-pressed=true] { color:white; background:#234fb9; border-color:#234fb9; }
+.actions button { min-height:42px; }
+@media(max-width:1120px) { .desk { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:520px) { .desk section { padding:14px; } .actions button { flex:auto; } }
