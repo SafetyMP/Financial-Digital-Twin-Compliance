@@ -94,7 +94,7 @@ jobs:
         run: ./scripts/run-live-evals.sh --full
 
       - name: Phase 2 full evals
-        run: chmod +x scripts/smoke-test-phase2.sh mocks/simulators/payment-burst.sh scripts/submit-flink-job.sh && ./scripts/run-live-evals-phase2.sh --full
+        run: chmod +x scripts/smoke-test-phase2.sh fixtures/mocks/simulators/payment-burst.sh scripts/submit-flink-job.sh && ./scripts/run-live-evals-phase2.sh --full
 
       - name: Invariant library unit tests
         run: python3 -m pytest evals/lib/test_invariants.py -q

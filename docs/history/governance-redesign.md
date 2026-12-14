@@ -1,6 +1,6 @@
 # Governance workspace redesign
 
-The static redesign and [connected governance workflow](../governance-integration.md) are merged into `main`. This document retains the original design rationale and demo verification record; [product vision](../product-vision.md) and [quickstart](../quickstart.md) describe the current product and setup.
+The static redesign and [connected governance workflow](../governance-integration.md) are merged into `main`. This document retains the original design rationale and demo verification record; [product vision](../product/vision.md) and [quickstart](../quickstart.md) describe the current product and setup.
 
 ## Problem and audience
 

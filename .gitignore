@@ -36,9 +36,8 @@ jobs/compliance-cep/dependency-reduced-pom.xml
 # Dev TLS private keys (public certs under infra/tls/ may be committed)
 infra/tls/*.key
 
-# Ephemeral local smoke / harness logs (claim marker is committed intentionally)
+# Ephemeral local smoke / harness logs
 evidence/*.txt
 evidence/*.json
-!evidence/cutting-edge-claims-allowed.marker
 
 scripts/governance-e2e/artifacts/

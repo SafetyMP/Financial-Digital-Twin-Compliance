@@ -32,4 +32,4 @@ The five engineering consoles share `packages/console-shell`. They are retained 
 
 The [full CI baseline](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646873895) passed Phase 1–4 smoke tests on `4003b94`. The [governance integration baseline](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646897572) independently passed the browser review workflow from Kafka alert input through persisted history. Neither result establishes a customer usability outcome or production readiness.
 
-Historical CECT references name a delivery program, not a product tier. [Public roadmap](../../ROADMAP.md) governs current priorities; [engineering phase history](../history/roadmap.md) preserves earlier plans and targets.
+Historical CECT references name a delivery program, not a product tier. [Public roadmap](../product/roadmap.md) governs current priorities; [engineering phase history](../history/roadmap.md) preserves earlier plans and targets.

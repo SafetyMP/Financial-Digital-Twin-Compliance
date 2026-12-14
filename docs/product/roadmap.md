@@ -1,6 +1,6 @@
 # Financial Digital Twin roadmap
 
-The product direction is a governance workspace for financial institutions: make it easier to understand monitoring issues, inspect evidence, and record review decisions with their context. The [README](README.md) is the product entry point; [docs/README.md](docs/README.md) routes to current guides and historical engineering records.
+The product direction is a governance workspace for financial institutions: make it easier to understand monitoring issues, inspect evidence, and record review decisions with their context. The [README](../../README.md) is the product entry point; [docs/README.md](../README.md) routes to current guides and historical engineering records.
 
 This roadmap describes priorities, not delivery dates or commitments. Proposals need implementation and verification before they become capabilities.
 
@@ -8,14 +8,14 @@ This roadmap describes priorities, not delivery dates or commitments. Proposals 
 
 | Capability | Current scope | Evidence / starting point |
 | --- | --- | --- |
-| Governance review workspace | One issue queue, summary/evidence/review panels, search and filters, review history, exports | [Redesign guide](docs/history/governance-redesign.md) |
-| Public browser demo | Synthetic Treasury correction, downloadable briefing note, payment replay and evidence inspector | [GitHub Pages demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) |
-| Connected development workspace | Actual alert/audit APIs, PostgreSQL review history, idempotent acknowledgement/escalation, explicit chain checks | [Integration guide](docs/governance-integration.md) |
-| Reproducible review verification | Real-service browser tests, restart persistence, mobile history, retries, origin checks, outage handling | [Governance workflow](.github/workflows/governance-integration.yml) |
-| Backend reference pipeline | Mock banking CDC, Kafka, per-record Flink streaming, Cedar/Zen, alert and audit services | [Architecture](docs/architecture.md), [full CI](.github/workflows/ci.yml) |
-| Engineering tools | Alert, audit, graph, and simulation consoles; graph/simulation APIs | [Capability map](docs/reference/phase-journeys.md) |
+| Governance review workspace | One issue queue, summary/evidence/review panels, search and filters, review history, exports | [Redesign guide](../history/governance-redesign.md) |
+| Public browser demo | Synthetic Treasury corrections, an inline CFO briefing, a borrowing comparison and a source replay | [GitHub Pages demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) |
+| Connected development workspace | Actual alert/audit APIs, PostgreSQL review history, idempotent acknowledgement/escalation, explicit chain checks | [Integration guide](../governance-integration.md) |
+| Reproducible review verification | Real-service browser tests, restart persistence, mobile history, retries, origin checks, outage handling | [Governance workflow](../../.github/workflows/governance-integration.yml) |
+| Backend reference pipeline | Mock banking CDC, Kafka, per-record Flink streaming, Cedar/Zen, alert and audit services | [Architecture](../architecture.md), [full CI](../../.github/workflows/ci.yml) |
+| Engineering tools | Alert, audit, graph, and simulation consoles; graph/simulation APIs | [Capability map](../reference/phase-journeys.md) |
 
-The governance redesign and backend integration are on `main`. Historical release tags describe their own snapshots and do not automatically include later `main` features. [Changelog](CHANGELOG.md).
+The governance redesign and backend integration are on `main`. Historical release tags describe their own snapshots and do not automatically include later `main` features. [Changelog](../history/changelog.md).
 
 ## Next priorities
 
@@ -38,10 +38,10 @@ The governance redesign and backend integration are on `main`. Historical releas
 - **Extended capabilities:** Phase 5–7 specifications, overlays, and scripts remain available as engineering records. They are not a claim that the governance product has completed those journeys or that every extended smoke passes in default CI.
 - **Operations:** production tenancy, secrets management, high availability, institutional-scale performance, and production release qualification remain separate work.
 
-Technical history and implementation context: [engineering roadmap](docs/history/roadmap.md), [phase journeys](docs/reference/phase-journeys.md), [ADRs](docs/adr/), and [deployment guide](docs/deployment.md). The historical CECT program name is not a product tier.
+Technical history and implementation context: [engineering roadmap](../history/roadmap.md), [phase journeys](../reference/phase-journeys.md), [ADRs](../adr/), and [deployment guide](../deployment.md). The historical CECT program name is not a product tier.
 
 ## Propose work
 
 Use a [feature request](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/issues/new/choose) to describe the governance task, the current friction, the expected improvement, and how it could be verified. Include the mode—public demo, connected workspace, or backend reference—and use synthetic examples only.
 
-Contributions follow [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md). Release tags and GHCR images follow the [deployment guide](docs/deployment.md); there is no fixed release calendar or support SLA.
+Contributions follow [.github/CONTRIBUTING.md](../../.github/CONTRIBUTING.md). Release tags and GHCR images follow the [deployment guide](../deployment.md); there is no fixed release calendar or support SLA.

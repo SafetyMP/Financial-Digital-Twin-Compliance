@@ -2,7 +2,7 @@
 
 This is an illustrative engineering mapping retained from the original reference design. Regime names, thresholds, reporting frequencies, and proposed obligations below are not a current legal interpretation, compliance certification, or claim of filing support. Validate any institution-specific interpretation independently before extending the product.
 
-The current [governance workspace](../product-vision.md) presents monitored issues and evidence for human review. Its acknowledgement and escalation actions do not establish compliance. The shipped Flink job uses per-record streaming and Java checkers, not `flink-cep`. Reporting remains a local-name XML fixture. See the [capability map](phase-journeys.md) for implemented and experimental paths.
+The current [governance workspace](../product/vision.md) presents monitored issues and evidence for human review. Its acknowledgement and escalation actions do not establish compliance. The shipped Flink job uses per-record streaming and Java checkers, not `flink-cep`. Reporting remains a local-name XML fixture. See the [capability map](phase-journeys.md) for implemented and experimental paths.
 
 See also: [domain-model.md](domain-model.md), [architecture.md](../architecture.md), [data-flow.md](../data-flow.md).
 

@@ -12,7 +12,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-chmod +x "$ROOT/mocks/simulators/payment-burst.sh" 2>/dev/null || true
+chmod +x "$ROOT/fixtures/mocks/simulators/payment-burst.sh" 2>/dev/null || true
 chmod +x "$ROOT/scripts/submit-flink-job.sh" 2>/dev/null || true
 
 ALERT_URL="${ALERT_SERVICE_URL:-http://localhost:8085}"
@@ -202,7 +202,7 @@ if docker ps --format '{{.Names}}' | grep -qx "$REDIS_CONTAINER"; then
   docker exec "$REDIS_CONTAINER" sh -c 'redis-cli KEYS "vel:*" | while read -r k; do [ -n "$k" ] && redis-cli DEL "$k"; done' >/dev/null 2>&1 || true
 fi
 BEFORE=$(curl -sf "$ALERT_URL/api/v1/alerts?status=Open" | jq '[.[] | select(.ruleCode=="INT-M001")] | length')
-"$ROOT/mocks/simulators/payment-burst.sh"
+"$ROOT/fixtures/mocks/simulators/payment-burst.sh"
 BURST_END=$(python3 -c "import time; print(int(time.time() * 1000))")
 VEL_MIN=$((CEP_VELOCITY_MAX + 1))
 if ! wait_redis_gte "vel:${TENANT_ID}:${BURST_ACCOUNT_ID}:1h" "$VEL_MIN" 30 "INT-M001 velocity"; then
@@ -250,7 +250,7 @@ fi
 EXPOSURE_OWNER="11111111-1111-1111-1111-111111111102"
 EXPOSURE_CP="22222222-2222-2222-2222-222222222202"
 BEFORE_M002=$(curl -sf "$ALERT_URL/api/v1/alerts?status=Open" | jq '[.[] | select(.ruleCode=="INT-M002")] | length')
-# Same pair as mocks/core-banking/seed/002_phase2_exposure.sql (first 2 instruments by id).
+# Same pair as fixtures/mocks/core-banking/seed/002_phase2_exposure.sql (first 2 instruments by id).
 EXPOSURE_IDS=$(psql "$CORE_URL" -tA -c "
   SELECT instrument_id FROM instruments ORDER BY instrument_id LIMIT 2;
 ")

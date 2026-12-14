@@ -55,7 +55,7 @@ export default function CaseInspector() {
   return <main className={styles.panel}>
     <header className={styles.bar}><strong>Training archive</strong><Link href="/">Back to CFO briefing</Link></header>
     <article className={styles.body}>
-      <p className={styles.label}>Northstar Bank · Technical guide</p>
+      <p className={styles.label}>Northstar Bank · Technical guide · <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></p>
       <h1>Liquidity evidence inspector</h1>
       <p className={styles.intro}>Follow the twin from Northstar’s reported position to the rule, the audit entry and the reviewer’s note. Inspect a step below, or trace an individual dollar payment in the separate settlement replay. All records here are synthetic.</p>
 
@@ -78,7 +78,7 @@ export default function CaseInspector() {
             <li><time>{checkpoint}</time><div><strong>{available ? 'Source packet available' : 'Waiting for the source packet'}</strong>
               <p>{available ? `Posted at ${recorded}. The selected worksheet pairs the 14 November asset register with a €${outflows}m outflow schedule dated ${schedules[period].date}.` : `The alert identifies the case. The supporting packet arrives at ${recorded}, after this review.`}</p></div></li>
           </ol>
-          <p className={styles.implementation}>The State Service groups the reported ratio, liquid assets, projected outflows and currency in one institution snapshot. It queues a versioned update for monitoring. The dates above come from Treasury’s case documents. <a href={source + 'services/state-service/internal/consumer/enrichment.go'}>Liquidity fields</a> · <a href={source + 'services/state-service/internal/store/store.go'}>Versioned update</a></p>
+          <p className={styles.implementation}>The State Service groups the reported ratio, liquid assets, projected outflows and currency in one institution snapshot. It queues a versioned update for monitoring. The dates above come from Treasury’s case documents. <a target="_blank" rel="noopener noreferrer" href={source + 'services/state-service/internal/consumer/enrichment.go'}>Liquidity fields</a> · <a target="_blank" rel="noopener noreferrer" href={source + 'services/state-service/internal/store/store.go'}>Versioned update</a></p>
         </>}
 
         {stage === 'calculation' && <>
@@ -88,7 +88,7 @@ export default function CaseInspector() {
             <div><dt>Support at {checkpoint}</dt><dd>{!available ? 'Await the packet before relying on the worksheet.' : comparable ? 'Both inputs are dated 14 November. Treasury can now explain the assumptions behind the estimate.' : 'The outflow schedule is a day older than the asset register. The coverage figure remains provisional.'}</dd></div>
             <div><dt>Case handoff</dt><dd>{handoff ? handoff.owner + ' · ' + handoff.task : 'Choose a follow-up at the funding meeting.'}</dd></div>
           </dl>
-          <p className={styles.implementation}>The connected Flink job reads the ratio already supplied in the twin update’s <code>liquidity.lcr</code> field. Its default threshold flags values below 1.0. An independent reviewer checks whether the underlying records support that signal. <a href={checkerSource}>Flink threshold check</a></p>
+          <p className={styles.implementation}>The connected Flink job reads the ratio already supplied in the twin update’s <code>liquidity.lcr</code> field. Its default threshold flags values below 1.0. An independent reviewer checks whether the underlying records support that signal. <a target="_blank" rel="noopener noreferrer" href={checkerSource}>Flink threshold check</a></p>
         </>}
 
         {stage === 'receipt' && <>
@@ -98,8 +98,8 @@ export default function CaseInspector() {
           <p className={styles.feedback} role="status">{checked?.key === checkKey && available
             ? checked.message + (comparable ? ' Both source dates match.' : ' The source dates still differ.')
             : available ? 'Ready to check.' : 'Verification unavailable at this checkpoint.'}</p>
-          {available && <details className={styles.bytes}><summary>Receipt bytes and reference digest</summary><code>{payload}</code><code>{reference[payload]}</code><a href={modelSource + 'northstar-receipts.json'}>Published fixture fingerprints</a></details>}
-          <p className={styles.implementation}>In the connected system, <code>evidenceRef</code> links the alert to its ledger entry with the rule, summary and ID of the event that raised the alert. A separate chain check verifies ledger history. Treasury supplies the forecast documents used to challenge the figures. <a href={source + 'services/alert-service/internal/audit/publisher.go'}>Audit payload</a> · <a href={source + 'services/alert-service/internal/audit/recorded.go'}>Evidence link</a> · <a href={source + 'services/audit-service/internal/chain/chain.go'}>Chain check</a></p>
+          {available && <details className={styles.bytes}><summary>Receipt bytes and reference digest</summary><code>{payload}</code><code>{reference[payload]}</code><a target="_blank" rel="noopener noreferrer" href={modelSource + 'northstar-receipts.json'}>Published fixture fingerprints</a></details>}
+          <p className={styles.implementation}>In the connected system, <code>evidenceRef</code> links the alert to its ledger entry with the rule, summary and ID of the event that raised the alert. A separate chain check verifies ledger history. Treasury supplies the forecast documents used to challenge the figures. <a target="_blank" rel="noopener noreferrer" href={source + 'services/alert-service/internal/audit/publisher.go'}>Audit payload</a> · <a target="_blank" rel="noopener noreferrer" href={source + 'services/alert-service/internal/audit/recorded.go'}>Evidence link</a> · <a target="_blank" rel="noopener noreferrer" href={source + 'services/audit-service/internal/chain/chain.go'}>Chain check</a></p>
         </>}
 
         {stage === 'review' && <>
@@ -112,7 +112,7 @@ export default function CaseInspector() {
               : comparable ? 'The packet is available and both source dates match.' : 'The packet is available. Its outflow schedule predates the asset register.'}</dd></div>
             <div><dt>Worksheet handoff</dt><dd>{handoff ? <><strong>{handoff.owner}</strong> · {handoff.task}</> : <Link href={returnHref}>Choose a follow-up at the funding meeting</Link>}</dd></div>
           </dl>
-          <p className={styles.implementation}>In the connected workspace a reviewer acknowledges or escalates an alert with a note. The Alert Service saves the reviewer, time, status and note in PostgreSQL and updates the alert in the same transaction. The next reviewer can reopen that history. The named follow-up above is part of the case exercise. <a href={source + 'services/alert-service/internal/store/reviews.go'}>Review transaction and history</a></p>
+          <p className={styles.implementation}>In the connected workspace a reviewer acknowledges or escalates an alert with a note. The Alert Service saves the reviewer, time, status and note in PostgreSQL and updates the alert in the same transaction. The next reviewer can reopen that history. The named follow-up above is part of the case exercise. <a target="_blank" rel="noopener noreferrer" href={source + 'services/alert-service/internal/store/reviews.go'}>Review transaction and history</a></p>
         </>}
 
         {stage === 'settlement' && <>
@@ -130,12 +130,12 @@ export default function CaseInspector() {
                 : !frame.released.includes(order.id) ? 'Instruction awaiting release.' : tick >= order.due ? 'Cutoff missed. Instruction still waiting for funds.' : 'Instruction released and waiting for funds.'}</dd></div>
             </dl>
           </> : <p className={styles.feedback}>Choose a batch instruction at the treasury desk to inspect its settlement record here.</p>}
-          <p className={styles.implementation}>This browser model follows individual USD payments across eight timestamps. The 30-day EUR coverage calculation uses a separate dataset. <a href={modelSource + 'intraday.ts'}>Replay algorithm</a> · <a href={modelSource + 'intraday.test.ts'}>Cutoff tests</a></p>
+          <p className={styles.implementation}>This browser model follows individual USD payments across eight timestamps. The 30-day EUR coverage calculation uses a separate dataset. <a target="_blank" rel="noopener noreferrer" href={modelSource + 'intraday.ts'}>Replay algorithm</a> · <a target="_blank" rel="noopener noreferrer" href={modelSource + 'intraday.test.ts'}>Cutoff tests</a></p>
         </>}
       </section>
       <div className={styles.bottom}><Link href={returnHref}>{stage === 'settlement' ? 'Return to the treasury desk' : 'Return to the funding meeting'}</Link><a href={'./' + checkKey}>Permalink to this inspection</a></div>
       <details className={styles.reference}><summary>Reproduce the checks</summary>
-        <p>Run <code>npm test --prefix apps/governance-console</code> for the browser model and published receipts. <a href={modelSource + 'northstar-case.test.ts'}>Packet and checkpoint tests</a> · <a href={source + 'docs/governance-integration.md'}>Connected verification guide</a></p>
+        <p>Run <code>npm test --prefix apps/governance-console</code> for the browser model and published receipts. <a target="_blank" rel="noopener noreferrer" href={modelSource + 'northstar-case.test.ts'}>Packet and checkpoint tests</a> · <a target="_blank" rel="noopener noreferrer" href={source + 'docs/governance-integration.md'}>Connected verification guide</a></p>
       </details>
     </article>
   </main>;

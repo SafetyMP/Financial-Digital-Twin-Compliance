@@ -1,6 +1,6 @@
 # Phase 2 Implementation Spec
 
-> Historical engineering specification. Original targets and status labels are retained; use the [product vision](../product-vision.md) and [current capability map](../reference/phase-journeys.md) for present scope and verification.
+> Historical engineering specification. Original targets and status labels are retained; use the [product vision](../product/vision.md) and [current capability map](../reference/phase-journeys.md) for present scope and verification.
 
 The job on main is per-record streaming in `jobs/compliance-cep`. `pom.xml` depends on `flink-streaming-java` and has no `flink-cep` artifact. Section 8 describes that job. A CEP library, a Schema Registry deserializer, and an exactly-once Kafka sink were the original plan and did not ship.
 
@@ -98,7 +98,7 @@ Add to Phase 1 structure:
 │   └── alert-console/              # Next.js
 │       ├── package.json
 │       └── src/...
-├── mocks/
+├── fixtures/mocks/
 │   ├── core-banking/
 │   │   └── migrations/
 │   │       └── 002_payments.sql    # payment tables for CDC
@@ -232,7 +232,7 @@ Flink publishes using the standard [EventEnvelope](../data-flow.md) wrapper with
 
 ### 6.1 Payments table (CDC)
 
-File: `mocks/core-banking/migrations/002_payments.sql`
+File: `fixtures/mocks/core-banking/migrations/002_payments.sql`
 
 ```sql
 CREATE TABLE payments (
@@ -266,7 +266,7 @@ Extend State Service consumer mapping (minimal Phase 2 change) so Institution `c
 }
 ```
 
-Seed values in `mocks/core-banking/seed/seed.sql` or post-seed SQL patch: most institutions **compliant** (LCR ≥ 1.0); at least one institution seeded at **0.95** for BASEL-M001 testing (or lowered at runtime in smoke test).
+Seed values in `fixtures/mocks/core-banking/seed/seed.sql` or post-seed SQL patch: most institutions **compliant** (LCR ≥ 1.0); at least one institution seeded at **0.95** for BASEL-M001 testing (or lowered at runtime in smoke test).
 
 ### 6.3 Exposure limit seed
 
@@ -274,7 +274,7 @@ Ensure instruments in seed data include `counterparty_id` and notional amounts s
 
 ### 6.4 Velocity burst simulator
 
-File: `mocks/simulators/payment-burst.sh`
+File: `fixtures/mocks/simulators/payment-burst.sh`
 
 Inserts 51+ payments for the same `source_account_id` within a rolling hour (or backdated timestamps within 1h window) to trigger `INT-M001` in smoke test.
 

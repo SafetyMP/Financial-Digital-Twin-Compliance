@@ -7,7 +7,7 @@ contact_links:
     url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/governance-integration.md
     about: Run the review workflow with the alert and audit services
   - name: Roadmap and current boundaries
-    url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/ROADMAP.md
+    url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/product/roadmap.md
     about: Available capabilities, next priorities, and limitations
   - name: Support and contribution guide
     url: https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SUPPORT.md

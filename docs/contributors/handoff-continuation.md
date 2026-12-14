@@ -1,6 +1,6 @@
 # Handoff: Multi-session continuation
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](agent-guide.md), and [product vision](../product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](agent-guide.md), and [product vision](../product/vision.md).
 
 Use when stopping mid-task or starting a **new** chat to continue work. Prefer this over reading prior `agent-transcripts/`.
 

@@ -243,7 +243,7 @@ jobs:
           SMOKE_PHASE2_ALERT_WAIT_SEC: 90
           SMOKE_PHASE2_REDIS_WAIT_SEC: 90
           GRAFANA_URL: http://localhost:3030
-        run: chmod +x scripts/smoke-test-phase2.sh scripts/smoke-lib-phase2.sh mocks/simulators/payment-burst.sh scripts/submit-flink-job.sh && ./scripts/smoke-test-phase2.sh
+        run: chmod +x scripts/smoke-test-phase2.sh scripts/smoke-lib-phase2.sh fixtures/mocks/simulators/payment-burst.sh scripts/submit-flink-job.sh && ./scripts/smoke-test-phase2.sh
 
       - name: Smoke test (Phase 3)
         env:

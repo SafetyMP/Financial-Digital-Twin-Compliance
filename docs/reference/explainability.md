@@ -2,7 +2,7 @@
 
 ## Scope
 
-This engineering reference describes monitoring signals, policy decisions, and their audit linkage. It is not a regulator-approved assurance pack. In the [governance workspace](../product-vision.md), reviewers see available observations and thresholds, then inspect evidence and request an explicit chain check. Missing context stays missing; neither a retrieved record nor a recorded review establishes regulatory compliance.
+This engineering reference describes monitoring signals, policy decisions, and their audit linkage. It is not a regulator-approved assurance pack. In the [governance workspace](../product/vision.md), reviewers see available observations and thresholds, then inspect evidence and request an explicit chain check. Missing context stays missing; neither a retrieved record nor a recorded review establishes regulatory compliance.
 
 Connected review history is PostgreSQL application data, separate from immudb audit entries. The public demo uses synthetic evidence and browser-local history. See [connected review behavior](../governance-integration.md#review-behavior) for these distinctions.
 

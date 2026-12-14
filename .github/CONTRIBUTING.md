@@ -2,7 +2,7 @@
 
 Help make financial governance reviews easier to understand and complete. Contributions can improve the governance workspace, its alert/audit integrations, the underlying reference services, or the documentation that connects them.
 
-Read the [Code of Conduct](CODE_OF_CONDUCT.md), [roadmap](../ROADMAP.md), and [security policy](../SECURITY.md). Use synthetic financial data and sanitized logs in every example, issue, and test.
+Read the [Code of Conduct](CODE_OF_CONDUCT.md), [roadmap](../docs/product/roadmap.md), and [security policy](SECURITY.md). Use synthetic financial data and sanitized logs in every example, issue, and test.
 
 ## Choose a starting point
 
@@ -93,7 +93,7 @@ Describe the user or engineering problem, the resulting behavior, and the eviden
 
 - Keep each PR focused and explain any material scope change.
 - Include relevant tests, exact CI links, and remaining limitations.
-- Update [CHANGELOG.md](../CHANGELOG.md) under `[Unreleased]` for user-visible changes.
+- Update [CHANGELOG.md](../docs/history/changelog.md) under `[Unreleased]` for user-visible changes.
 - Update affected docs and screenshots when the user workflow changes.
 - Record significant design decisions in [docs/adr/](../docs/adr/).
 - Use clear commit messages; Conventional Commits prefixes are welcome but not required.

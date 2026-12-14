@@ -1,6 +1,6 @@
 # ADR Index
 
-Engineering decision records for Financial Digital Twin. These preserve design rationale and their original acceptance labels; accepted design is not proof that every target capability is deployed or verified. The [product vision](../product-vision.md), [capability map](../reference/phase-journeys.md), and [connected integration](../governance-integration.md) define current scope.
+Engineering decision records for Financial Digital Twin. These preserve design rationale and their original acceptance labels; accepted design is not proof that every target capability is deployed or verified. The [product vision](../product/vision.md), [capability map](../reference/phase-journeys.md), and [connected integration](../governance-integration.md) define current scope.
 
 | ADR | Title | Status |
 |-----|-------|--------|

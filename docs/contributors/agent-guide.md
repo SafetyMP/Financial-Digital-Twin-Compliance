@@ -8,7 +8,7 @@ than replaces, the nearest service/app `AGENTS.md`.
 ## Work by the current task
 
 The product focus is the governance review workflow described in
-[the vision](../product-vision.md). The public synthetic demo, connected development
+[the vision](../product/vision.md). The public synthetic demo, connected development
 workspace, and engineering services have different evidence and access boundaries.
 See [the integration guide](../governance-integration.md) before changing reviews.
 

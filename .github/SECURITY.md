@@ -26,7 +26,7 @@ Include the affected commit or release, component and mode, reproduction steps u
 - **Persistence is explicit.** Review notes and history live in PostgreSQL. Alert evidence is linked through the audit service to immudb. A review is not an immutable ledger receipt, issue resolution, or policy exception approval.
 - **Failures remain visible.** Connected mode must not replace backend errors with synthetic fixtures or imply that unverified/index-only evidence is a verified ledger record.
 
-Detailed behavior and configuration: [governance integration](docs/governance-integration.md).
+Detailed behavior and configuration: [governance integration](../docs/governance-integration.md).
 
 ## Reference stack posture
 
@@ -37,7 +37,7 @@ The Compose stack is for local development and CI:
 - Kafka uses PLAINTEXT in the dev stack. Treat brokers, schema registry, databases, and administrative interfaces as a trusted infrastructure boundary.
 - Cedar Service validates its configured HS256 bearer JWTs; that service's decision principal is distinct from the governance review principal. Existing optional internal-token protections apply only where configured.
 - The OIDC/TLS hardening overlay is separate from the governance app's reviewer authentication. Its presence in the repository does not qualify the connected workspace for production.
-- GHCR images and deployment examples are reference artifacts. The [deployment guide](docs/deployment.md) documents their scope and residual work.
+- GHCR images and deployment examples are reference artifacts. The [deployment guide](../docs/deployment.md) documents their scope and residual work.
 
 ## Secure development
 
@@ -48,4 +48,4 @@ The Compose stack is for local development and CI:
 - Review source and dependency changes, use the configured security checks, and verify findings on the actual commit being deployed.
 - A successful CI or CodeQL run is not a statement that all security risks have been eliminated.
 
-Non-security questions: [.github/SUPPORT.md](.github/SUPPORT.md).
+Non-security questions: [.github/SUPPORT.md](SUPPORT.md).

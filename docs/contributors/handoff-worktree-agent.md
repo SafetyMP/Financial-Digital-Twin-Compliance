@@ -1,6 +1,6 @@
 # Handoff: Git worktree agent session
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](agent-guide.md), and [product vision](../product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](agent-guide.md), and [product vision](../product/vision.md).
 
 Use when parallel work needs **filesystem isolation** (separate branch + directory) instead of only a separate chat on the same root.
 

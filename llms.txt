@@ -14,7 +14,7 @@ Source index: https://raw.githubusercontent.com/SafetyMP/Financial-Digital-Twin-
 - [Interactive governance demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/): Decide which funding gap the CFO can use and test a change in which file replaces which.
 - [Training archive technical inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/): Payment replay, selected source dates, coverage calculation, timed packet trials and a local checksum.
 - [Project overview](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/README.md): Audience, capabilities, modes, and project navigation.
-- [Product vision](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/product-vision.md): Governance workflow, design priorities, and product boundaries.
+- [Product vision](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/product/vision.md): Governance workflow, design priorities, and product boundaries.
 - [Quick start](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/quickstart.md): Choose the demo, connected workspace, or engineering stack.
 - [Documentation index](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/README.md): Current guidance and historical reference material.
 
@@ -23,7 +23,7 @@ Source index: https://raw.githubusercontent.com/SafetyMP/Financial-Digital-Twin-
 - [Connected workspace](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/governance-integration.md): Review APIs, setup, persistence, and end-to-end verification scope.
 - [Architecture](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/architecture.md): Components and service relationships.
 - [Data flow](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/data-flow.md): Event envelopes and service contracts.
-- [Roadmap](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/ROADMAP.md): Current priorities and explicit gaps.
+- [Roadmap](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/product/roadmap.md): Current priorities and explicit gaps.
 - [GitHub Actions](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions): Commit-specific build, integration, security-analysis, and deployment results; consult the run's actual scope.
 
 ## Contributors and coding agents
@@ -31,5 +31,5 @@ Source index: https://raw.githubusercontent.com/SafetyMP/Financial-Digital-Twin-
 - [Agent working contract](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/AGENTS.md): Scope, invariants, routing, and verification floor. Read scoped contracts for changed services/apps.
 - [Detailed agent guide](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/contributors/agent-guide.md): Operational gotchas, phase-specific gates, and retained workflow references.
 - [Contributing](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/CONTRIBUTING.md): Development and review workflow.
-- [Security](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/SECURITY.md): Reporting vulnerabilities and development-runtime limitations.
+- [Security](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SECURITY.md): Reporting vulnerabilities and development-runtime limitations.
 - [Support](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SUPPORT.md): Questions, defects, and feature requests.

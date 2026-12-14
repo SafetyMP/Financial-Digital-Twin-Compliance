@@ -61,7 +61,7 @@ Verified: 2026-06-29 — `main` at `7ee99c7` after [PR #69](https://github.com/S
 
 ## Release v0.1.0
 
-- [x] Semver tag `v0.1.0` on `main` with [CHANGELOG.md](../../../CHANGELOG.md) entry
+- [x] Semver tag `v0.1.0` on `main` with [CHANGELOG.md](../../history/changelog.md) entry
 - [x] Flink runtime aligned to **1.20** (`docker-compose.dev.yml`, CEP `pom.xml` kafka connector `3.4.0-1.20`)
 - [x] GHCR publish workflow + [docs/deployment.md](../../deployment.md) release validation section
 - [x] Eight service images in `docker-compose.deploy.yml` for Phase 1–3 runtime

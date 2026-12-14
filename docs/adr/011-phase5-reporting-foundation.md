@@ -44,7 +44,7 @@ Inputs: State Service / seed mirrors and taxonomy maps. Outputs: validated artif
 
 ### D27 — Fixture-equivalent taxonomies + arelle (CI-honest)
 
-**Decision**: Ship **versioned taxonomy fixtures** (published subset or golden instances) under the repo (e.g. `fixtures/taxonomies/` or `mocks/reporting/`). CI and `./scripts/smoke-test-phase5.sh` validate FINREP F01 with **arelle** (or documented fixture-equivalent). AnaCredit T2 and DORA ICT validate against **schema fixtures**. Full commercial EBA/ECB taxonomy parity is **out of scope** (CR-5 / out-of-scope list).
+**Decision**: Ship **versioned taxonomy fixtures** (published subset or golden instances) under the repo (e.g. `fixtures/taxonomies/` or `fixtures/mocks/reporting/`). CI and `./scripts/smoke-test-phase5.sh` validate FINREP F01 with **arelle** (or documented fixture-equivalent). AnaCredit T2 and DORA ICT validate against **schema fixtures**. Full commercial EBA/ECB taxonomy parity is **out of scope** (CR-5 / out-of-scope list).
 
 **Rationale**: Resolves UR-CECT-001 without blocking CI; honesty over false “full taxonomy” claims.
 

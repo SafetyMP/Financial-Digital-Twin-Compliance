@@ -1,24 +1,24 @@
 # Financial Digital Twin
 
-**Which forecast can the CFO defend?** Northstar Bank projected an €8 million gap. Treasury can refresh its spreadsheet in seconds. Overwriting the morning forecast leaves the next reviewer guessing why the bank considered borrowing. Keep that meeting record and link each correction to the figure it replaces.
+**Repository scope** · A Next.js and Go workspace for investigating financial alerts. Kafka and Flink process synthetic banking events. A connected reviewer can inspect audit evidence, compare Treasury schedules and save an acknowledgement or escalation in PostgreSQL.
 
-[**Brief the CFO in the interactive case**](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Worked examples](docs/LIQUIDITY-CORRECTION-REVIEW.md) · [Documentation](docs/README.md)
+**Business case** · [Try the interactive CFO briefing](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). A bank has €92m available and projects €100m in net outflows over 30 days. Two corrections disagree. Decide which forecast supports borrowing and see what would go uncovered. The fictional records and decisions stay in your browser. No money moves.
 
-[SafetyMP · What the CFO knew at 10:00](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md) explains why the risk director should test whether a second reviewer can defend the number. Compare review time, payments left uncovered and unused borrowing. A checklist may be enough.
-
-Choose a figure, cite the source as the receiving reviewer, then test a borrowing amount. **Technical · Replay the evidence cutoff** changes what was known without losing your decisions. The demo uses fictional records and moves no money.
+[Architecture](docs/architecture.md) · [Quickstart](docs/quickstart.md) · [Documentation](docs/README.md) · [Product and limits](docs/product/vision.md)
 
 ## Choose a starting point
 
-| Your role | What you can try |
+| Code path | How it works |
 | --- | --- |
-| Treasury or risk lead | [Replay the forecast](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) and compare the result with simply opening the latest file. |
-| Developer | [Connect the review workspace](docs/governance-integration.md#compare-treasury-schedules) to save comparisons and reopen the history in PostgreSQL. |
-| Platform engineer | [Run the reference stack](docs/quickstart.md#3-start-the-full-engineering-reference-stack) or [inspect its architecture](docs/architecture.md). |
+| [Browser replay](apps/governance-console/src/components/FundingDesk.tsx) | [`replayCutoff`](apps/governance-console/src/lib/funding-brief.ts) sets the review time. [`selectRecord`](apps/governance-console/src/lib/liquidity-correction.ts) checks each revision chain by entity, currency, date and horizon. The [generated classifier](apps/governance-console/src/lib/liquidity-correction.generated.ts) evaluates coverage against 100%. |
+| [Connected review](apps/governance-live/src/lib/gateway.ts) | Both interfaces share the TypeScript comparison model and use [`treasuryReview`](apps/governance-console/src/lib/treasury-review.ts) to build a note. Only the connected workspace sends it through the server gateway to [`RecordReview`](services/alert-service/internal/store/reviews.go), which updates alert status and appends history in one PostgreSQL transaction. |
+| [Audit evidence](services/audit-service/) | The audit service retrieves linked entries from immudb. A PostgreSQL index fallback supplies metadata only. Chain verification requires a separate request. |
+
+The [reference pipeline](docs/data-flow.md) ingests synthetic banking events through Debezium and Kafka. [ComplianceCepJob](jobs/compliance-cep/src/main/java/com/digitaltwin/jobs/cep/ComplianceCepJob.java) processes individual payment and twin records with Flink. Both streams use `forBoundedOutOfOrderness` with a one-minute allowance. The job has no `flink-cep` dependency. Its [liquidity check](jobs/compliance-cep/src/main/java/com/digitaltwin/jobs/cep/patterns/LcrChecker.java) reads the ratio supplied by the twin. Reviewers use the schedules above to check the figures behind it.
 
 ## Run the demo
 
-Use Node.js 22 and open the local URL printed by Next.js.
+From the repository root with Node.js 22, run the model tests and start Next.js. No backend is required.
 
 ```sh
 npm ci --prefix apps/governance-console
@@ -26,8 +26,16 @@ npm test --prefix apps/governance-console
 npm run dev --prefix apps/governance-console
 ```
 
-[Build the static export](docs/quickstart.md#1-try-the-public-demo) with the pinned Lean toolchain. [Verification scope](docs/README.md#verification-and-scope) covers replay checks and service integration.
+Open the printed URL and choose **Technical · Replay the evidence cutoff**. On the initial case, move from 10:05 to 10:07 UTC. The supported outflow changes from €92m to a conflict. Compare the [test fixture and assertions](apps/governance-console/src/lib/funding-brief.test.ts) with the source trace in the browser.
 
-The demo stays in the browser. The connected workspace uses a configured development reviewer. Neither authenticates bank records, grants approvals or files regulatory reports.
+[Worked examples](docs/product/liquidity-correction.md) · [Why the meeting record matters](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md)
 
-[Roadmap](ROADMAP.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)
+## Build and integration checks
+
+- [Build the static export](docs/quickstart.md#1-try-the-public-demo) with Elan and the [pinned Lean toolchain](lean-toolchain). Prebuild checks reconcile the payment replay and compare the [Lean classifier](apps/governance-console/formal/LiquidityCorrection.lean) with generated TypeScript. Source selection has separate tests.
+- [Connect existing services](docs/governance-integration.md#run-with-existing-services) or [start the full reference stack](docs/quickstart.md#3-start-the-full-engineering-reference-stack). [Compare and save Treasury schedules](docs/governance-integration.md#compare-treasury-schedules) on port 3006.
+- Run `npm ci --prefix apps/governance-live` and `npm test --prefix apps/governance-live` for gateway and adapter tests. See [review retry and rollback tests](services/alert-service/internal/store/reviews_test.go), [Docker integration tests](scripts/governance-e2e/README.md) and [verification scope](docs/README.md#verification-and-scope).
+
+The connected workspace uses a configured development identity without end-user authentication. Neither mode authenticates bank records, grants approvals or files regulatory reports.
+
+[Roadmap](docs/product/roadmap.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](.github/SECURITY.md) · [Changelog](docs/history/changelog.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)
