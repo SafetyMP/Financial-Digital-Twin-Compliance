@@ -64,6 +64,18 @@ try {
     await exercise.getByRole('button', { name: 'Check my recommendation' }).click();
     assert.match(await outcome.innerText(), /No supported update/);
     assert.match(await outcome.innerText(), /competing revisions/i);
+    const receiver = outcome.getByRole('region', { name: 'Take the next reviewer’s seat' });
+    await receiver.getByRole('button', { name: 'OUT-14-v2', exact: true }).click();
+    assert.match(await receiver.innerText(), /Check the source again/);
+    await receiver.getByRole('button', { name: 'Withhold the update', exact: true }).click();
+    assert.match(await receiver.innerText(), /Supported\./);
+    await receiver.getByText('Trace each source').click();
+    const handoffDownload = page.waitForEvent('download');
+    await receiver.getByRole('button', { name: 'Download handoff JSON' }).click();
+    const handoff = JSON.parse(await readFile(await (await handoffDownload).path(), 'utf8'));
+    assert.equal(handoff.source, 'exercise');
+    assert.equal(handoff.owner, 'Treasury analyst');
+    assert.deepEqual(handoff.input.arrivals.map(row => row.id), ['OUT-14-v2', 'OUT-14-v2B']);
     const updatedDownload = page.waitForEvent('download');
     await outcome.getByRole('button', { name: 'Download draft brief' }).click();
     const updatedNote = await readFile(await (await updatedDownload).path(), 'utf8');

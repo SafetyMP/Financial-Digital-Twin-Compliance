@@ -48,6 +48,20 @@ Review history is PostgreSQL application data. It is not written to immudb, is n
 
 Twin explorer in connected mode visualizes the selected alert's entity and signal; it is not a query of the graph service. The synthetic Scenario lab is available only in the Pages demo. No additional Cedar policy evaluation or regulatory report submission is implied.
 
+## Compare Treasury schedules
+
+Independent risk can attach a 30-day schedule comparison when reviewing a liquidity alert. This is a manual comparison within the development workspace. Use synthetic records only.
+
+1. Select an alert under rule `BASEL-M001` with a named subject. Check its evidence first. Choose **Review** and **Compare Treasury schedules** with the ordinary note empty.
+2. Supply a common position date on or before the meeting. Use EUR or USD and whole millions for all records. Enter the two cutoffs and the receipt time of each document in UTC to the minute. Each opening record must have arrived by the meeting. Updates must arrive afterward and by the follow-up. Use exact entity identifiers and distinct source IDs.
+3. Enter the asset register and original outflows, then one or two updates to outflows. Check the issuing entity on each schedule. Include the predecessor named by the source even when it differs from the one you expected. The comparison assumes assets remain unchanged.
+4. Choose **Preview handoff**. An unchanged amount on a replacement calls for a new review. Competing successors or an unknown predecessor withhold the update. A different entity cannot replace this alert’s schedule. Editing a field discards the preview. Moving away discards an unsaved comparison.
+5. Decide whether to acknowledge or escalate with this handoff. A download alone does not save anything. After saving, open **Review history** to inspect the supporting documents, original estimate, later estimate and suggested owner. No task is assigned and nobody is contacted.
+
+**Data boundaries.** The reviewer supplies the amounts and source references. The software cannot authenticate them, confirm completeness or determine whether a reviewer chose the correct source for the alert. Percentages describe the entered schedules independently of the alert’s observation and policy. Mixed currencies, fractional millions, sub-minute ordering, asset revisions and changes of position date are outside this form.
+
+The ordinary review API stores the versioned JSON in its existing PostgreSQL note field. The server supplies the reviewer identity separately. The [comparison](../apps/governance-console/src/lib/treasury-review.ts) must reproduce the entire note for the current alert ID, rule and subject to display as a handoff. Other text remains a plain note. This checks consistency only. The alert’s current status, the decision recorded at submission and the suggested next owner are separate. Review history and exports contain the entered details. Treat them as sensitive. The public demo accepts no uploads and cannot access this service.
+
 ## API and persistence
 
 - `GET /api/v1/alerts/{alertId}/reviews?limit=200&offset=0` returns persisted reviews, newest first.

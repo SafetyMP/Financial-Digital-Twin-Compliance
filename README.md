@@ -16,7 +16,8 @@ Start with the fictional bank’s €92 million in liquid assets and €100 mill
 
 1. [Open the briefing exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief) and compare the original schedule with the incoming packet.
 2. Decide whether to reopen the review, ask for more evidence or keep the existing finding. Download the draft note and compare it with the [worked cases](docs/LIQUIDITY-CORRECTION-REVIEW.md).
-3. For a separate cash timing exercise, [replay the dollar payments](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#payments-desk) and [inspect the settlement evidence](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/).
+3. **Take the next reviewer’s seat.** Choose the exact schedule the recipient can cite. In the two-schedule case, try **Withhold the update**. Trace both records and download the [handoff for local replay](docs/LIQUIDITY-CORRECTION-REVIEW.md#pass-the-file-to-a-second-reviewer).
+4. For a separate cash timing exercise, [replay the dollar payments](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#payments-desk) and [inspect the settlement evidence](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/).
 
 The browser uses synthetic data and never contacts a bank or verifies a live ledger. The exercises cannot authorize payments or produce regulatory filings.
 
@@ -37,6 +38,8 @@ For a static export, install Elan for the [pinned Lean toolchain](lean-toolchain
 Use the [connected setup guide](docs/governance-integration.md) to run [the workspace](apps/governance-live/) on port `3006`. Search for an alert, inspect the trigger and linked evidence, then acknowledge or escalate with a note. Reopen the issue to see its review history.
 
 ![Connected Financial Digital Twin workspace with synthetic review records](docs/assets/governance-workspace.png)
+
+For an independent risk reviewer, open a liquidity alert and choose **Review** → [Compare Treasury schedules](docs/governance-integration.md#compare-treasury-schedules). Enter your development records, preview the handoff and decide whether to save it with an acknowledgement or escalation. A colleague can reopen the comparison in **Review history**.
 
 The alert service stores reviews in PostgreSQL. The audit service retrieves linked evidence and offers a separate immudb chain check. An index fallback only shows the PostgreSQL record. Acknowledgement and escalation record a review without resolving the issue, approving an exception or notifying a team. The configured development reviewer does not authenticate individual users.
 

@@ -29,6 +29,20 @@ The visible step, immediate feedback and reversible choices apply usability heur
 
 The TypeScript evaluator uses an exact entity, currency, position date and horizon, then admits only versions already recorded by the relevant cutoff. It rejects ambiguous visible chains and inputs such as a zero outflow denominator. “Recorded at” is the fictional arrival time; “as of” is the date of the financial position. Neither is source authentication. The Lean model checks the simplified 100% boundary for qualified inputs; the demo build verifies its generated classifier. TypeScript tests exercise record qualification and revision selection. This is not production monitoring, a funding approval, or a regulatory conclusion. The exercise does not write a review, change the audit ledger, or contact Treasury.
 
+## Pass the file to a second reviewer
+
+The [exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief) starts with the independent risk reviewer and ends with the recipient of the briefing. After checking the recommendation, try the source selection as the recipient. Compare the same-value and different-entity packets. Both show 92% at follow-up, but only one supports using OUT-14-v2. When two updates claim the same original, neither replaces it in the brief.
+
+Open **Trace each source** and choose **Download handoff JSON**. The download includes the fictional records and the recommended action, regardless of which answer you tried. Replay the received file from the repository root with Node 22.
+
+```sh
+node --experimental-strip-types apps/governance-console/scripts/replay-handoff.mjs < ~/Downloads/northstar-handoff.json
+```
+
+The command accepts only byte-for-byte matches to the current four fictional downloads. It prints the recomputed meeting and follow-up records. For competing schedules, check that the follow-up has no outflow amount and that the Treasury analyst is asked for a supported schedule. A match establishes which example was received. It cannot establish authenticity or whether the recipient acted on the recommendation.
+
+The [connected development workflow](governance-integration.md#compare-treasury-schedules) uses the same comparison with reviewer-entered evidence on the selected alert. It cannot import this fictional exercise or treat it as a saved decision.
+
 ## What would establish value?
 
 Compare against a competent versioned spreadsheet or ticket template with the same source IDs, receipt times, original/current fields and exception owner. Give people the same unseen scenarios, including same-value corrections and conflicting records. Measure unsupported updated numbers, overwritten meeting history, time to a usable brief and follow-up ownership. For the demo, ask Treasury and risk stakeholders to complete it uncoached and explain **why the CFO can or cannot use the update**, in their own words. Keep the walkthrough only if it makes that explanation clearer or quicker without hiding important constraints. No stakeholder study or operational pilot has run.

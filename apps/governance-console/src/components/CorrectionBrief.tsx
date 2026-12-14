@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { correctionPackets, formatCorrectionBrief, openingRecords, percentText, recommendations, reviewPacket, type CorrectionPacket } from '../lib/northstar-correction-packets';
+import { HandoffCard } from './TreasuryHandoff';
+import { exerciseHandoff, correctionPackets, formatCorrectionBrief, openingRecords, percentText, recommendations, reviewPacket, type CorrectionPacket } from '../lib/northstar-correction-packets';
 import styles from './LiquidityCase.module.css';
 
 const answers = {
@@ -11,6 +12,31 @@ const answers = {
   'no-revision': 'Keep the existing Northstar Bank review',
 } as const;
 type Answer = keyof typeof answers;
+
+function ReceiverCheck({ packet }: { packet: CorrectionPacket }) {
+  const result = exerciseHandoff(packet);
+  const { review, data } = result;
+  const [choice, setChoice] = useState('');
+  const expected = review.followUp.outflows?.id ?? 'withhold';
+  const sameAmount = review.meeting.coveragePercent === review.followUp.coveragePercent;
+  const reason = expected === 'withhold' ? 'Both schedules name the original as predecessor. Ask Treasury to resolve the competing versions.' :
+    review.disposition === 'no-revision' ? 'The new schedule belongs to a different entity. Keep the bank’s own source.' :
+    sameAmount ? 'The percentage stayed the same. The source changed, so review the replacement.' :
+    'The replacement belongs to this bank and names the original schedule. Preserve both records.';
+  return <section className={styles.receiver} aria-labelledby="receiver-title">
+    <h3 id="receiver-title">Take the next reviewer’s seat</h3>
+    <p>As the {data.owner === 'Treasury analyst' ? 'Treasury analyst' : 'risk reviewer'} receiving this file, which outflow schedule can you cite for 10:10?</p>
+    <div className={styles.briefButtons}>
+      {[data.input.original, ...data.input.arrivals].map(row =>
+        <button key={row.id} type="button" className={styles.correctionSecondary}
+          aria-pressed={choice === row.id} onClick={() => setChoice(row.id)}>{row.id}</button>)}
+      <button type="button" className={styles.correctionSecondary}
+        aria-pressed={choice === 'withhold'} onClick={() => setChoice('withhold')}>Withhold the update</button>
+    </div>
+    <p role="status">{choice && <><b>{choice === expected ? 'Supported.' : 'Check the source again.'}</b> {reason}</>}</p>
+    {choice && <HandoffCard result={result}/>}
+  </section>;
+}
 
 export default function CorrectionBrief() {
   const [packet, setPacket] = useState<CorrectionPacket>('correction');
@@ -93,6 +119,7 @@ export default function CorrectionBrief() {
         <p><b>{recommendation.title}.</b> {recommendation.next}</p>
         <details className={styles.sourceDisclosure}><summary>Review the Treasury records</summary>{sourceRows}</details>
         <p>Next owner: <b>{recommendation.owner}</b></p>
+        <ReceiverCheck key={packet} packet={packet}/>
         <details className={styles.sourceDisclosure}>
           <summary>What would make a pilot worthwhile?</summary>
           <p>Independent risk and Treasury compare this note with a versioned worksheet in a shadow review of the same cases. Measure unsupported updates, lost meeting history, and time to an accepted brief, including setup, training, and rework. Keep the worksheet if it is as reliable and less work. No pilot results are available.</p>

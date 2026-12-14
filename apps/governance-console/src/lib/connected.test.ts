@@ -75,3 +75,11 @@ test('history traverses pages and sorts fractional timestamps by actual time', a
   }) as typeof fetch);
   assert.equal(calls, 2); assert.equal(history.length, 201); assert.equal(history[0].reviewId, 'newest');
 });
+
+test('receipt must match the submitted comparison even if the alert has since changed', async () => {
+  const review = { reviewId: 'r1', issueId: id, status: 'Acknowledged', note: 'comparison', at: alert.detectedAt, reviewedBy: 'service' };
+  const replay = fetcher({ review, alert: { ...alert, status: 'Escalated' }, replayed: true });
+  assert.equal((await saveReview(id, 'Acknowledged', review.note, id, replay)).replayed, true);
+  await assert.rejects(saveReview(id, 'Acknowledged', 'changed note', id, replay), /differs/);
+  await assert.rejects(saveReview(id, 'Escalated', review.note, id, replay), /differs/);
+});
