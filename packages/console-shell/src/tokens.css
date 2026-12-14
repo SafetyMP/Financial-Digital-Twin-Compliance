@@ -14,3 +14,8 @@
   background: radial-gradient(1200px 600px at 10% -10%, #0c4a6e33, transparent),
     radial-gradient(900px 500px at 90% 0%, #1e293b55, transparent), var(--dt-bg);
 }
+
+.dt-shell :focus-visible {
+  outline: 3px solid var(--dt-accent);
+  outline-offset: 3px;
+}

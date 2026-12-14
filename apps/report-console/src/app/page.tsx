@@ -87,7 +87,7 @@ export default function ReportConsolePage() {
 
       <div className="mb-6 flex flex-wrap gap-3">
         <select
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="rounded border border-slate-500 bg-slate-900 px-3 py-2 text-sm"
           value={reportType}
           onChange={(e) => setReportType(e.target.value)}
         >
@@ -98,7 +98,7 @@ export default function ReportConsolePage() {
         <button
           onClick={createDraft}
           disabled={loading}
-          className="rounded bg-teal-700 px-4 py-2 text-sm hover:bg-teal-600 disabled:opacity-50"
+          className="rounded bg-teal-700 px-4 py-2 text-sm hover:bg-teal-800 disabled:opacity-50"
         >
           Create draft
         </button>

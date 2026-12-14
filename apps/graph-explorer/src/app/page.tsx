@@ -72,13 +72,13 @@ export default function GraphExplorerPage() {
 
       <div className="mb-4 flex flex-wrap gap-3">
         <input
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="rounded border border-slate-500 bg-slate-900 px-3 py-2 text-sm"
           placeholder="Search institution"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
         <select
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="rounded border border-slate-500 bg-slate-900 px-3 py-2 text-sm"
           value={layer}
           onChange={(e) => setLayer(e.target.value as (typeof LAYERS)[number])}
         >
@@ -88,7 +88,7 @@ export default function GraphExplorerPage() {
             </option>
           ))}
         </select>
-        <button onClick={load} className="rounded bg-sky-700 px-4 py-2 text-sm hover:bg-sky-600">
+        <button onClick={load} className="rounded bg-sky-700 px-4 py-2 text-sm hover:bg-sky-800">
           Refresh
         </button>
       </div>

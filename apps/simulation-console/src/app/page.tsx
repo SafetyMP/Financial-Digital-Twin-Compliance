@@ -58,7 +58,7 @@ export default function SimulationConsolePage() {
 
       <div className="mb-6 flex flex-wrap gap-3">
         <select
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="rounded border border-slate-500 bg-slate-900 px-3 py-2 text-sm"
           value={scenarioId}
           onChange={(e) => setScenarioId(e.target.value)}
         >
@@ -124,7 +124,7 @@ export default function SimulationConsolePage() {
           </table>
 
           <div className="rounded border border-slate-800 bg-slate-900 p-4 text-sm">
-            <p className="font-mono text-xs text-slate-500">runId: {result.runId}</p>
+            <p className="font-mono text-xs text-slate-400">runId: {result.runId}</p>
             <p className="mt-2">{result.metrics.explainabilityRef}</p>
             <ul className="mt-3 space-y-1">
               {result.decisions.map((d) => (

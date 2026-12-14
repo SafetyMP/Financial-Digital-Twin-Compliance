@@ -71,13 +71,13 @@ export default function AlertDetailPage() {
       </Link>
       <h1 className="mt-4 text-2xl font-semibold">{alert.summary}</h1>
       <dl className="mt-6 space-y-2 text-sm">
-        <div><dt className="text-slate-500">Rule</dt><dd>{alert.ruleCode} ({alert.regime})</dd></div>
-        <div><dt className="text-slate-500">Severity</dt><dd>{alert.severity}</dd></div>
-        <div><dt className="text-slate-500">Status</dt><dd>{alert.status}</dd></div>
-        <div><dt className="text-slate-500">Persona</dt><dd>{alert.personaType} · {alert.personaId}</dd></div>
-        <div><dt className="text-slate-500">Detected</dt><dd>{new Date(alert.detectedAt).toLocaleString()}</dd></div>
+        <div><dt className="text-slate-400">Rule</dt><dd>{alert.ruleCode} ({alert.regime})</dd></div>
+        <div><dt className="text-slate-400">Severity</dt><dd>{alert.severity}</dd></div>
+        <div><dt className="text-slate-400">Status</dt><dd>{alert.status}</dd></div>
+        <div><dt className="text-slate-400">Persona</dt><dd>{alert.personaType} · {alert.personaId}</dd></div>
+        <div><dt className="text-slate-400">Detected</dt><dd>{new Date(alert.detectedAt).toLocaleString()}</dd></div>
         <div>
-          <dt className="text-slate-500">Audit evidence</dt>
+          <dt className="text-slate-400">Audit evidence</dt>
           <dd>
             {alert.evidenceRef ? (
               <span className="flex flex-wrap items-center gap-2">
@@ -92,7 +92,7 @@ export default function AlertDetailPage() {
                 </a>
               </span>
             ) : (
-              <span className="text-slate-500">Pending (audit pipeline)</span>
+              <span className="text-slate-400">Pending (audit pipeline)</span>
             )}
           </dd>
         </div>
