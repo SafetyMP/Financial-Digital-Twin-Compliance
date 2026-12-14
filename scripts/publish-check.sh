@@ -71,13 +71,13 @@ fi
 
 # OSS files
 missing=()
-for f in LICENSE README.md SECURITY.md; do
+for f in LICENSE README.md .github/SECURITY.md; do
   [[ -f "$ROOT/$f" ]] || missing+=("$f")
 done
 if ((${#missing[@]})); then
   bad "oss-files" "Missing OSS files: ${missing[*]}"
 else
-  ok "oss-files" "OSS files present: LICENSE, README.md, SECURITY.md"
+  ok "oss-files" "OSS files present: LICENSE, README.md, .github/SECURITY.md"
 fi
 
 # .opencode/

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-chmod +x "$ROOT/scripts/verify-audit-chain.sh" "$ROOT/mocks/simulators/payment-burst.sh" 2>/dev/null || true
+chmod +x "$ROOT/scripts/verify-audit-chain.sh" "$ROOT/fixtures/mocks/simulators/payment-burst.sh" 2>/dev/null || true
 
 AUDIT_URL="${AUDIT_SERVICE_URL:-http://localhost:8090}"
 CEDAR_URL="${CEDAR_SERVICE_URL:-http://localhost:8091}"
@@ -133,7 +133,7 @@ if [[ "$TRIGGER_ALERT" == "1" ]]; then
     docker exec "$REDIS_CONTAINER" redis-cli DEL \
       "vel:${DEFAULT_TENANT_ID:-00000000-0000-0000-0000-000000000001}:${BURST_ACCOUNT_ID}:1h" >/dev/null 2>&1 || true
   fi
-  "$ROOT/mocks/simulators/payment-burst.sh"
+  "$ROOT/fixtures/mocks/simulators/payment-burst.sh"
   echo "Waiting for alert + evidenceRef (up to 60s)..."
   found=""
   for _ in $(seq 1 120); do

@@ -11,7 +11,7 @@
 docs
 evals
 contracts
-mocks
+fixtures/mocks
 policies
 schemas
 services

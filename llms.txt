@@ -31,5 +31,5 @@ Source index: https://raw.githubusercontent.com/SafetyMP/Financial-Digital-Twin-
 - [Agent working contract](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/AGENTS.md): Scope, invariants, routing, and verification floor. Read scoped contracts for changed services/apps.
 - [Detailed agent guide](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/docs/contributors/agent-guide.md): Operational gotchas, phase-specific gates, and retained workflow references.
 - [Contributing](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/CONTRIBUTING.md): Development and review workflow.
-- [Security](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/SECURITY.md): Reporting vulnerabilities and development-runtime limitations.
+- [Security](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SECURITY.md): Reporting vulnerabilities and development-runtime limitations.
 - [Support](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/blob/main/.github/SUPPORT.md): Questions, defects, and feature requests.

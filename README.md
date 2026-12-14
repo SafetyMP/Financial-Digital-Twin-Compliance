@@ -38,4 +38,4 @@ Open the printed URL and choose **Technical · Replay the evidence cutoff**. On 
 
 The connected workspace uses a configured development identity without end-user authentication. Neither mode authenticates bank records, grants approvals or files regulatory reports.
 
-[Roadmap](docs/product/roadmap.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)
+[Roadmap](docs/product/roadmap.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](.github/SECURITY.md) · [Changelog](docs/history/changelog.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)

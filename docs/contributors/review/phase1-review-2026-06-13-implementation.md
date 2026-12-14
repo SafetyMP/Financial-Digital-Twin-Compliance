@@ -16,7 +16,7 @@ Phase 1 implementation is complete and meets exit criteria. The ingestion backbo
 | Check | Pass | Notes |
 |-------|------|-------|
 | No Flink, Cedar, immudb, Neo4j, UI, or auth code added | ✅ | Grep across implementation paths: no matches |
-| Only Phase 1 paths touched | ✅ | Code in `services/state-service`, `mocks/`, `schemas/`, `scripts/`, Compose, CI |
+| Only Phase 1 paths touched | ✅ | Code in `services/state-service`, `fixtures/mocks/`, `schemas/`, `scripts/`, Compose, CI |
 | No unrelated refactors or doc rewrites outside Phase 1 | ✅ | Phase 0 docs unchanged by implementation agent |
 
 ### 2. Architecture alignment (ADRs)

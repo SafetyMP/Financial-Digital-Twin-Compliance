@@ -15,7 +15,7 @@ This roadmap describes priorities, not delivery dates or commitments. Proposals 
 | Backend reference pipeline | Mock banking CDC, Kafka, per-record Flink streaming, Cedar/Zen, alert and audit services | [Architecture](../architecture.md), [full CI](../../.github/workflows/ci.yml) |
 | Engineering tools | Alert, audit, graph, and simulation consoles; graph/simulation APIs | [Capability map](../reference/phase-journeys.md) |
 
-The governance redesign and backend integration are on `main`. Historical release tags describe their own snapshots and do not automatically include later `main` features. [Changelog](../../CHANGELOG.md).
+The governance redesign and backend integration are on `main`. Historical release tags describe their own snapshots and do not automatically include later `main` features. [Changelog](../history/changelog.md).
 
 ## Next priorities
 

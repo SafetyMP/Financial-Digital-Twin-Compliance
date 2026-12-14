@@ -2,13 +2,13 @@
 # Fail closed if marketing language claims cutting-edge without evidence marker.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-MARKER="${ROOT}/evidence/cutting-edge-claims-allowed.marker"
+MARKER="${ROOT}/docs/history/evidence/cutting-edge-claims-allowed.marker"
 
 # Patterns that constitute a cutting-edge marketing claim
 PATTERNS='cutting-edge OSS supervisory|cutting edge OSS supervisory|world.?class supervisory twin'
 
 hits=0
-for f in README.md docs/history/roadmap.md; do
+for f in README.md docs/product/roadmap.md docs/history/roadmap.md; do
   path="${ROOT}/${f}"
   [[ -f "$path" ]] || continue
   if rg -ni "$PATTERNS" "$path" >/tmp/claim-hits.txt 2>/dev/null; then

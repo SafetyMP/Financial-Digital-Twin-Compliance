@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Reg→policy proposal path: generate stubs into proposals/; reject invalid; accept valid.
+# Reg→policy proposal path: generate stubs into fixtures/proposals/; reject invalid; accept valid.
 # Never copies into policies/ (no auto-deploy — CR-3).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SRC="${ROOT}/fixtures/phase7/reg2policy"
-OUT="${REG2POLICY_OUT:-${ROOT}/proposals/reg2policy}"
+OUT="${REG2POLICY_OUT:-${ROOT}/fixtures/proposals/reg2policy}"
 EVIDENCE_DIR="${EVIDENCE_DIR:-${ROOT}/evidence}"
 STAMP="$(date -u +"%Y%m%dT%H%M%SZ")"
 TMP_BASE="${TMPDIR:-/tmp}/digital-twin-reg2policy-$$"

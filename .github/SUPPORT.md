@@ -10,7 +10,7 @@ Financial Digital Twin is an open-source governance workspace and reference back
 | Run connected reviews | [Connected workspace guide](../docs/governance-integration.md) |
 | Report a bug or usability problem | [GitHub Issues](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/issues/new/choose) |
 | Propose an improvement | [Roadmap](../docs/product/roadmap.md), then a feature request |
-| Report a vulnerability | [Security policy](../SECURITY.md); do not post it publicly |
+| Report a vulnerability | [Security policy](SECURITY.md); do not post it publicly |
 | Contribute a fix | [Contributing guide](CONTRIBUTING.md) |
 
 ## Help us reproduce the problem
@@ -30,4 +30,4 @@ Use synthetic examples. Remove credentials, tokens, customer data, and identifyi
 
 The dev stack is not supported as an unchanged production deployment. Institutional onboarding, production authentication and authorization, operational support, custom consulting, and regulatory assurance are not provided through this repository.
 
-[Documentation index](../docs/README.md) · [Security posture](../SECURITY.md) · [Changelog](../CHANGELOG.md).
+[Documentation index](../docs/README.md) · [Security posture](SECURITY.md) · [Changelog](../docs/history/changelog.md).

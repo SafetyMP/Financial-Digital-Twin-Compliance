@@ -47,7 +47,7 @@ Create this structure (no code in docs repo yet — implementation agent creates
 │       │   └── config/
 │       └── migrations/
 │           └── 001_init.sql
-├── mocks/
+├── fixtures/mocks/
 │   └── core-banking/
 │       ├── migrations/
 │       │   └── 001_source_tables.sql
@@ -129,7 +129,7 @@ Retention in dev: 7 days (not 7 years — production config in ADR-001).
 
 ## 4. PostgreSQL schemas
 
-### 4.1 Mock core banking (`mocks/core-banking/migrations/001_source_tables.sql`)
+### 4.1 Mock core banking (`fixtures/mocks/core-banking/migrations/001_source_tables.sql`)
 
 Source-of-truth tables mirrored from [domain-model.md](../reference/domain-model.md):
 
@@ -294,7 +294,7 @@ See [data-flow.md](../data-flow.md) Section 3.1 for example JSON.
 
 ## 6. Seed data
 
-File: `mocks/core-banking/seed/seed.sql`
+File: `fixtures/mocks/core-banking/seed/seed.sql`
 
 **Targets** (from roadmap Phase 1):
 

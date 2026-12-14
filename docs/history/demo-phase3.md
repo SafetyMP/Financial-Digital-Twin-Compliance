@@ -119,7 +119,7 @@ Refresh Audit Explorer — new `RuleDecision` entries may appear.
 Or manually:
 
 ```bash
-./mocks/simulators/payment-burst.sh
+./fixtures/mocks/simulators/payment-burst.sh
 ```
 
 Watch Alert Console for new `INT-M001`; within ~30s the detail page should show `evidenceRef` and the Explorer link.

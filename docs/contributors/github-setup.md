@@ -19,7 +19,7 @@ GitHub topics use lowercase letters, numbers, and hyphens, at most 50 characters
 
 - [README](../../README.md): audience, review workflow, demo, setup, boundaries, and source map.
 - [Documentation index](../README.md): route readers to current guides before phase history.
-- [Contributing](../../.github/CONTRIBUTING.md), [Support](../../.github/SUPPORT.md), [Security](../../SECURITY.md), and [Code of Conduct](../../.github/CODE_OF_CONDUCT.md): canonical root community files.
+- [Contributing](../../.github/CONTRIBUTING.md), [Support](../../.github/SUPPORT.md), [Security](../../.github/SECURITY.md), and [Code of Conduct](../../.github/CODE_OF_CONDUCT.md): community files in `.github/`.
 - [Issue templates](../../.github/ISSUE_TEMPLATE/) and [PR template](../../.github/PULL_REQUEST_TEMPLATE.md): identify demo versus connected mode, expected outcome, reproduction, and verification.
 - [AGENTS.md](../../AGENTS.md) and [.github/copilot-instructions.md](../../.github/copilot-instructions.md): concise source and test routing for coding agents. Scoped service contracts still apply.
 
@@ -49,6 +49,6 @@ A green workflow is evidence for its checks at its commit, not a blanket securit
 
 ## Releases and operations
 
-Keep [CHANGELOG.md](../../CHANGELOG.md) current. Use existing semver release automation when a release is explicitly intended; do not create a historical tag again. GHCR's existing `digital-twin-compliance` image namespace remains valid even though the GitHub repository's canonical name includes `Financial-`.
+Keep [CHANGELOG.md](../history/changelog.md) current. Use existing semver release automation when a release is explicitly intended; do not create a historical tag again. GHCR's existing `digital-twin-compliance` image namespace remains valid even though the GitHub repository's canonical name includes `Financial-`.
 
 [Deployment notes](../deployment.md) distinguish public Pages, trusted connected development, engineering images, and experimental hardening overlays. Staging credentials, environment protection, repository visibility, and package access require their own authorized configuration; a recommendation in documentation does not establish that they are applied.

@@ -14,7 +14,7 @@ Use this checklist when reviewing implementation agent output against [roadmap.m
 | Check | Pass | Notes |
 |-------|------|-------|
 | No Flink, Cedar, immudb, Neo4j, UI, or auth code added | ☐ | |
-| Only Phase 1 paths touched (`services/state-service`, `mocks/`, `schemas/`, `scripts/`, Compose, CI) | ☐ | |
+| Only Phase 1 paths touched (`services/state-service`, `fixtures/mocks/`, `schemas/`, `scripts/`, Compose, CI) | ☐ | |
 | No unrelated refactors or doc rewrites outside Phase 1 | ☐ | |
 
 ---

@@ -27,6 +27,7 @@ The [product guides](product/README.md) separate the CFO exercise from the conne
 | [`jobs/compliance-cep/`](../jobs/compliance-cep/) | Per-record Flink streaming job |
 | [`apps/`](../apps/) · [`packages/console-shell/`](../packages/console-shell/) | Engineering consoles and shared components |
 | [`policies/`](../policies/) · [`contracts/kafka/`](../contracts/kafka/) · [`schemas/avro/`](../schemas/avro/) | Policy bundles and event contracts |
+| [`fixtures/`](../fixtures/README.md) | Synthetic banking records, reporting fixtures and example policy proposals |
 | [`scripts/governance-e2e/`](../scripts/governance-e2e/) | Reproducible connected review workflow checks |
 | [`docs/`](./) | Current guides, architecture, and historical implementation records |
 | [`AGENTS.md`](../AGENTS.md) | Coding-agent entry point and scoped instructions |
@@ -52,7 +53,7 @@ The [governance integration workflow](../.github/workflows/governance-integratio
 
 The separate [full CI workflow](../.github/workflows/ci.yml) checks the upstream pipeline, service tests, policy and Kafka contracts, console builds, Phase 1–4 smoke tests, UI proxies, and coverage gates. [Schema compatibility](../.github/workflows/schema-compat.yml), [CodeQL](../.github/workflows/codeql.yml), [Scorecard](../.github/workflows/scorecard.yml), [image publishing](../.github/workflows/docker-publish.yml), and [Pages deployment](../.github/workflows/governance-pages.yml) provide additional checks.
 
-A green workflow verifies its stated test boundary. It does not establish production security, regulatory compliance, customer usability, or performance at institutional scale. The connected workspace currently uses a configured development principal; the existing hardening overlay is not integrated end-user authentication for it. [Security posture](../SECURITY.md) · [Current limitations and priorities](product/roadmap.md).
+A green workflow verifies its stated test boundary. It does not establish production security, regulatory compliance, customer usability, or performance at institutional scale. The connected workspace currently uses a configured development principal; the existing hardening overlay is not integrated end-user authentication for it. [Security posture](../.github/SECURITY.md) · [Current limitations and priorities](product/roadmap.md).
 
 ## Operations and reference
 
@@ -63,4 +64,4 @@ A green workflow verifies its stated test boundary. It does not establish produc
 
 The [history index](history/README.md) groups previous roadmaps, handoffs and demonstrations. Use the [public roadmap](product/roadmap.md) for current priorities.
 
-[Contributing](../.github/CONTRIBUTING.md) · [Support](../.github/SUPPORT.md) · [Security](../SECURITY.md) · [Code of conduct](../.github/CODE_OF_CONDUCT.md)
+[Contributing](../.github/CONTRIBUTING.md) · [Support](../.github/SUPPORT.md) · [Security](../.github/SECURITY.md) · [Code of conduct](../.github/CODE_OF_CONDUCT.md)

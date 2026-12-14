@@ -48,13 +48,13 @@ lookup_fresh_alert_audit_entry() {
 
 trigger_int_m001_burst() {
   echo "Triggering INT-M001 payment burst for fresh alert audit..."
-  chmod +x "$ROOT/mocks/simulators/payment-burst.sh" 2>/dev/null || true
+  chmod +x "$ROOT/fixtures/mocks/simulators/payment-burst.sh" 2>/dev/null || true
   BURST_ACCOUNT_ID="${BURST_ACCOUNT_ID:-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01}"
   psql "$ALERT_DB_URL" -v ON_ERROR_STOP=1 -c "DELETE FROM compliance_alerts WHERE rule_code = 'INT-M001';" >/dev/null 2>&1 || true
   if docker ps --format '{{.Names}}' | grep -qx "$REDIS_CONTAINER"; then
     docker exec "$REDIS_CONTAINER" redis-cli DEL "vel:${DEFAULT_TENANT_ID:-00000000-0000-0000-0000-000000000001}:${BURST_ACCOUNT_ID}:1h" >/dev/null 2>&1 || true
   fi
-  "$ROOT/mocks/simulators/payment-burst.sh" || true
+  "$ROOT/fixtures/mocks/simulators/payment-burst.sh" || true
 }
 
 if [[ "${SMOKE_PHASE3_SKIP_PREREQS:-}" != "1" ]]; then
