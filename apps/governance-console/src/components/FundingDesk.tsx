@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { exerciseHandoff, percentText } from '../lib/northstar-correction-packets';
 import { fundingBrief, fundingOutcomes, pilotValue, replayCutoff, type Scenario } from '../lib/funding-brief';
+import { REPOSITORY_URL } from '../lib/site';
 import { HandoffCard } from './TreasuryHandoff';
 import styles from './FundingDesk.module.css';
 
@@ -20,6 +21,14 @@ const reasons = {
 
 const amount = (value: number) => '€' + value + 'm';
 
+const model = 'apps/governance-console/src/lib/';
+const store = 'services/alert-service/internal/store/';
+
+function SourceLink({ path, children }: { path?: string; children: string }) {
+  return <a href={path ? REPOSITORY_URL + '/blob/main/' + path : REPOSITORY_URL}
+    target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
 function CutoffReplay({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
   const [cutoff, setCutoff] = useState(brief.latest.recordedAt);
   const panel = useRef<HTMLDetailsElement>(null);
@@ -28,7 +37,10 @@ function CutoffReplay({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
   return <details className={styles.technical} ref={panel}
     onToggle={event => { if (!event.currentTarget.open) setCutoff(brief.latest.recordedAt); }}>
     <summary>Technical · Replay the evidence cutoff</summary>
-    <p>Move the review time. Only records received by that instant can support this bank’s forecast. Your funding choices stay intact.</p>
+    <div className={styles.developer}>
+    <div>
+    <h2>Replay the bank’s source records</h2>
+    <p>Move the UTC cutoff without changing your funding decision. This browser replay uses synthetic records and cannot authenticate them.</p>
     <div className={styles.actions} role="group" aria-label="Evidence cutoff">
       {[meeting, ...arrivals.map(row => row.recordedAt)].map(time =>
         <button key={time} aria-pressed={cutoff === time} onClick={() => setCutoff(time)}>{time.slice(11,16)} UTC</button>)}
@@ -46,7 +58,26 @@ function CutoffReplay({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
           (followUp.finding === 'below-line' ? 'Below the 100% monitoring line.' : 'Meets the 100% monitoring line.')
         : 'Two records name the same original. Neither can replace the other, so the calculation has no supported denominator.'}</p>
     </div>
-    <p>Only the fixture’s receipt times and revision links are checked. This replay cannot authenticate bank records.</p>
+    </div>
+    <section className={styles.sources} aria-labelledby="source-title">
+      <h2 id="source-title">Trace this result in code</h2>
+      <p><SourceLink>Financial Digital Twin on GitHub ↗</SourceLink></p>
+      <div className={styles.execution}>
+        <p><b>01 · Browser input</b> &nbsp; <SourceLink path={model + 'funding-brief.ts'}>replayCutoff</SourceLink></p>
+        <p>At {cutoff.slice(11,16)} UTC, {records.filter(row => row.recordedAt <= cutoff).length} of {records.length} records satisfy <code>recordedAt ≤ cutoff</code>.</p>
+        <p><b>02 · Revision chain</b> &nbsp; <SourceLink path={model + 'liquidity-correction.ts'}>selectRecord</SourceLink></p>
+        <p>Within each entity, currency, date and horizon, each revision must replace its immediate predecessor. Result <code>{followUp.outflowProblem ?? followUp.outflows?.id}</code>.</p>
+        <p><b>03 · Classifier</b> &nbsp; <SourceLink path={'apps/governance-console/formal/LiquidityCorrection.lean'}>LiquidityCorrection.lean</SourceLink></p>
+        <p>The <SourceLink path={model + 'liquidity-correction.generated.ts'}>generated TypeScript</SourceLink> checks qualified amounts against the 100% line. It returns <code>{followUp.finding}</code>.</p>
+        <p><SourceLink path={model + 'funding-brief.test.ts'}>Cutoff and competing revision tests</SourceLink></p>
+      </div>
+      <div className={styles.connected}>
+        <b>Connected persistence</b>
+        <p>Both modes use <SourceLink path={model + 'treasury-review.ts'}>treasuryReview</SourceLink> to build the note. Only on a connected save does the <SourceLink path={'apps/governance-live/src/lib/gateway.ts'}>gateway</SourceLink> check the request. Then <SourceLink path={store + 'reviews.go'}>RecordReview</SourceLink> writes history and status in one PostgreSQL transaction. This replay makes no service calls.</p>
+        <SourceLink path={store + 'reviews_test.go'}>Review retry and rollback tests</SourceLink>
+      </div>
+    </section>
+    </div>
     <button className={styles.return} onClick={() => {
       if (!panel.current) return;
       panel.current.open = false;

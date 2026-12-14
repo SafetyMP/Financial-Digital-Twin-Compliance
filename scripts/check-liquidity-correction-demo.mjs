@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { access } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const entry = process.argv[2];
@@ -88,10 +89,34 @@ try {
     await propose('Borrow €8m').click();
     await opening.getByText(/Technical · Replay/).click();
     const replay = opening.locator('details').filter({ has: page.getByRole('button', { name: '10:05 UTC', exact: true }) });
-    for (const [time, expected] of [['10:00 UTC', /92% coverage/], ['10:05 UTC', /100% coverage/], ['10:07 UTC', /Withheld · competing revisions/]]) {
+    const source = replay.getByRole('region', { name: 'Trace this result in code' });
+    for (const [time, expected, trace] of [
+      ['10:00 UTC', /92% coverage/, /2 of 4.*OUT-14-v1.*below-line/s],
+      ['10:05 UTC', /100% coverage/, /3 of 4.*OUT-14-v2.*at-or-above/s],
+      ['10:07 UTC', /Withheld · competing revisions/, /4 of 4.*conflicting-revisions.*needs-evidence/s],
+    ]) {
       await propose(time).click();
       assert.match(await replay.innerText(), expected);
+      assert.match(await source.innerText(), trace);
     }
+    const repository = 'https://github.com/SafetyMP/Financial-Digital-Twin-Compliance';
+    const paths = [
+      'apps/governance-console/src/lib/funding-brief.ts',
+      'apps/governance-console/src/lib/liquidity-correction.ts',
+      'apps/governance-console/formal/LiquidityCorrection.lean',
+      'apps/governance-console/src/lib/liquidity-correction.generated.ts',
+      'apps/governance-console/src/lib/funding-brief.test.ts',
+      'apps/governance-console/src/lib/treasury-review.ts',
+      'apps/governance-live/src/lib/gateway.ts',
+      'services/alert-service/internal/store/reviews.go',
+      'services/alert-service/internal/store/reviews_test.go',
+    ];
+    for (const path of paths) await access(new URL('../' + path, import.meta.url));
+    const links = source.getByRole('link');
+    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(node => node.href)),
+      [repository, ...paths.map(path => repository + '/blob/main/' + path)]);
+    assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.target === '_blank'
+      && node.relList.contains('noopener') && node.relList.contains('noreferrer'))));
     await propose('10:00 UTC').click();
     await propose('Return to the briefing').click();
     assert.equal(await propose('Borrow €8m').getAttribute('aria-pressed'), 'true');
@@ -104,7 +129,7 @@ try {
     }
     assert.equal(page.url(), entry);
     assert.equal(await page.locator('#correction-brief, #payments-desk').count(), 0);
-    assert.equal(await page.locator('main a').count(), 1);
+    assert.equal(await page.locator('main a').count(), 1 + await links.count());
     const lesson = opening.getByRole('link', { name: /SafetyMP · What the CFO knew/ });
     assert.equal(await lesson.getAttribute('href'), 'https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md');
     assert.equal(await lesson.getAttribute('target'), '_blank');
@@ -177,6 +202,8 @@ try {
     assert.equal(await outcome.count(), 0);
     await page.getByRole('link', { name: 'Open the technical guide', exact: true }).click();
     await page.waitForURL(url => url.pathname === `${origin.pathname}workspace/`);
+    await page.getByRole('link', { name: /GitHub repository/i }).waitFor();
+    assert.equal(await page.locator('a[href^="https://github.com/"]:not([target="_blank"])').count(), 0);
     await back.click();
     await opening.waitFor();
     assert.equal(page.url(), entry);
