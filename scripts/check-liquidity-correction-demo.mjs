@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const entry = process.argv[2];
@@ -23,11 +24,45 @@ try {
     assert.match(await opening.innerText(), /independent risk reviewer.*€8 million shortfall/s);
     assert.match(await opening.innerText(), /€92 million.*€100 million.*30 days of stress/s);
     assert.match(await opening.innerText(), /delay payments/);
-    const start = await opening.getByRole('link', { name: 'Make the briefing call' }).boundingBox();
+    assert.match(await opening.innerText(), /€100m.*€8m.*€92m.*€0m.*€110m.*€18m/s);
+    assert.doesNotMatch(await opening.innerText(), /OUT-14-/);
+    const propose = name => opening.getByRole('button', { name, exact: true });
+    const start = await propose('€18m').boundingBox();
     assert.ok(start && start.y >= 0 && start.y + start.height <= 844, 'Briefing action fits the opening viewport');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.equal(await page.getByRole('heading', { name: 'Who gets paid on time?' }).isVisible(), false);
-    await page.getByRole('link', { name: 'Make the briefing call' }).press('Enter', { timeout: 5000 });
+    const status = opening.getByRole('status');
+    for (const [scenario, amount, feedback, count, outflows] of [
+      [null, '€18m', /Withheld.*Revise the brief/s, 2, null],
+      [/What if/, '€18m', /Your brief holds up/s, 2, 110],
+      [/First update/, '€0m', /Your brief holds up/s, 1, 92],
+    ]) {
+      if (scenario) await opening.getByRole('button', { name: scenario }).press('Enter');
+      assert.equal(await status.innerText(), '');
+      await propose(amount).press('Enter');
+      await status.getByText(/Your brief holds up|Revise the brief/).waitFor({ timeout: 3000 });
+      assert.match(await status.innerText(), feedback);
+      await opening.getByText('Inspect and download the handoff').press('Enter');
+      const download = page.waitForEvent('download');
+      await opening.getByRole('button', { name: 'Download handoff JSON' }).press('Enter');
+      const input = await readFile(await (await download).path());
+      const replay = JSON.parse(execFileSync(process.execPath, [
+        '--experimental-strip-types', 'apps/governance-console/scripts/replay-handoff.mjs',
+      ], { input, encoding: 'utf8' }));
+      assert.equal(replay.input.arrivals.length, count);
+      assert.equal(replay.review.meeting.outflows.amount, 100);
+      assert.equal(replay.review.followUp.outflows?.amount ?? null, outflows);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    }
+    await opening.getByRole('button', { name: /Second update/ }).press('Enter');
+    await propose('Withhold figure').press('Enter');
+    assert.match(await status.innerText(), /Withheld.*Your brief holds up/s);
+    if (process.env.CORRECTION_AXE_PATH) {
+      await page.addScriptTag({ path: process.env.CORRECTION_AXE_PATH });
+      const report = await page.evaluate(() => window.axe.run('[data-case-opening="finance"]', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } }));
+      assert.deepEqual(report.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), []);
+    }
+    await opening.getByRole('link', { name: 'More briefing cases' }).press('Enter', { timeout: 5000 });
     const exercise = page.getByRole('region', { name: 'The CFO’s follow-up' });
     assert.equal(await exercise.getByText('Recommended brief', { exact: true }).count(), 0);
     await exercise.getByRole('button', { name: 'Open Treasury packet' }).press('Enter');
@@ -90,7 +125,7 @@ try {
     if (process.env.CORRECTION_SCREENSHOT_DIR) await exercise.screenshot({ path: `${process.env.CORRECTION_SCREENSHOT_DIR}/brief-${width}.png` });
     await exercise.getByRole('button', { name: 'Try this packet again' }).click();
     assert.equal(await outcome.count(), 0);
-    await page.getByRole('link', { name: 'Technical guide', exact: true }).click();
+    await page.getByRole('link', { name: 'Original alert workspace', exact: true }).click();
     await page.waitForURL(url => url.pathname === `${origin.pathname}workspace/`);
     await page.goto(`${entry}#correction-brief`);
     assert.match(await exercise.innerText(), /Northstar Bank.*€92 million.*€100 million.*funding/s);
