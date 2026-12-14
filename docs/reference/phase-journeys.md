@@ -10,7 +10,7 @@ The product entry point is the **governance workspace**. Phase numbers identify 
 | Understand a trigger | Review Northstar’s reported coverage and dated inputs | Reported backend values; missing values remain explicit |
 | Inspect evidence | Open the case inspector and compare source schedules | Linked audit entry or explicitly identified index fallback |
 | Check integrity | Recompute a fixture checksum in the browser | Explicit audit-service chain check with checked-entry count |
-| Record review | Select a response and download a synthetic briefing note | Transactional status update and PostgreSQL review history |
+| Record review | Inspect the synthetic briefing and compare funding choices inline | Transactional status update and PostgreSQL review history |
 | Return to history/export | Case links carry selected assumptions, with no shared review database | Persisted service records; export scoped to loaded issues |
 | Explore scenarios | Replay dollar payments or vary euro outflow assumptions | Not available; no simulation-service integration implied |
 
@@ -24,7 +24,7 @@ The product entry point is the **governance workspace**. Phase numbers identify 
 | 2 | Monitoring and alerts | Alert Console `:3000` | Per-record Flink monitoring; `scripts/smoke-test-phase2.sh` |
 | 3 | Policy and audit | Audit Explorer `:3002` | Cedar/Zen evaluation, linked audit entries, chain check; `scripts/smoke-test-phase3.sh` |
 | 4 | Graph and simulation | Graph Explorer `:3003`, Simulation Console `:3004` | Reference exposure/stress workflow; `scripts/smoke-test-phase4.sh` |
-| 5 | Reporting fixture | Report Console `:3005` | Local-name XML; not XBRL/SDMX filing. Default one-drive MinIO cannot satisfy the submit smoke's Object Lock requirement |
+| 5 | Reporting fixture | Report Console `:3005` | Sample XML and SDMX envelope validation only. Default one-drive MinIO cannot satisfy the submit smoke's Object Lock requirement |
 | 6 | Hardening experiments | OIDC/TLS edge `:8180` / `:8443` | Separate overlay; does not authenticate users in the governance workspace |
 | 7 | Additional analytical experiments | Individual APIs | Local phase scripts; not included in the standard Phase 1–4 CI claim |
 

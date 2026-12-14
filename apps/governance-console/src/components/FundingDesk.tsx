@@ -5,6 +5,7 @@ import { exerciseHandoff, percentText } from '../lib/northstar-correction-packet
 import { fundingBrief, fundingOutcomes, pilotValue, replayCutoff, type Scenario } from '../lib/funding-brief';
 import { REPOSITORY_URL } from '../lib/site';
 import { HandoffCard } from './TreasuryHandoff';
+import { PlatformExplorer } from './PlatformExplorer';
 import styles from './FundingDesk.module.css';
 
 const cases = [
@@ -30,14 +31,19 @@ function SourceLink({ path, children }: { path?: string; children: string }) {
 }
 
 function CutoffReplay({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
+  const [exploring, setExploring] = useState(false);
   const [cutoff, setCutoff] = useState(brief.latest.recordedAt);
   const panel = useRef<HTMLDetailsElement>(null);
   const { meeting, arrivals } = brief.handoff.data.input;
   const { records, followUp } = replayCutoff(brief, cutoff);
   return <details className={styles.technical} ref={panel}
-    onToggle={event => { if (!event.currentTarget.open) setCutoff(brief.latest.recordedAt); }}>
+    onToggle={event => { if (!event.currentTarget.open) { setCutoff(brief.latest.recordedAt); setExploring(false); } }}>
     <summary>Technical · Replay the evidence cutoff</summary>
-    <div className={styles.developer}>
+    <div role="group" aria-label="Technical view" className={styles.modes}>
+      <button aria-pressed={!exploring} onClick={() => setExploring(false)}>Evidence cutoff</button>
+      <button aria-pressed={exploring} onClick={() => setExploring(true)}>Explore the platform</button>
+    </div>
+    {exploring ? <PlatformExplorer/> : <div className={styles.developer}>
     <div>
     <h2>Replay the bank’s source records</h2>
     <p>Move the UTC cutoff without changing your funding decision. This browser replay uses synthetic records and cannot authenticate them.</p>
@@ -77,7 +83,7 @@ function CutoffReplay({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
         <SourceLink path={store + 'reviews_test.go'}>Review retry and rollback tests</SourceLink>
       </div>
     </section>
-    </div>
+    </div>}
     <button className={styles.return} onClick={() => {
       if (!panel.current) return;
       panel.current.open = false;

@@ -1,12 +1,20 @@
 # Financial Digital Twin
 
-**Repository scope** · A Next.js and Go workspace for investigating financial alerts. Kafka and Flink process synthetic banking events. A connected reviewer can inspect audit evidence, compare Treasury schedules and save an acknowledgement or escalation in PostgreSQL.
+**Repository scope** · This development stack turns synthetic banking changes into versioned entity records, evaluates transactions and liquidity, and records human review decisions. Go services maintain state, alerts, policies, audit evidence and an exposure graph. Python services handle simulation, reporting fixtures and the optional identity proxy.
+
+| Architecture | Data path |
+| --- | --- |
+| Event processing | PostgreSQL → Debezium → Kafka → Go state service and outbox → Java Flink and Redis → alerts |
+| Human review | Next.js workspace → server gateway → alert service and PostgreSQL review history. The audit service retrieves linked evidence from immudb. |
+| Analysis | Neo4j exposure graph → Python stress scenarios → Zen capital decisions and audit events |
 
 **Business case** · [Try the interactive CFO briefing](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). A bank has €92m available and projects €100m in net outflows over 30 days. Two corrections disagree. Decide which forecast supports borrowing and see what would go uncovered. The fictional records and decisions stay in your browser. No money moves.
 
 [Architecture](docs/architecture.md) · [Quickstart](docs/quickstart.md) · [Documentation](docs/README.md) · [Product and limits](docs/product/vision.md)
 
 ## Choose a starting point
+
+[Run the console](#run-the-demo) · [Pipeline and services](#pipeline-and-services) · [Specialist tools](#specialist-tools) · [Build and integration checks](#build-and-integration-checks)
 
 | Code path | How it works |
 | --- | --- |
@@ -28,9 +36,47 @@ npm run dev --prefix apps/governance-console
 
 Open the printed URL and choose **Technical · Replay the evidence cutoff**. On the initial case, move from 10:05 to 10:07 UTC. The supported outflow changes from €92m to a conflict. Compare the [test fixture and assertions](apps/governance-console/src/lib/funding-brief.test.ts) with the source trace in the browser.
 
+Choose **Explore the platform** inside Technical for [20 feature comparisons](apps/governance-console/src/lib/platform.ts). Payment timing, evidence dates, issue filters, threshold sensitivity and evidence provenance run in your browser. The other comparisons show expected outcomes from linked tests and implementation paths.
+
 [Worked examples](docs/product/liquidity-correction.md) · [Why the meeting record matters](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md)
 
+## Pipeline and services
+
+| Function | Implementation | What to check |
+| --- | --- | --- |
+| Seed, register and ingest | [Synthetic inputs](fixtures/README.md), [Debezium registration](scripts/register-debezium-connector.sh), [Kafka contracts](contracts/kafka/), [Avro definitions](schemas/avro/) | [Payload tests](scripts/check-kafka-contracts.sh) and [schema compatibility](.github/workflows/schema-compat.yml) |
+| Build the twin | [CDC mapping](services/state-service/internal/consumer/mapper.go), [persona API](services/state-service/internal/api/handlers.go), [outbox](services/state-service/internal/outbox/publisher.go) | [Replay and versioning](services/state-service/internal/store/store_integration_test.go) |
+| Detect anomalies | [Flink rules](jobs/compliance-cep/src/main/java/com/digitaltwin/jobs/cep/patterns/), [Redis features](jobs/compliance-cep/src/main/java/com/digitaltwin/jobs/cep/RedisFeatureStore.java) | [Event windows, stale exposures and local fallback](jobs/compliance-cep/src/test/java/com/digitaltwin/jobs/cep/patterns/) |
+| Deliver alerts | [Kafka consumer](services/alert-service/internal/consumer/consumer.go), [WebSocket hub](services/alert-service/internal/hub/hub.go) | [Retries and dead letters](services/alert-service/internal/consumer/delivery_test.go), [Lean delivery model](services/alert-service/formal/Delivery.lean) |
+| Evaluate rules | [Cedar authorization](services/cedar-service/internal/engine/engine.go), [Zen decisions](services/decision-service/internal/engine/engine.go), [policy bundles](policies/) | [Role checks](services/cedar-service/internal/engine/engine_test.go), [decision fixtures](services/decision-service/internal/engine/fixtures_test.go) |
+| Check the ledger | [Hash chain](services/audit-service/internal/chain/chain.go), [immudb client](services/audit-service/internal/immudb/client.go), [Lean offset and sequence models](services/audit-service/formal/) | [Bounded verification](services/audit-service/internal/api/verify_range_test.go), [append failures](services/audit-service/internal/consumer/handler_test.go) |
+| Query exposures | [Neo4j graph](services/graph-service/internal/graph/store.go), [instrument feed](services/graph-service/internal/consumer/instruments_handler.go) | [Nodes and edges](services/graph-service/internal/consumer/handler_test.go), [paths and centrality](scripts/smoke-test-phase7-graph.sh) |
+| Simulate stress | [Scenario model](services/simulation-service/simulation_service/scenario.py), [API](services/simulation-service/simulation_service/main.py) | [Deterministic capital ceiling](services/simulation-service/tests/test_scenario.py), [contagion and detection replay](services/simulation-service/tests/test_phase7.py) |
+
+## Specialist tools
+
+<details>
+<summary>Seven interfaces, command-line tools and experimental integrations</summary>
+
+- The [static console](apps/governance-console/) and [connected workspace](apps/governance-live/) share review components. Test [payment priority and credit](apps/governance-console/src/lib/intraday.test.ts), [receipt timestamps and hashes](apps/governance-console/src/lib/northstar-case.test.ts), [issue search and sensitivity](apps/governance-console/src/lib/demo.test.ts) and [service failure handling](apps/governance-console/src/lib/connected.test.ts).
+- Five diagnostic apps share the [console shell](packages/console-shell/). Inspect [alerts](apps/alert-console/), [ledger entries](apps/audit-explorer/), [relationships](apps/graph-explorer/), [stress runs](apps/simulation-console/) or [report fixtures](apps/report-console/). The [proxy smoke test](scripts/smoke-ui-proxies.sh) covers the first four roots and three proxies.
+- The [replay CLI](apps/governance-console/scripts/replay-handoff.mjs) accepts exact fictional notes on standard input. The [proposal CLI](scripts/phase7/reg2policy.sh) checks known draft policies without deployment. See [CLI assertions](apps/governance-console/src/lib/funding-brief.test.ts) and the [proposal smoke test](scripts/smoke-test-phase7-reg2policy.sh).
+- The [reporting service](services/reporting-service/reporting_service/) generates FINREP, AnaCredit and DORA examples. [Schema tests](services/reporting-service/tests/test_generators.py) exercise pinned XML fixtures and a generic SDMX envelope. The [submission check](scripts/smoke-test-phase5.sh) needs MinIO Object Lock beyond the default setup.
+- The [OIDC proxy](services/oidc-edge/oidc_edge/main.py) belongs to the [separate hardening overlay](docker-compose.hardening.yml). See [identity checks](scripts/smoke-test-phase6-oidc.sh), [TLS and telemetry checks](scripts/smoke-test-phase6-harden.sh), [monitoring configuration](infra/), [load probe](scripts/load-profile/) and [deployment guidance](docs/deployment.md).
+
+</details>
+
 ## Build and integration checks
+
+Run focused checks from the repository root with the matching Go, Maven or Python environment from [CI](.github/workflows/ci.yml). Install the service’s pinned requirements before pytest.
+
+```sh
+(cd services/alert-service && go test ./...)
+(cd jobs/compliance-cep && mvn test)
+(cd services/simulation-service && python -m pytest -q)
+(cd services/reporting-service && python -m pytest -q tests/test_generators.py)
+```
+
 
 - [Build the static export](docs/quickstart.md#1-try-the-public-demo) with Elan and the [pinned Lean toolchain](lean-toolchain). Prebuild checks reconcile the payment replay and compare the [Lean classifier](apps/governance-console/formal/LiquidityCorrection.lean) with generated TypeScript. Source selection has separate tests.
 - [Connect existing services](docs/governance-integration.md#run-with-existing-services) or [start the full reference stack](docs/quickstart.md#3-start-the-full-engineering-reference-stack). [Compare and save Treasury schedules](docs/governance-integration.md#compare-treasury-schedules) on port 3006.

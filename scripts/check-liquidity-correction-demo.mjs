@@ -118,6 +118,34 @@ try {
     assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.target === '_blank'
       && node.relList.contains('noopener') && node.relList.contains('noreferrer'))));
     await propose('10:00 UTC').click();
+    await propose('Explore the platform').press('Enter');
+    const explorer = opening.getByRole('region', { name: 'Platform explorer' });
+    const feature = explorer.getByRole('combobox', { name: 'Explore a feature' });
+    await propose('Reserve + $40m line').click();
+    assert.match(await explorer.getByRole('status').innerText(), /09:30.*1 missed.*Closing cash .20m/s);
+    let total = 0;
+    for (const area of ['Review tools', 'Event pipeline', 'Decisions and audit', 'Analysis and operations']) {
+      await propose(area).click();
+      for (const value of await feature.locator('option').evaluateAll(nodes => nodes.map(node => node.value))) {
+        await feature.selectOption(value);
+        const result = explorer.getByRole('status');
+        const first = await result.innerText();
+        await explorer.getByRole('group', {name:'Compare examples'}).getByRole('button').last().press('Enter');
+        assert.notEqual(await result.innerText(), first, value);
+        const refs = await explorer.getByRole('link').evaluateAll(nodes => nodes.map(node => [node.href, node.target, node.rel]));
+        assert.ok(refs.length >= 4);
+        for (const [url, target, rel] of refs) {
+          assert.ok(url.startsWith(repository + '/blob/main/'));
+          assert.deepEqual([target, rel], ['_blank', 'noopener noreferrer']);
+          await access(new URL('../' + url.slice((repository + '/blob/main/').length), import.meta.url));
+        }
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        total++;
+      }
+    }
+    assert.equal(total, 20);
+    await propose('Evidence cutoff').click();
+    assert.match(await replay.innerText(), /92% coverage/);
     await propose('Return to the briefing').click();
     assert.equal(await propose('Borrow €8m').getAttribute('aria-pressed'), 'true');
     await opening.getByText(/Technical · Replay/).click();
@@ -227,7 +255,7 @@ try {
     assert.deepEqual(unexpectedRequests, []);
     await page.close();
   }
-  console.log('Funding brief: keyboard start/focus, feedback, live scoped comparison, inline handoff, CFO choice, evidence cutoff, packet reset, mobile and technical link passed. No API or external requests.');
+  console.log('Funding brief: keyboard start/focus, feedback, live scoped comparison, inline handoff, CFO choice, evidence cutoff, packet reset, mobile, technical trace and 20 platform features passed. No API or external requests.');
 } finally {
   await browser.close();
 }
