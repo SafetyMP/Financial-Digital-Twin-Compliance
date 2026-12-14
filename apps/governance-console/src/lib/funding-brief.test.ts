@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fundingBrief } from './funding-brief.ts';
+import { fundingBrief, fundingOutcomes, pilotValue, replayCutoff } from './funding-brief.ts';
 import { treasuryReview } from './treasury-review.ts';
 
 test('earlier cutoff excludes the later file even in the exported handoff', () => {
@@ -32,7 +32,7 @@ test('same amounts and arrival times, different predecessors change what the CFO
   }
 });
 
-test('the replay CLI recognizes all CFO downloads and rejects edited files', () => {
+test('the replay CLI recognizes all original CFO fixtures and rejects edited files', () => {
   const script = fileURLToPath(new URL('../../scripts/replay-handoff.mjs', import.meta.url));
   const replay = (input: string) => spawnSync(process.execPath,
     ['--experimental-strip-types', script], { input, encoding: 'utf8' });
@@ -43,4 +43,33 @@ test('the replay CLI recognizes all CFO downloads and rejects edited files', () 
     assert.deepEqual(JSON.parse(result.stdout), { ...handoff.data, review: handoff.review });
   }
   assert.equal(replay(fundingBrief('conflict').handoff.note + ' ').status, 1);
+});
+
+test('uncertain funding remains two outcomes while one accepted successor supports one comparison', () => {
+  assert.deepEqual(fundingOutcomes(fundingBrief('conflict'), 8), [
+    { time: '10:05', gap: 0, uncovered: 0, unused: 8 },
+    { time: '10:07', gap: 18, uncovered: 10, unused: 0 },
+  ]);
+  assert.deepEqual(fundingOutcomes(fundingBrief('successor'), 18), [
+    { time: '10:07', gap: 18, uncovered: 0, unused: 0 },
+  ]);
+  assert.equal(fundingOutcomes(fundingBrief('single'), 18)[0].unused, 18);
+});
+
+test('pilot breaks even at ten minutes per review for 100 monthly reviews', () => {
+  assert.deepEqual(pilotValue(100, 10), { breakEven: 10, netCapacity: 0 });
+  assert.deepEqual(pilotValue(50, 10), { breakEven: 20, netCapacity: -6000 });
+  assert.deepEqual(pilotValue(200, 10), { breakEven: 5, netCapacity: 12000 });
+});
+
+test('cutoff replay admits arrivals at the exact boundary, independent of a later competing revision', () => {
+  const brief = fundingBrief('conflict');
+  const { meeting, arrivals } = brief.handoff.data.input;
+  assert.equal(replayCutoff(brief, meeting).followUp.coveragePercent, 92);
+  assert.equal(replayCutoff(brief, arrivals[0].recordedAt).followUp.coveragePercent, 100);
+  assert.equal(replayCutoff(brief, arrivals[1].recordedAt).followUp.outflowProblem, 'conflicting-revisions');
+  for (const example of ['single', 'conflict', 'successor'] as const) {
+    const selected = fundingBrief(example);
+    assert.deepEqual(replayCutoff(selected, selected.latest.recordedAt).followUp, selected.handoff.review.followUp);
+  }
 });

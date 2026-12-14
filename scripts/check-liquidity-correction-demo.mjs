@@ -1,6 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const entry = process.argv[2];
@@ -10,9 +8,10 @@ if (origin.protocol !== 'http:' || origin.hostname !== '127.0.0.1') throw new Er
 const browser = await chromium.launch();
 try {
   for (const width of [390, 1280]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const page = await browser.newPage({ acceptDownloads: false, viewport: { width, height: 900 } });
     const errors = [];
     const unexpectedRequests = [];
+    page.on('download', () => errors.push('Unexpected download'));
     page.on('pageerror', e => errors.push(e.message));
     page.on('request', r => {
       const u = new URL(r.url());
@@ -31,7 +30,7 @@ try {
     assert.ok(start && start.y >= 0 && start.y + start.height <= 844, 'Briefing action fits the opening viewport');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.equal(await page.getByRole('heading', { name: 'Who gets paid on time?' }).isVisible(), false);
-    const status = opening.getByRole('status');
+    const status = opening.getByTestId('review-finding');
     for (const [scenario, amount, feedback, count, outflows] of [
       [null, '€18m', /Withheld.*Revise the brief/s, 2, null],
       [/What if/, '€18m', /Your brief holds up/s, 2, 110],
@@ -40,27 +39,61 @@ try {
       if (scenario) await opening.getByRole('button', { name: scenario }).press('Enter');
       assert.equal(await status.innerText(), '');
       await propose(amount).press('Enter');
-      await status.getByText(/Your brief holds up|Revise the brief/).waitFor({ timeout: 3000 });
-      assert.match(await status.innerText(), feedback);
-      await opening.getByText('Inspect and download the handoff').press('Enter');
-      const download = page.waitForEvent('download');
-      await opening.getByRole('button', { name: 'Download handoff JSON' }).press('Enter');
-      const input = await readFile(await (await download).path());
-      const replay = JSON.parse(execFileSync(process.execPath, [
-        '--experimental-strip-types', 'apps/governance-console/scripts/replay-handoff.mjs',
-      ], { input, encoding: 'utf8' }));
+      assert.equal(await status.innerText(), '', 'The recipient decides first');
+      await propose('10:00 original · €100m').press('Enter');
+      assert.match(await status.innerText(), /Check the source again/);
+      assert.equal(await propose('Borrow €8m').count(), 0);
+      const source = outflows === null ? 'Withhold update' : outflows === 110 ? '10:07 update · €110m' : '10:05 update · €92m';
+      await propose(source).press('Enter');
       const record = await status.innerText();
-      assert.ok(record.includes(replay.owner) && record.includes(replay.decision));
-      assert.match(record, /10:00 meeting’s €8m gap/);
-      if (outflows === null) assert.match(record, /newest email.*Escalate the conflict to Treasury/s);
-      assert.equal(replay.input.arrivals.length, count);
-      assert.equal(replay.review.meeting.outflows.amount, 100);
-      assert.equal(replay.review.followUp.outflows?.amount ?? null, outflows);
+      assert.match(record, feedback);
+      assert.match(record, /Source check passed.*10:00 meeting’s €8m gap/s);
+      if (outflows === null) assert.match(record, /newest email.*Treasury analyst.*Escalate the conflict to Treasury/s);
+      else assert.match(record, /Reopen the review.*Independent liquidity risk/s);
+      await opening.getByText('Inspect the recommended handoff').press('Enter');
+      const handoff = opening.getByTestId('treasury-handoff');
+      await handoff.getByText('Trace each source').click();
+      assert.equal(await handoff.locator('li').count(), 2 + count);
+      const evidence = await handoff.innerText();
+      assert.match(evidence, /OUT-14-v1 · 100m outflows/);
+      if (outflows === null) assert.match(evidence, /No supported estimate/);
+      else assert.ok(evidence.includes(outflows + 'm outflows'));
+      await propose('Borrow €8m').click();
+      if (outflows === null) {
+        await opening.getByText('€8m in unused borrowing').waitFor();
+        await opening.getByText('€10m still uncovered').waitFor();
+      }
+      const pilot = propose('Pilot shared reviews');
+      await pilot.click();
+      await opening.getByText(/Time freed just covers/).waitFor();
+      await page.getByRole('slider', { name: /Reviews per month/ }).press('ArrowRight');
+      assert.equal(await pilot.getAttribute('aria-pressed'), 'false');
+      await opening.getByText(/Test a harder case/).click();
+      await propose('Original · OUT-14-v1').click();
+      await opening.getByText(/leasing company cannot revise/).waitFor();
+      await propose('Northstar Bank').click();
+      await propose('Update · OUT-14-v2').click();
+      await opening.getByText(/bank replaced its own schedule/).waitFor();
+      assert.equal(await opening.getByText(/Supported\./).count() > 0, true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     }
     await opening.getByRole('button', { name: /Second update/ }).press('Enter');
+    assert.equal(await propose('Borrow €8m').count(), 0);
     await propose('Withhold figure').press('Enter');
+    await propose('Withhold update').click();
     assert.match(await status.innerText(), /Withheld.*Your brief holds up/s);
+    await propose('Borrow €8m').click();
+    await opening.getByText(/Technical · Replay/).click();
+    const replay = opening.locator('details').filter({ has: page.getByRole('button', { name: '10:05 UTC', exact: true }) });
+    for (const [time, expected] of [['10:00 UTC', /92% coverage/], ['10:05 UTC', /100% coverage/], ['10:07 UTC', /Withheld · competing revisions/]]) {
+      await propose(time).click();
+      assert.match(await replay.innerText(), expected);
+    }
+    await propose('10:00 UTC').click();
+    await propose('Return to the briefing').click();
+    assert.equal(await propose('Borrow €8m').getAttribute('aria-pressed'), 'true');
+    await opening.getByText(/Technical · Replay/).click();
+    assert.match(await replay.innerText(), /Withheld · competing revisions/);
     if (process.env.CORRECTION_AXE_PATH) {
       await page.addScriptTag({ path: process.env.CORRECTION_AXE_PATH });
       const report = await page.evaluate(() => window.axe.run('[data-case-opening="finance"]', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } }));
@@ -68,7 +101,7 @@ try {
     }
     assert.equal(page.url(), entry);
     assert.equal(await page.locator('main a, #correction-brief, #payments-desk').count(), 0);
-    await opening.getByText('Inspect and download the handoff').click();
+    await opening.getByText('Inspect the recommended handoff').click();
     await opening.getByText('Trace each source').click();
     assert.match(await opening.innerText(), /OUT-14-v2B/);
     assert.equal(page.url(), entry);
@@ -94,9 +127,9 @@ try {
     assert.equal(await outcome.getByText(/92m in 30-day outflows/).isVisible(), false);
     await sourceDetails.click();
     assert.equal(await outcome.getByText(/92m in 30-day outflows/).isVisible(), true);
-    const downloading = page.waitForEvent('download');
-    await outcome.getByRole('button', { name: 'Download draft brief' }).click();
-    const note = await readFile(await (await downloading).path(), 'utf8');
+    const readBrief = outcome.getByText('Read the draft briefing note');
+    await readBrief.click();
+    const note = await readBrief.locator('..').innerText();
     assert.match(note, /SYNTHETIC.*GOV-1042/);
     assert.match(note, /10:00 UTC.*92%.*OUT-14-v1/);
     assert.match(note, /10:10 UTC.*100%.*OUT-14-v2/);
@@ -119,15 +152,10 @@ try {
     await receiver.getByRole('button', { name: 'Withhold the update', exact: true }).click();
     assert.match(await receiver.innerText(), /Supported\./);
     await receiver.getByText('Trace each source').click();
-    const handoffDownload = page.waitForEvent('download');
-    await receiver.getByRole('button', { name: 'Download handoff JSON' }).click();
-    const handoff = JSON.parse(await readFile(await (await handoffDownload).path(), 'utf8'));
-    assert.equal(handoff.source, 'exercise');
-    assert.equal(handoff.owner, 'Treasury analyst');
-    assert.deepEqual(handoff.input.arrivals.map(row => row.id), ['OUT-14-v2', 'OUT-14-v2B']);
-    const updatedDownload = page.waitForEvent('download');
-    await outcome.getByRole('button', { name: 'Download draft brief' }).click();
-    const updatedNote = await readFile(await (await updatedDownload).path(), 'utf8');
+    const handoff = await receiver.getByTestId('treasury-handoff').innerText();
+    assert.match(handoff, /Fictional exercise.*OUT-14-v2.*OUT-14-v2B.*Treasury analyst/s);
+    await readBrief.click();
+    const updatedNote = await readBrief.locator('..').innerText();
     assert.match(updatedNote, /10:10 UTC: No supported estimate/);
     assert.doesNotMatch(updatedNote, /10:10 UTC: 100%/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -164,7 +192,7 @@ try {
     assert.deepEqual(unexpectedRequests, []);
     await page.close();
   }
-  console.log('Funding brief: keyboard start/focus, feedback, live scoped comparison, real download, packet reset, mobile and technical link passed. No API or external requests.');
+  console.log('Funding brief: keyboard start/focus, feedback, live scoped comparison, inline handoff, CFO choice, evidence cutoff, packet reset, mobile and technical link passed. No API or external requests.');
 } finally {
   await browser.close();
 }

@@ -66,15 +66,6 @@ export default function CorrectionBrief() {
     setStep(1);
   }
 
-  function download() {
-    const url = URL.createObjectURL(new Blob([formatCorrectionBrief(packet)], { type: 'text/plain;charset=utf-8' }));
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = 'northstar-draft-brief-GOV-1042.txt';
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   return <section id="correction-brief" className={styles.section} aria-labelledby="correction-heading">
     <div className={styles.intro}>
       <p className={styles.eyebrow}>Independent risk · 10:10 UTC</p>
@@ -125,7 +116,10 @@ export default function CorrectionBrief() {
           <p>Independent risk and Treasury compare this note with a versioned worksheet in a shadow review of the same cases. Measure unsupported updates, lost meeting history, and time to an accepted brief, including setup, training, and rework. Keep the worksheet if it is as reliable and less work. No pilot results are available.</p>
         </details>
         <div className={styles.briefButtons}>
-          <button type="button" className={styles.correctionPrimary} onClick={download}>Download draft brief</button>
+          <details className={styles.sourceDisclosure}>
+            <summary>Read the draft briefing note</summary>
+            {formatCorrectionBrief(packet).trim().split('\n').map(line => <p key={line}>{line}</p>)}
+          </details>
           <button type="button" className={styles.correctionSecondary} onClick={() => { reset(); requestAnimationFrame(() => openButton.current?.focus()); }}>Try this packet again</button>
         </div>
       </section>}

@@ -11,7 +11,7 @@ function dateText(iso: string) {
 
 function download(result: TreasuryReview) {
   const link = document.createElement('a');
-  link.download = result.data.source === 'exercise' ? 'northstar-handoff.json' : 'treasury-handoff.json';
+  link.download = 'treasury-handoff.json';
   link.href = URL.createObjectURL(new Blob([result.note], { type: 'application/json' }));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -42,7 +42,7 @@ export function HandoffCard({ result }: { result: TreasuryReview }) {
     </details>
     <span><b>Next owner · {owner}</b><br/>{task}</span>
     <span className={styles.notice}>Suggested follow-up only. No assignment, notification or verification of source records.</span>
-    <button type="button" onClick={() => download(result)}>Download handoff JSON</button>
+    {source === 'reviewer' && <button type="button" onClick={() => download(result)}>Download handoff JSON</button>}
   </div>;
 }
 

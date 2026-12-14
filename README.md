@@ -4,7 +4,7 @@
 
 [**Brief the CFO in the interactive case**](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Worked examples](docs/LIQUIDITY-CORRECTION-REVIEW.md) · [Documentation](docs/README.md)
 
-As the risk reviewer, choose what to report. Then change one detail about which file replaces which. The twin preserves the meeting record, identifies the estimate supported at each cutoff and prepares a handoff for the next reviewer. Open **Inspect and download the handoff** to trace the source records without leaving your briefing. The demo uses fictional records and moves no money.
+As the risk reviewer, choose what to report. Then change one detail about which file replaces which. The twin preserves the meeting record, identifies the estimate supported at each cutoff and prepares a handoff for the next reviewer. As the second reviewer, cite the exact update or withhold it. Then test a borrowing amount and decide which review process merits a pilot. **Technical · Replay the evidence cutoff** lets you change what was known without losing your decisions. The demo uses fictional records and moves no money.
 
 ## Choose a starting point
 

@@ -20,7 +20,7 @@ Acknowledgement records that a review happened. Escalation records a follow-up s
 
 | Experience | Audience and purpose | Data and persistence |
 | --- | --- | --- |
-| [Public interactive demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Challenge Northstar’s 30-day liquidity estimate and inspect its evidence | Fictional records and a downloadable handoff. Only the separate worksheet and payment selections travel in the case URL. |
+| [Public interactive demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Challenge Northstar’s 30-day liquidity estimate and inspect its evidence | Fictional records and an in-browser handoff with source selection, funding scenarios and an interactive cutoff replay. Only the separate worksheet and payment selections travel in the case URL. |
 | [Connected development workspace](governance-integration.md) | Exercise the connected review queue against the alert and audit services | Actual service records from a development stack; review history in PostgreSQL; linked audit entries in immudb |
 | [Engineering reference stack](architecture.md) | Develop and verify ingestion, monitoring, policy, and audit capabilities | Mock banking sources, Debezium, Kafka, per-record Flink processing, Cedar/Zen, and backing stores |
 

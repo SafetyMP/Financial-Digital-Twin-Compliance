@@ -4,7 +4,7 @@
 
 [Open the funding desk](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). At 10:00, €100m in projected net outflows exceeded €92m of liquid assets by €8m. Borrowing too much costs interest. Acting on too small a forecast could leave payments uncovered. You are the independent reviewer checking the estimate before the CFO acts.
 
-Choose a gap or withhold the figure. Compare your decision with the latest file alone. Then switch between the two times and the hypothetical replacement.
+Choose a gap or withhold the figure. As the receiving reviewer, cite a source independently before the result appears. For the 10:07 conflict, try the latest update first. Then withhold the update and compare the result with the newest email alone. Changing a source or scenario clears dependent choices.
 
 | Source record | Latest file alone | What the reviewer can support |
 | --- | --- | --- |
@@ -12,9 +12,13 @@ Choose a gap or withhold the figure. Compare your decision with the latest file 
 | 10:07 update | €18m | Withhold the revised figure. Both files claim to replace the original. Treasury must resolve the conflict. |
 | What if the second file replaced the first? | €18m | The sequence now supports €110m in outflows, a projected €18m gap. Reopen the review. |
 
-The last two cases differ by one predecessor ID. The desk runs the [same comparison](../apps/governance-console/src/lib/treasury-review.ts) as the connected workspace. Inspect the handoff to see both timestamps and the next owner. The download contains the model’s recommendation and source records. It neither sends a message nor records your practice answer.
+The last two cases differ by one predecessor ID. The desk runs the [same comparison](../apps/governance-console/src/lib/treasury-review.ts) as the connected workspace. Open **Inspect the recommended handoff** and **Trace each source** to see both timestamps, the next owner and the records the model used. No message is sent.
 
-The amounts describe a fictional exposure. To evaluate this workflow, ask a second reviewer to reconstruct the decision using each of two methods, the existing spreadsheet and the exported handoff. Measure any unsupported estimates and time to recover the meeting record. This project has no measured savings from that comparison.
+As CFO, try borrowing €8m. With competing revisions, one forecast would leave €8m unused and the other would leave €10m uncovered. Select **What if** and cite the 10:07 update to see what changes with a single supported forecast. Compare email, a source checklist and a shared review pilot. At 100 monthly reviews and €60 per hour, freeing ten minutes per review offsets €12,000 in first-year cost. This is the estimated value of time available for other work.
+
+In **Technical · Replay the evidence cutoff**, select a time to recompute the available records and coverage. In the competing case, coverage goes from 92% to 100% and then becomes unsupported at 10:07. **Return to the briefing** resets the cutoff without changing the funding decision.
+
+The amounts describe a fictional exposure. To evaluate this workflow, ask a second reviewer to reconstruct the decision using each of two methods, the existing spreadsheet and the in-browser handoff. Measure any unsupported estimates and time to recover the meeting record. This project has no measured savings from that comparison.
 
 ## Where the project fits
 
@@ -36,7 +40,7 @@ Older bookmarks open a separate set of records. **Back to CFO briefing** returns
 
 1. **Read the packet.** Start from the CFO’s question. See what was available by 10:00, then inspect one incoming Treasury packet.
 2. **Make the call.** Choose whether to keep the alert and reopen the review, request evidence, leave the existing review in place, or try replacing the alert.
-3. **Check the brief.** Compare the two time cutoffs, read why the choice does or does not fit the evidence, and download the draft. Open underlying records on demand or try another packet without carrying over a previous answer.
+3. **Check the brief.** Compare the two time cutoffs, read why the choice does or does not fit the evidence, and open the draft note on the sheet. Open underlying records on demand or try another packet without carrying over a previous answer.
 
 The visible step, immediate feedback and reversible choices apply usability heuristics.[4] The sequence uses the idea of presenting a task in logical steps, not the GOV.UK component or a claim of endorsement.[5] The technical guide and USD payments desk remain available without requiring completion. The earlier sensitivity worksheet is separate from the correction review and does not change the evidence used by it.
 
@@ -49,17 +53,11 @@ The visible step, immediate feedback and reversible choices apply usability heur
 
 The TypeScript evaluator uses an exact entity, currency, position date and horizon, then admits only versions already recorded by the relevant cutoff. It rejects ambiguous visible chains and inputs such as a zero outflow denominator. “Recorded at” is the fictional arrival time; “as of” is the date of the financial position. Neither is source authentication. The Lean model checks the simplified 100% boundary for qualified inputs; the demo build verifies its generated classifier. TypeScript tests exercise record qualification and revision selection. This is not production monitoring, a funding approval, or a regulatory conclusion. The exercise does not write a review, change the audit ledger, or contact Treasury.
 
-## Pass the file to a second reviewer
+## Check the source as a second reviewer
 
 The [exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief) starts with the independent risk reviewer and ends with the recipient of the briefing. After checking the recommendation, try the source selection as the recipient. Compare the same-value and different-entity packets. Both show 92% at follow-up, but only one supports using OUT-14-v2. When two updates claim the same original, neither replaces it in the brief.
 
-On the CFO desk, open **Inspect and download the handoff**. In the correction exercise, open **Trace each source** and choose **Download handoff JSON**. The download includes the fictional records and the recommended action, regardless of which answer you tried. Replay the received file from the repository root with Node 22.
-
-```sh
-node --experimental-strip-types apps/governance-console/scripts/replay-handoff.mjs < ~/Downloads/northstar-handoff.json
-```
-
-The command accepts only byte-for-byte matches to the three CFO desk downloads and the four correction exercise downloads. It prints the recomputed meeting and follow-up records. For competing schedules, check that the follow-up has no outflow amount and that the Treasury analyst is asked for a supported schedule. A match establishes which example was received. It cannot establish authenticity or whether the recipient acted on the recommendation.
+Use **Test a harder case** on the CFO sheet to repeat that comparison without leaving the current funding decision. Switch the issuing company and cite the original or the update. The demo discards your earlier citation when the issuer changes.
 
 The [connected development workflow](governance-integration.md#compare-treasury-schedules) uses the same comparison with reviewer-entered evidence on the selected alert. It cannot import this fictional exercise or treat it as a saved decision.
 
