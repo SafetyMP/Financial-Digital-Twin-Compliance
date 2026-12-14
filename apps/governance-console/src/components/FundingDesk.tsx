@@ -66,7 +66,7 @@ function Pilot() {
     <div>
     <p className={styles.kicker}>Investment decision · Year one</p>
     <h3 id="pilot">Which process would you fund?</h3>
-    <p>As CFO, weigh a €12,000 first-year pilot against time freed for other work at €60 per hour. Adjust these assumptions. No time savings have been measured.</p>
+    <p>Ask the risk director to time a second reviewer defending the figure. Compare today’s spreadsheet with a checklist and a shared review. Test a €12,000 pilot at €60 per hour. No time savings have been measured.</p>
     <div className={styles.inputs}>
       <label>Reviews per month <b>{volume}</b>
         <input type="range" min="10" max="250" step="10" value={volume}
@@ -93,10 +93,10 @@ function Pilot() {
         <button key={option} aria-pressed={option === plan} onClick={() => setPlan(option)}>{option}</button>)}
     </div>
     {plan && <p role="status"><strong>{plan}.</strong> {plan === 'Keep email'
-      ? 'Measure how often a colleague reconstructs the correct source from email alone. Include time spent asking Treasury for missing context.'
-      : plan === 'Test a checklist' ? 'Require the original figure, issuing company, replacement reference and next owner. Try the same disputed forecasts and count unsupported changes.'
+      ? 'Time a colleague reconstructing the original brief from the email trail. Count revisions accepted in error and valid updates delayed. Include time spent chasing Treasury.'
+      : plan === 'Test a checklist' ? 'List the original figure, company, replacement reference and owner. Replay the disputed forecasts and count unsupported changes. Keep the checklist if it catches as many errors with less work.'
       : (netCapacity < 0 ? 'Time freed falls short of the pilot cost. ' : netCapacity === 0 ? 'Time freed just covers the pilot cost. ' : 'Time freed could exceed the pilot cost. ') +
-        'Compare against a checklist on identical cases. Track missed conflicts and reviewer time before committing to a rollout.'}</p>}
+        'Have Treasury compare uncovered payments and unused borrowing on the same cases. Choose the cheaper checklist if it protects payments equally well and reviewers can defend the figures just as quickly.'}</p>}
   </section>;
 }
 
@@ -131,15 +131,16 @@ function SameCoverage() {
 
 function FundingChoice({ brief }: { brief: ReturnType<typeof fundingBrief> }) {
   const [funds, setFunds] = useState<number | null>(null);
-  const uncertain = brief.supportedGap === null;
+  const { supportedGap } = brief;
+  const uncertain = supportedGap === null;
   return <section className={styles.funding} aria-labelledby="funding-choice">
     <div className={styles.borrow}>
     <div>
     <p className={styles.kicker}>03 / 03 · CFO decision</p>
     <h3 id="funding-choice">Test a borrowing amount</h3>
     <p>{uncertain
-      ? 'While Treasury resolves the conflict, test the effect of either forecast. Neither is confirmed.'
-      : 'Compare proposed borrowing with the supported shortfall. Extra funds can cost interest. A remaining gap leaves payments exposed.'}</p>
+      ? 'Risk withheld the update. As CFO, test the €8m meeting estimate against both possibilities while Treasury checks which forecast stands.'
+      : 'Risk confirmed which forecast applies at ' + brief.latest.recordedAt.slice(11,16) + '. As CFO, compare borrowing for the original €8m gap with the revised gap of ' + amount(supportedGap) + '.'}</p>
     <div className={styles.actions} role="group" aria-label="Proposed borrowing">
       {[0, 8, 18].map(value => <button key={value} aria-pressed={funds === value}
         onClick={() => setFunds(value)}>{value ? 'Borrow ' + amount(value) : 'No borrowing'}</button>)}
@@ -204,7 +205,7 @@ export default function FundingDesk() {
         <div>
           <p className={styles.kicker}>Treasury &nbsp; / &nbsp; 14 November &nbsp; / &nbsp; Synthetic case</p>
           <h1 id="funding-question">How much is the bank short?</h1>
-          <p className={styles.intro}>As independent risk reviewer, brief the CFO before she borrows. Too much costs interest. Too little could delay payments.</p>
+          <p className={styles.intro}>Treasury overwrites one spreadsheet. As independent risk reviewer, brief the CFO. Too much borrowing costs interest. Too little could delay payments.</p>
         </div>
         <aside className={styles.memo}>
           <svg viewBox="0 0 180 180" aria-hidden="true">
@@ -258,7 +259,7 @@ export default function FundingDesk() {
         <div className={styles.paper} ref={draft}>
           <p className={styles.kicker}>{choice === undefined ? '01 / 03 · Risk review' : '02 / 03 · Source check'} &nbsp; · &nbsp; {latest.recordedAt.slice(11,16)} UTC</p>
           <h2>Which gap can you report?</h2>
-          {choice === undefined && <p className={styles.instruction}>Choose the figure to put in the CFO’s brief. A colleague will check your source.</p>}
+          {choice === undefined && <p className={styles.instruction}>Keep the meeting record and link each correction. Pick a figure a colleague can verify.</p>}
           <div className={styles.options} data-chosen={choice !== undefined} role="group" aria-label="Proposed funding gap">
             {options.map(item => <button key={String(item)} aria-label={item === null ? 'Withhold figure' : amount(item)} aria-pressed={choice === item} onClick={() => { setChoice(item); setCitation(''); }}>
               <strong>{item === null ? 'Withhold figure' : amount(item)}</strong>
@@ -286,7 +287,7 @@ export default function FundingDesk() {
             {citation &&
               <>
                 <div className={styles.comparison}>
-                  <p>Latest file alone<b>{amount(lastFileGap)}</b></p>
+                  <p>Latest email alone<b>{amount(lastFileGap)}</b></p>
                   <p>After checking revisions<b>{supportedGap === null ? 'Withheld' : amount(supportedGap)}</b></p>
                 </div>
                 <div>
@@ -298,10 +299,13 @@ export default function FundingDesk() {
                   <p>{supportedGap === null
                     ? 'Escalate the conflict to Treasury for one confirmed forecast before borrowing.'
                     : 'Ask risk to compare the replacement with the original and update the funding lead.'}</p>
-                  <p>The handoff keeps the 10:00 meeting’s <b>{amount(originalGap)} gap</b> and {arrivals.length === 1 ? 'the new forecast' : 'both updates'} together so the next reviewer can reconstruct the decision.</p>
+                  <p>A quick refresh would erase the 10:00 meeting’s <b>{amount(originalGap)} gap</b>. Keeping it beside {arrivals.length === 1 ? 'the revision' : 'both revisions'} lets a colleague explain why the CFO considered borrowing.</p>
                 </div>
               </>}
           </div>
+          {citation && <div className={styles.readMore}>
+            <a href="https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md" target="_blank" rel="noopener noreferrer">SafetyMP · What the CFO knew at 10:00 ↗</a>
+          </div>}
           {citation && <details key={scenario} className={styles.trace}>
             <summary>Inspect the recommended handoff</summary>
             <HandoffCard result={handoff}/>

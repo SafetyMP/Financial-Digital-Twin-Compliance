@@ -204,3 +204,8 @@
   .borrow .actions button { font-size:.85rem; flex-basis:5rem; }
   .exposure, .pilotChart { padding:.9rem; }
 }
+
+.readMore { text-align: center; margin: 1rem 0 .5rem; font-size: .94rem; }
+.readMore a { color: var(--copper); text-decoration: underline; text-underline-offset: .2em; }
+.readMore + .trace { margin: .4rem auto 0; }
+.readMore + .trace > summary { text-align: center; }

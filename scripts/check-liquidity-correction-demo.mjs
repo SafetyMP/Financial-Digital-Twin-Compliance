@@ -22,7 +22,7 @@ try {
     const opening = page.locator('[data-case-opening="finance"]');
     assert.match(await opening.innerText(), /independent risk reviewer.*€8 million shortfall/s);
     assert.match(await opening.innerText(), /€92 million.*€100 million.*30 days of stress/s);
-    assert.match(await opening.innerText(), /delay payments/);
+    assert.match(await opening.innerText(), /Treasury overwrites one spreadsheet.*delay payments/s);
     assert.match(await opening.innerText(), /€100m.*€8m.*€92m.*€0m.*€110m.*€18m/s);
     assert.doesNotMatch(await opening.innerText(), /OUT-14-/);
     const propose = name => opening.getByRole('button', { name, exact: true });
@@ -58,6 +58,9 @@ try {
       assert.match(evidence, /OUT-14-v1 · 100m outflows/);
       if (outflows === null) assert.match(evidence, /No supported estimate/);
       else assert.ok(evidence.includes(outflows + 'm outflows'));
+      const funding = await opening.getByRole('region', { name: 'Test a borrowing amount' }).innerText();
+      if (outflows === null) assert.match(funding, /Risk withheld the update.*€8m meeting estimate/s);
+      else assert.ok(funding.includes('revised gap of €' + (outflows - 92) + 'm'));
       await propose('Borrow €8m').click();
       if (outflows === null) {
         await opening.getByText('€8m in unused borrowing').waitFor();
@@ -100,7 +103,12 @@ try {
       assert.deepEqual(report.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), []);
     }
     assert.equal(page.url(), entry);
-    assert.equal(await page.locator('main a, #correction-brief, #payments-desk').count(), 0);
+    assert.equal(await page.locator('#correction-brief, #payments-desk').count(), 0);
+    assert.equal(await page.locator('main a').count(), 1);
+    const lesson = opening.getByRole('link', { name: /SafetyMP · What the CFO knew/ });
+    assert.equal(await lesson.getAttribute('href'), 'https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md');
+    assert.equal(await lesson.getAttribute('target'), '_blank');
+    assert.equal(await lesson.getAttribute('rel'), 'noopener noreferrer');
     await opening.getByText('Inspect the recommended handoff').click();
     await opening.getByText('Trace each source').click();
     assert.match(await opening.innerText(), /OUT-14-v2B/);
