@@ -51,7 +51,7 @@ The TypeScript evaluator uses an exact entity, currency, position date and horiz
 
 The [exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief) starts with the independent risk reviewer and ends with the recipient of the briefing. After checking the recommendation, try the source selection as the recipient. Compare the same-value and different-entity packets. Both show 92% at follow-up, but only one supports using OUT-14-v2. When two updates claim the same original, neither replaces it in the brief.
 
-Open **Trace each source** and choose **Download handoff JSON**. The download includes the fictional records and the recommended action, regardless of which answer you tried. Replay the received file from the repository root with Node 22.
+On the CFO desk, open **Inspect and download the handoff**. In the correction exercise, open **Trace each source** and choose **Download handoff JSON**. The download includes the fictional records and the recommended action, regardless of which answer you tried. Replay the received file from the repository root with Node 22.
 
 ```sh
 node --experimental-strip-types apps/governance-console/scripts/replay-handoff.mjs < ~/Downloads/northstar-handoff.json

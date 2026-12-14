@@ -17,6 +17,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Match the Docker metadata semver tag
+        id: image
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
         with:
@@ -24,21 +28,21 @@ jobs:
           body: |
             ## Container images
 
-            Published to GHCR for this release (`${{ github.ref_name }}`):
+            The [image workflow](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/workflows/docker-publish.yml) publishes the reference stack separately. Check its result for `${{ github.ref_name }}` before deploying. Build the connected governance app from source.
 
             ```text
-            ghcr.io/safetymp/digital-twin-compliance/state-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/alert-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/alert-console:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/compliance-cep:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/audit-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/cedar-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/decision-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/audit-explorer:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/graph-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/simulation-service:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/graph-explorer:${{ github.ref_name }}
-            ghcr.io/safetymp/digital-twin-compliance/simulation-console:${{ github.ref_name }}
+            ghcr.io/safetymp/digital-twin-compliance/state-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/alert-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/alert-console:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/compliance-cep:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/audit-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/cedar-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/decision-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/audit-explorer:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/graph-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/simulation-service:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/graph-explorer:${{ steps.image.outputs.version }}
+            ghcr.io/safetymp/digital-twin-compliance/simulation-console:${{ steps.image.outputs.version }}
             ```
 
             Semver tags also publish `:latest` on application images.
@@ -46,7 +50,7 @@ jobs:
             ## Deploy
 
             ```bash
-            export IMAGE_TAG=${{ github.ref_name }}
+            export IMAGE_TAG=${{ steps.image.outputs.version }}
             export STATE_SERVICE_IMAGE=ghcr.io/safetymp/digital-twin-compliance/state-service:${IMAGE_TAG}
             export ALERT_SERVICE_IMAGE=ghcr.io/safetymp/digital-twin-compliance/alert-service:${IMAGE_TAG}
             export ALERT_CONSOLE_IMAGE=ghcr.io/safetymp/digital-twin-compliance/alert-console:${IMAGE_TAG}

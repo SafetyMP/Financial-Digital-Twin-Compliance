@@ -8,7 +8,12 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Governance workspace
+## [0.3.0] — 2026-12-13
+
+- Compare conflicting updates on the CFO desk. Replay the exported handoff locally to check which forecast the reviewer could use.
+- Find operating guides, developer references and historical notes in the [documentation directory](docs/README.md).
+
+### Earlier governance workspace changes
 
 - Introduced Northstar’s funding decision with the original figures and the cost of getting the decision wrong. The separate dollar exercise now opens with the payments desk’s timing decision.
 - Reoriented the product around governance professionals at financial institutions: a unified issue queue, contextual summaries, evidence inspection, acknowledgement/escalation, notes, review history, and exports.

@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fundingBrief } from './funding-brief.ts';
@@ -28,4 +30,17 @@ test('same amounts and arrival times, different predecessors change what the CFO
     const data = JSON.parse(brief.handoff.note);
     assert.deepEqual(treasuryReview(data.alert, data.input, 'exercise'), brief.handoff);
   }
+});
+
+test('the replay CLI recognizes all CFO downloads and rejects edited files', () => {
+  const script = fileURLToPath(new URL('../../scripts/replay-handoff.mjs', import.meta.url));
+  const replay = (input: string) => spawnSync(process.execPath,
+    ['--experimental-strip-types', script], { input, encoding: 'utf8' });
+  for (const scenario of ['single', 'conflict', 'successor'] as const) {
+    const { handoff } = fundingBrief(scenario);
+    const result = replay(handoff.note);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), { ...handoff.data, review: handoff.review });
+  }
+  assert.equal(replay(fundingBrief('conflict').handoff.note + ' ').status, 1);
 });
