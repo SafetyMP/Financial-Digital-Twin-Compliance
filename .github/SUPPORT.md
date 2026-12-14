@@ -9,7 +9,7 @@ Financial Digital Twin is an open-source governance workspace and reference back
 | Try the review workflow | [Public synthetic demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) |
 | Run connected reviews | [Connected workspace guide](../docs/governance-integration.md) |
 | Report a bug or usability problem | [GitHub Issues](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/issues/new/choose) |
-| Propose an improvement | [Roadmap](../ROADMAP.md), then a feature request |
+| Propose an improvement | [Roadmap](../docs/product/roadmap.md), then a feature request |
 | Report a vulnerability | [Security policy](../SECURITY.md); do not post it publicly |
 | Contribute a fix | [Contributing guide](CONTRIBUTING.md) |
 

@@ -12,7 +12,7 @@ Choose a gap or withhold the figure. As the receiving reviewer, cite a source in
 | 10:07 update | €18m | Withhold the revised figure. Both files claim to replace the original. Treasury must resolve the conflict. |
 | What if the second file replaced the first? | €18m | The sequence now supports €110m in outflows, a projected €18m gap. Reopen the review. |
 
-The last two cases differ by one predecessor ID. The desk runs the [same comparison](../apps/governance-console/src/lib/treasury-review.ts) as the connected workspace. Open **Inspect the recommended handoff** and **Trace each source** to see both timestamps, the next owner and the records the model used. No message is sent.
+The last two cases differ by one predecessor ID. The desk runs the [same comparison](../../apps/governance-console/src/lib/treasury-review.ts) as the connected workspace. Open **Inspect the recommended handoff** and **Trace each source** to see both timestamps, the next owner and the records the model used. No message is sent.
 
 As CFO, try borrowing €8m. With competing revisions, one forecast would leave €8m unused and the other would leave €10m uncovered. Select **What if** and cite the 10:07 update to see what changes with a single supported forecast. Compare email, a source checklist and a shared review pilot. At 100 monthly reviews and €60 per hour, freeing ten minutes per review offsets €12,000 in first-year cost. This is the estimated value of time available for other work.
 
@@ -59,7 +59,7 @@ The [exercise](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#cor
 
 Use **Test a harder case** on the CFO sheet to repeat that comparison without leaving the current funding decision. Switch the issuing company and cite the original or the update. The demo discards your earlier citation when the issuer changes.
 
-The [connected development workflow](governance-integration.md#compare-treasury-schedules) uses the same comparison with reviewer-entered evidence on the selected alert. It cannot import this fictional exercise or treat it as a saved decision.
+The [connected development workflow](../governance-integration.md#compare-treasury-schedules) uses the same comparison with reviewer-entered evidence on the selected alert. It cannot import this fictional exercise or treat it as a saved decision.
 
 ## What would establish value?
 

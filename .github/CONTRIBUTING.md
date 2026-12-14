@@ -2,7 +2,7 @@
 
 Help make financial governance reviews easier to understand and complete. Contributions can improve the governance workspace, its alert/audit integrations, the underlying reference services, or the documentation that connects them.
 
-Read the [Code of Conduct](CODE_OF_CONDUCT.md), [roadmap](../ROADMAP.md), and [security policy](../SECURITY.md). Use synthetic financial data and sanitized logs in every example, issue, and test.
+Read the [Code of Conduct](CODE_OF_CONDUCT.md), [roadmap](../docs/product/roadmap.md), and [security policy](../SECURITY.md). Use synthetic financial data and sanitized logs in every example, issue, and test.
 
 ## Choose a starting point
 

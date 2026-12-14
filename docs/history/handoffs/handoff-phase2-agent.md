@@ -1,6 +1,6 @@
 # Handoff: Phase 2 Agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../../AGENTS.md), [agent guide](../../contributors/agent-guide.md), and [product vision](../../product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../../AGENTS.md), [agent guide](../../contributors/agent-guide.md), and [product vision](../../product/vision.md).
 
 The monitoring job on main is per-record streaming in `jobs/compliance-cep`. `pom.xml` depends on `flink-streaming-java` and has no `flink-cep` artifact. "Flink CEP" in the scope line below is the original handoff name.
 

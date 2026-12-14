@@ -1,6 +1,6 @@
 # Architecture
 
-The primary product is the [governance workspace](product-vision.md): a unified issue queue, explanation, evidence view, and recorded review for governance professionals. The existing financial event pipeline remains its engineering foundation.
+The primary product is the [governance workspace](product/vision.md): a unified issue queue, explanation, evidence view, and recorded review for governance professionals. The existing financial event pipeline remains its engineering foundation.
 
 ## Governance workspace architecture
 
@@ -25,7 +25,7 @@ The reference stack below provides ingestion, monitoring, policy, audit, graph, 
 
 ## Implementation status
 
-This document describes the architecture across all phases. **Public status of record:** [ROADMAP.md](../ROADMAP.md) · journey map: [phase-journeys.md](reference/phase-journeys.md).
+This document describes the architecture across all phases. **Public status of record:** [public roadmap](product/roadmap.md) · journey map: [phase-journeys.md](reference/phase-journeys.md).
 
 | Component | Phase | Status |
 |-----------|-------|--------|

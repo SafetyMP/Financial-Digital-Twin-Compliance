@@ -2,7 +2,7 @@
 
 All notable changes to this open-source project are documented here.
 
-Release tags (`v*.*.*`) publish the images configured in the Docker publishing workflow and create a GitHub Release. Historical entries describe their release snapshot, not current product scope. See [docs/deployment.md](docs/deployment.md) and [ROADMAP.md](ROADMAP.md) for deploy scope.
+Release tags (`v*.*.*`) publish the images configured in the Docker publishing workflow and create a GitHub Release. Historical entries describe their release snapshot, not current product scope. See [docs/deployment.md](docs/deployment.md) and [public roadmap](docs/product/roadmap.md) for deploy scope.
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
@@ -26,7 +26,7 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Earlier engineering additions
 
-These retained implementation notes describe the earlier reference-stack work. Current product scope and priorities are in [README](README.md) and [ROADMAP](ROADMAP.md).
+These retained implementation notes describe the earlier reference-stack work. Current product scope and priorities are in [README](README.md) and [ROADMAP](docs/product/roadmap.md).
 
 - **CECT r1 (Phase 5–7)** — reporting, hardening overlay, and cutting-edge leapfrog capabilities (corporate program `cect` revision 1, user-approved)
 - Reporting Service: local-name XML for FINREP F01, AnaCredit Table 2, and the DORA ICT register. Not an XBRL or SDMX filing. The service requests MinIO object lock; Compose runs one drive, so that lock cannot complete. Report Console lifecycle
@@ -53,7 +53,7 @@ First semver release: Phase 1–3 local stack, GHCR deploy for eight application
 ### Added
 
 - GHCR publish and deploy stack for Phase 3 (`audit-service`, `cedar-service`, `decision-service`, `audit-explorer`)
-- Public [ROADMAP.md](ROADMAP.md) and [.github/SUPPORT.md](.github/SUPPORT.md)
+- Public [public roadmap](docs/product/roadmap.md) and [.github/SUPPORT.md](.github/SUPPORT.md)
 - Policy & audit stack: Cedar Service, Decision Service (Zen), Audit Service (immudb), Audit Explorer UI
 - Phase 3b: Flink CEP calls Decision Service for INT-M001, INT-M002, and BASEL-M001 when `CEP_DECISION_SERVICE_URL` is set
 - Agent git worktrees, dependency waves, and `./scripts/demo-agent-workflows.sh`

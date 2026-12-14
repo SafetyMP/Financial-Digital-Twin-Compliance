@@ -1,8 +1,10 @@
 # Financial Digital Twin
 
-A Next.js and Go workspace for investigating financial alerts. Its TypeScript model reconstructs a liquidity forecast from the records available at a given time. If two corrections replace the same record, the model withholds the new figure and preserves the earlier result for review.
+**Repository scope** · A Next.js and Go workspace for investigating financial alerts. Kafka and Flink process synthetic banking events. A connected reviewer can inspect audit evidence, compare Treasury schedules and save an acknowledgement or escalation in PostgreSQL.
 
-[**Try the interactive CFO briefing**](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) · [Architecture](docs/architecture.md) · [Quickstart](docs/quickstart.md) · [Documentation](docs/README.md)
+**Business case** · [Try the interactive CFO briefing](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). A bank has €92m available and projects €100m in net outflows over 30 days. Two corrections disagree. Decide which forecast supports borrowing and see what would go uncovered. This browser exercise shares the TypeScript comparison model with the connected workspace. The fictional records and decisions stay in your browser. No money moves.
+
+[Architecture](docs/architecture.md) · [Quickstart](docs/quickstart.md) · [Documentation](docs/README.md) · [Product and limits](docs/product/vision.md)
 
 ## Choose a starting point
 
@@ -26,7 +28,7 @@ npm run dev --prefix apps/governance-console
 
 Open the printed URL and choose **Technical · Replay the evidence cutoff**. On the initial case, move from 10:05 to 10:07 UTC. The supported outflow changes from €92m to a conflict. Compare the [test fixture and assertions](apps/governance-console/src/lib/funding-brief.test.ts) with the source trace in the browser.
 
-The demo uses fictional records, keeps decisions in the browser and moves no money. [Worked examples](docs/LIQUIDITY-CORRECTION-REVIEW.md) · [Why the meeting record matters](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md)
+[Worked examples](docs/product/liquidity-correction.md) · [Why the meeting record matters](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md)
 
 ## Build and integration checks
 
@@ -36,4 +38,4 @@ The demo uses fictional records, keeps decisions in the browser and moves no mon
 
 The connected workspace uses a configured development identity without end-user authentication. Neither mode authenticates bank records, grants approvals or files regulatory reports.
 
-[Roadmap](ROADMAP.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)
+[Roadmap](docs/product/roadmap.md) · [Contribute](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE) · [Font license](packages/console-shell/assets/fonts/LICENSE.txt)

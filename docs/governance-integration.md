@@ -5,7 +5,7 @@ The governance workspace now has two entry points with a shared interface:
 - `apps/governance-console`: the synthetic, browser-local static demo, still exported and published by the existing GitHub Pages workflow.
 - `apps/governance-live`: a Next.js server on port 3006. It reads the existing alert service and linked audit evidence through same-origin routes. It never substitutes demo fixtures when a backend fails.
 
-The redesign is merged into `main`. On 14 November 2026, baseline [`4003b94`](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/commit/4003b94487ebc59bbd63fbdf93b316572e4b093d) passed [full CI](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646873895), [governance integration](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646897572), and [Pages deployment](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646902557). Use the [quickstart](quickstart.md) for Kafka-first setup and the [product vision](product-vision.md) for scope.
+The redesign is merged into `main`. On 14 November 2026, baseline [`4003b94`](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/commit/4003b94487ebc59bbd63fbdf93b316572e4b093d) passed [full CI](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646873895), [governance integration](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646897572), and [Pages deployment](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance/actions/runs/43646902557). Use the [quickstart](quickstart.md) for Kafka-first setup and the [product vision](product/vision.md) for scope.
 
 ## Run with existing services
 

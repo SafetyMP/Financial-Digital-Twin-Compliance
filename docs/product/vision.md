@@ -4,7 +4,7 @@ Financial Digital Twin helps governance professionals at financial institutions 
 
 ## What changes for a funding meeting
 
-An emailed replacement forecast can erase the reason for a funding alert. In the [CFO briefing](https://safetymp.github.io/Financial-Digital-Twin-Compliance/), the same €18m gap calls for different action depending on which forecast the second update replaces. Risk can reopen a supported estimate. A conflict goes back to Treasury for clarification. Both handoffs retain what the meeting knew and the incoming records so the next reviewer can reconstruct the decision. The exercise produces a local draft. The [connected workflow](governance-integration.md#compare-treasury-schedules) lets a reviewer record an acknowledgement or escalation with the comparison in review history.
+An emailed replacement forecast can erase the reason for a funding alert. In the [CFO briefing](https://safetymp.github.io/Financial-Digital-Twin-Compliance/), the same €18m gap calls for different action depending on which forecast the second update replaces. Risk can reopen a supported estimate. A conflict goes back to Treasury for clarification. Both handoffs retain what the meeting knew and the incoming records so the next reviewer can reconstruct the decision. The exercise produces a local draft. The [connected workflow](../governance-integration.md#compare-treasury-schedules) lets a reviewer record an acknowledgement or escalation with the comparison in review history.
 
 ## The review journey
 
@@ -21,8 +21,8 @@ Acknowledgement records that a review happened. Escalation records a follow-up s
 | Experience | Audience and purpose | Data and persistence |
 | --- | --- | --- |
 | [Public interactive demo](https://safetymp.github.io/Financial-Digital-Twin-Compliance/) | Challenge Northstar’s 30-day liquidity estimate and inspect its evidence | Fictional records and an in-browser handoff with source selection, funding scenarios and an interactive cutoff replay. Only the separate worksheet and payment selections travel in the case URL. |
-| [Connected development workspace](governance-integration.md) | Exercise the connected review queue against the alert and audit services | Actual service records from a development stack; review history in PostgreSQL; linked audit entries in immudb |
-| [Engineering reference stack](architecture.md) | Develop and verify ingestion, monitoring, policy, and audit capabilities | Mock banking sources, Debezium, Kafka, per-record Flink processing, Cedar/Zen, and backing stores |
+| [Connected development workspace](../governance-integration.md) | Exercise the connected review queue against the alert and audit services | Actual service records from a development stack; review history in PostgreSQL; linked audit entries in immudb |
+| [Engineering reference stack](../architecture.md) | Develop and verify ingestion, monitoring, policy, and audit capabilities | Mock banking sources, Debezium, Kafka, per-record Flink processing, Cedar/Zen, and backing stores |
 
 The public case and evidence inspector live in `apps/governance-console`. The connected server in `apps/governance-live` uses the review interface in `apps/governance-console/src/components/Workspace.tsx`. The established engineering consoles remain available for deeper diagnostics.
 
@@ -43,6 +43,6 @@ Connected access currently uses a configured development reviewer identity, not 
 
 ## Direction
 
-The [public roadmap](../ROADMAP.md) prioritizes measured review usability, stronger identity and access controls, evidence clarity, and reliable operation. Historical phase plans describe how the reference stack grew; they do not replace this product direction or establish delivery commitments.
+The [public roadmap](roadmap.md) prioritizes measured review usability, stronger identity and access controls, evidence clarity, and reliable operation. Historical phase plans describe how the reference stack grew; they do not replace this product direction or establish delivery commitments.
 
-Start with the [quickstart](quickstart.md), [documentation map](README.md), or [contributor guide](../.github/CONTRIBUTING.md).
+Start with the [quickstart](../quickstart.md), [documentation map](../README.md), or [contributor guide](../../.github/CONTRIBUTING.md).

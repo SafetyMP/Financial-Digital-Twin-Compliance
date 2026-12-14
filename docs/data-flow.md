@@ -1,6 +1,6 @@
 # Data flow and review persistence
 
-The [governance workspace](product-vision.md) connects the review task to the existing alert and audit services. This guide preserves the engineering event contracts and distinguishes the newer review API from the Kafka pipeline.
+The [governance workspace](product/vision.md) connects the review task to the existing alert and audit services. This guide preserves the engineering event contracts and distinguishes the newer review API from the Kafka pipeline.
 
 ## Governance review path
 

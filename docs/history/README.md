@@ -1,6 +1,6 @@
 # Engineering history
 
-For current product decisions use the [public roadmap](../../ROADMAP.md). For setup use the [quickstart](../quickstart.md). The records below describe earlier design goals, implementation instructions and demo scripts.
+For current product decisions use the [public roadmap](../product/roadmap.md). For setup use the [quickstart](../quickstart.md). The records below describe earlier design goals, implementation instructions and demo scripts.
 
 - [Engineering roadmap](roadmap.md) and [workspace design record](governance-redesign.md)
 - [Backend specifications and handoffs for phases 1–5](handoffs/README.md)

@@ -1,6 +1,6 @@
 # Handoff: Parallel parent agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](agent-guide.md), and [product vision](../product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../AGENTS.md), [agent guide](agent-guide.md), and [product vision](../product/vision.md).
 
 Use when **you orchestrate** child agents (worktrees, best-of-N, or in-session subagents). You stay on the **main repo root**.
 

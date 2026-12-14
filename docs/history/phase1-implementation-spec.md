@@ -1,6 +1,6 @@
 # Phase 1 Implementation Spec
 
-> Historical engineering specification. Original targets and status labels are retained; use the [product vision](../product-vision.md) and [current capability map](../reference/phase-journeys.md) for present scope and verification.
+> Historical engineering specification. Original targets and status labels are retained; use the [product vision](../product/vision.md) and [current capability map](../reference/phase-journeys.md) for present scope and verification.
 
 Executable handoff for the parallel implementation agent. Implements [roadmap.md](roadmap.md) Phase 1 only.
 

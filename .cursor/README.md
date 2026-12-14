@@ -8,7 +8,7 @@ No personal harness installation or global plugin configuration is required.
 ## Current workflow
 
 Start with the task's product mode: synthetic Pages demo, connected development
-workspace, or engineering service. The [product vision](../docs/product-vision.md)
+workspace, or engineering service. The [product vision](../docs/product/vision.md)
 and [quick start](../docs/quickstart.md) explain the distinction. Preserve the
 review/evidence boundaries and test the touched path before claiming completion.
 

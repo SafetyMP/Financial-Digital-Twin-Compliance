@@ -1,6 +1,6 @@
 # Domain Model
 
-Financial Digital Twin is a governance workspace for financial institutions, backed by an engineering reference stack. The [product vision](../product-vision.md) defines the current experience; the detailed entities below retain the broader reference domain and do not imply every entity is exposed in the workspace.
+Financial Digital Twin is a governance workspace for financial institutions, backed by an engineering reference stack. The [product vision](../product/vision.md) defines the current experience; the detailed entities below retain the broader reference domain and do not imply every entity is exposed in the workspace.
 
 ## Governance review concepts
 

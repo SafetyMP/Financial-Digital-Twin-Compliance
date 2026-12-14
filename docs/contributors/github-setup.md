@@ -1,6 +1,6 @@
 # GitHub repository presentation and maintenance
 
-The canonical repository is [SafetyMP/Financial-Digital-Twin-Compliance](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance). Its public identity is **Financial Digital Twin — Governance Workspace**. Keep the repository name and existing URLs stable while aligning metadata and documentation with the [product vision](../product-vision.md).
+The canonical repository is [SafetyMP/Financial-Digital-Twin-Compliance](https://github.com/SafetyMP/Financial-Digital-Twin-Compliance). Its public identity is **Financial Digital Twin — Governance Workspace**. Keep the repository name and existing URLs stable while aligning metadata and documentation with the [product vision](../product/vision.md).
 
 ## Repository metadata
 

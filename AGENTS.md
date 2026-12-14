@@ -6,7 +6,7 @@ inspect evidence → record a review → revisit the history**. Keep ease of use
 plain language, accessible interactions, and accurate evidence labels central.
 
 Read [README.md](README.md) for the public entry point and
-[product vision](docs/product-vision.md) for scope. This file is the short working
+[product vision](docs/product/vision.md) for scope. This file is the short working
 contract; use [the detailed agent guide](docs/contributors/agent-guide.md) only for the area at
 hand. Nested `AGENTS.md` files remain in force; do not flatten or delete them.
 

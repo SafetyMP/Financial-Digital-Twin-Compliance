@@ -17,7 +17,6 @@
 
 # Public guidance, agent context, and delivery configuration
 /README.md @SafetyMP
-/ROADMAP.md @SafetyMP
 /AGENTS.md @SafetyMP
 /.github/ @SafetyMP
 /docs/ @SafetyMP

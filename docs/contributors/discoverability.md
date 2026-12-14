@@ -5,7 +5,7 @@ Financial Digital Twin is a governance workspace for financial institutions. Its
 ## Repository entry points
 
 - [README](../../README.md): audience, problem, workflow, demo, and setup.
-- [Product vision](../product-vision.md) and [quickstart](../quickstart.md): current scope and runnable paths.
+- [Product vision](../product/vision.md) and [quickstart](../quickstart.md): current scope and runnable paths.
 - [GitHub settings guide](github-setup.md): repository description, homepage, and relevant topics.
 - [Contribution guide](../../.github/CONTRIBUTING.md), issue forms, pull request template, security policy, and CODEOWNERS: maintenance and review expectations.
 - [AGENTS.md](../../AGENTS.md), scoped app instructions, and [agent guide](agent-guide.md): contributor contracts and progressive technical context.

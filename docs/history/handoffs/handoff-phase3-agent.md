@@ -1,6 +1,6 @@
 # Handoff: Phase 3 Implementation Agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../../AGENTS.md), [agent guide](../../contributors/agent-guide.md), and [product vision](../../product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../../AGENTS.md), [agent guide](../../contributors/agent-guide.md), and [product vision](../../product/vision.md).
 
 Cedar on main is `cedar-go` in `services/cedar-service` (`POST /api/v1/evaluate`). The current audit client atomically appends entry/head with `SetAll` and reads with `VerifiedGet`; application hash-chain verification remains an explicit operation. This file is the original implementation brief.
 

@@ -1,6 +1,6 @@
 # Handoff: Parallel Implementation Agent
 
-> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../../AGENTS.md), [agent guide](../../contributors/agent-guide.md), and [product vision](../../product-vision.md).
+> Historical engineering handoff. Preserve this task context; it does not authorize new work. Follow current [repository instructions](../../../AGENTS.md), [agent guide](../../contributors/agent-guide.md), and [product vision](../../product/vision.md).
 
 Use this document when starting Phase 1 implementation in a separate Cursor chat or agent session.
 
