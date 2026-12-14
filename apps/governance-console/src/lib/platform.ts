@@ -104,7 +104,7 @@ export const platforms = {
       title: 'Twin state and outbox', mode: 'Integration',
       description: 'Seeded PostgreSQL changes flow through Debezium and Kafka. The state service maps and enriches records, maintains the entity hierarchy and queues versioned twin events for publication.',
       examples: [
-        ['First change', 'Persona and outbox row', 'Inspect the transaction that creates the persona and its pending event. The state API lists and retrieves personas.'],
+        ['First change', 'Persona and outbox row', 'Inspect the transaction that creates the persona and its pending event. Use GET /api/v1/personas on port 8080, then request one by ID.'],
         ['Repeat event', 'No duplicate version', 'Replay the same change key in the store test. A distinct update advances the version.'],
       ],
       sources: { 'CDC mapping': state+'consumer/mapper.go', 'State transaction': state+'store/store.go', 'Outbox publisher': state+'outbox/publisher.go', 'Persona API': state+'api/handlers.go', 'Fixture seed': 'scripts/seed.sh' },
@@ -133,7 +133,7 @@ export const platforms = {
     },
     alerts: {
       title: 'Alert delivery and retries', mode: 'Local',
-      description: 'The Go consumer stores alerts, broadcasts updates over WebSocket and publishes audit events. Lean generates the delivery transitions. Compare the offset-12 retry tests before inspecting the Alert Console.',
+      description: 'The Go consumer stores alerts, publishes audit events and broadcasts at /ws/alerts. Alert Console on port 3000 polls the first 50 open alerts every five seconds. Open a rule to follow its evidence reference or acknowledge as operator-dev. Use connected governance for review notes.',
       examples: [
         ['Audit retry', 'Fetch → audit twice → commit twice', 'Both the publisher and the first commit fail once. The runner completes those retries before fetching another message.'],
         ['Malformed alert', 'Fetch → dead letter twice → commit twice', 'The test retries the dead-letter write first. Without a dead-letter destination the bad offset remains uncommitted.'],
@@ -145,7 +145,7 @@ export const platforms = {
   'Decisions and audit': {
     reviews: {
       title: 'Connected governance', mode: 'Integration',
-      description: 'The Investigation desk groups loaded alerts by evidence gaps, Treasury eligibility, escalations and handoffs. Next.js checks origin and supplies the development reviewer. PostgreSQL records decisions without resolving alerts.',
+      description: 'On port 3006 use Overview → Evidence → Review. The gateway checks origin and supplies a development reviewer. Opening an Investigation desk item clears queue filters. Export review pack includes only loaded records. Try the offline Investigation queue above.',
       examples: [
         ['Retry same review', 'One history entry', 'Compare concurrent retries with the same request key. Reload after restart and check who recorded the note.'],
         ['Status write fails', 'History rolls back', 'The transaction cannot leave a new history row if it fails to update alert status.'],
@@ -156,7 +156,7 @@ export const platforms = {
     },
     authorization: {
       title: 'Cedar access policies', mode: 'Local',
-      description: 'The Cedar service verifies a signed token and evaluates resource policies with cedar-go. Change only the role in the high-sensitivity twin-data test for INT-R003. Denials feed the audit publisher.',
+      description: 'POST /api/v1/evaluate on 8091 verifies a signed token and evaluates resource policies with cedar-go. Change only the role in the high-sensitivity twin-data test for INT-R003. Denials feed the audit publisher.',
       examples: [
         ['No role', 'Deny', 'The engine test expects denial and a populated input hash.'],
         ['Reporter role', 'Allow', 'The same resource and tenant fixture passes when the principal has the Reporter role.'],
@@ -166,7 +166,7 @@ export const platforms = {
     },
     decision: {
       title: 'Zen decision rules', mode: 'Local',
-      description: 'The GoRules Zen engine evaluates versioned liquidity, capital, payment and exposure rules. Compare BASEL-R001 fixtures with the Flink client’s fallback when the decision service is unavailable.',
+      description: 'On port 8092 list Zen rules at GET /api/v1/rules. POST /api/v1/evaluate checks liquidity, capital, payment or exposure. Compare BASEL-R001 fixtures with the Flink client’s fallback when the decision service is unavailable.',
       examples: [
         ['90% coverage', 'Deny · score 0.95', 'The fixture returns a rationale for falling below the 100% minimum.'],
         ['105% coverage', 'Allow · score 0', 'The same version permits this input. The API tests distinguish denial publication from allowed decisions.'],
@@ -177,7 +177,7 @@ export const platforms = {
     },
     audit: {
       title: 'Audit chain verification', mode: 'Local',
-      description: 'The audit service links immudb entries and indexes them in PostgreSQL. Test a four-entry chain. A bounded check needs its predecessor even when the reviewer asks for a single entry.',
+      description: 'The audit service links immudb entries and indexes them in PostgreSQL. In Audit Explorer on port 3002, search by rule, open an entry and run Verify chain separately. Test a four-entry chain. A bounded check needs its predecessor even when the reviewer asks for a single entry.',
       examples: [
         ['Check entry 3', 'HTTP 200 · one checked', 'The verifier reads entry 2 as the anchor. Only entry 3 counts toward the requested range.'],
         ['Change entry 2', 'HTTP 409 · broken anchor', 'The altered predecessor fails verification even though it falls outside the requested range.'],
@@ -190,7 +190,7 @@ export const platforms = {
   'Analysis and operations': {
     graph: {
       title: 'Exposure graph', mode: 'Integration',
-      description: 'The graph service loads twin events and instrument changes into Neo4j. Graph Explorer queries summary counts, institution nodes and exposure layers. Extended analytics require a seeded graph.',
+      description: 'The graph service loads twin events and instrument changes into Neo4j. In Graph Explorer on port 3003, search institutions by name and filter edges by layer. The paths and centrality APIs are separate. Extended analytics require a seeded graph.',
       examples: [
         ['Connection path', 'Shortest path', 'The graph smoke test selects two nodes and checks the returned node IDs and hop count.'],
         ['Concentration', 'Degree centrality', 'The extended API returns a degree ranking. A connection count does not measure exposure value.'],
@@ -200,7 +200,7 @@ export const platforms = {
     },
     simulation: {
       title: 'Stress and contagion', mode: 'Integration',
-      description: 'Simulation Console runs a deterministic adverse scenario on graph exposures, evaluates COREP decisions and publishes audit evidence. The scenario deliberately caps stressed capital. It is a test fixture, not a prediction.',
+      description: 'In Simulation Console on port 3004, run ECB Adverse v1 against a seeded graph. Inspect the COREP results and open Audit Explorer. The contagion and effectiveness APIs run separately. The scenario deliberately caps stressed capital. It is a test fixture, not a prediction.',
       examples: [
         ['€50m exposure', 'Stressed CET1 ≤ 6.8%', 'The two-bank fixture gives identical results on replay. The ceiling forces a threshold breach.'],
         ['Empty graph', 'HTTP 503', 'The run endpoint requires graph nodes before it can return stress metrics.'],
@@ -211,7 +211,7 @@ export const platforms = {
     },
     proposals: {
       title: 'Detection and proposals', mode: 'Experimental',
-      description: 'Replay seeded breaches against a fixed rule set, or inspect the draft-policy CLI. The service restricts replay to server fixtures. Sample Cedar proposals never enter the active policy directory.',
+      description: 'Replay seeded breaches against a fixed rule set, or inspect the draft-policy CLI. POST /api/v1/effectiveness/replay uses server fixtures. POST /api/v1/contagion/run accepts a seed and hop bound. Sample Cedar proposals never enter the active policy directory.',
       examples: [
         ['Three monitors', '4 detected · 1 missed', 'The effectiveness test uses INT-M001, INT-M002 and BASEL-M001. It measures these five examples only.'],
         ['Draft policies', 'One parses · one fails', 'The shell check copies two known stubs and checks their syntax. It does not derive policy from regulations.'],
@@ -221,7 +221,7 @@ export const platforms = {
     },
     reporting: {
       title: 'Reporting fixtures', mode: 'Experimental',
-      description: 'Report Console creates, validates and submits sample reports. The service stores metadata in PostgreSQL and can link a locked MinIO object to an audit event. The default single-drive setup cannot satisfy the submit check. No filing occurs.',
+      description: 'In Report Console on port 3005 choose a taxonomy, generate sample XML, validate it and inspect any errors before submission. The service stores metadata in PostgreSQL and can link a locked MinIO object to an audit event. The default single-drive setup cannot satisfy the submit check. No filing occurs.',
       examples: [
         ['FINREP', 'Reject a non-decimal fact', 'The pinned taxonomy namespace and XSD constrain the cash, loan and deposit facts.'],
         ['AnaCredit', 'Reject an empty data set', 'The fixture checks the SDMX generic envelope and observations. This is not a complete submission schema.'],

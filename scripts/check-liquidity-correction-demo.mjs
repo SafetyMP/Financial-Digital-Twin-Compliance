@@ -118,6 +118,36 @@ try {
     assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.target === '_blank'
       && node.relList.contains('noopener') && node.relList.contains('noreferrer'))));
     await propose('10:00 UTC').click();
+    await propose('Investigation queue').press('Enter');
+    const queue = opening.getByRole('region',{name:'Investigation queue'});
+    const selected = queue.getByRole('region',{name:'Selected alert'});
+    assert.match(await selected.innerText(), /Linked audit ledger record.*OBS-1042.*Chain not verified/s);
+    await propose('Missing reference 1').click();
+    assert.match(await selected.innerText(), /GOV-1041.*No entry to request/s);
+    assert.equal(await propose('Escalate with comparison').count(), 0);
+    await propose('All alerts 3').click();
+    await queue.getByRole('button',{name:/GOV-1040/}).click();
+    assert.match(await selected.innerText(), /Audit index only/);
+    await propose('Escalate for evidence').click();
+    await propose('Treasury schedules 1').click();
+    await propose('Escalate with comparison').press('Enter');
+    await propose('Escalated 2').click();
+    await propose('Latest handoffs 1').click();
+    assert.match(await selected.getByRole('status').innerText(), /Escalated.*Withhold the update.*Treasury analyst/s);
+    await queue.evaluate(e=>e.scrollIntoView({block:'start'}));
+    for (const url of await queue.getByRole('link').evaluateAll(nodes=>nodes.map(a=>a.href))) {
+      assert.ok(url.startsWith(repository + '/blob/main/'));
+      await access(new URL('../' + url.slice((repository + '/blob/main/').length), import.meta.url));
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await propose('Acknowledge receipt').press('Enter');
+    assert.match(await selected.getByRole('status').innerText(), /Acknowledged.*No current handoff/s);
+    assert.match(await selected.innerText(), /Review history · 2.*Latest.*Acknowledged.*Earlier.*Treasury analyst/s);
+    await propose('Latest handoffs 0').click();
+    assert.match(await queue.innerText(), /No matching alerts/);
+    await propose('Reset queue').click();
+    assert.match(await selected.innerText(), /Review history · 0/);
+    assert.equal(await propose('Escalated 0').count(),1);
     await propose('Explore the platform').press('Enter');
     const explorer = opening.getByRole('region', { name: 'Platform explorer' });
     const feature = explorer.getByRole('combobox', { name: 'Explore a feature' });
@@ -255,7 +285,7 @@ try {
     assert.deepEqual(unexpectedRequests, []);
     await page.close();
   }
-  console.log('Funding brief: keyboard start/focus, feedback, live scoped comparison, inline handoff, CFO choice, evidence cutoff, packet reset, mobile, technical trace and 20 platform features passed. No API or external requests.');
+  console.log('Funding brief: keyboard start/focus, feedback, live scoped comparison, inline handoff, CFO choice, evidence cutoff, packet reset, mobile, investigation history, technical trace and 20 platform features passed. No API or external requests.');
 } finally {
   await browser.close();
 }

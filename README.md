@@ -36,7 +36,15 @@ npm run dev --prefix apps/governance-console
 
 Open the printed URL and choose **Technical · Replay the evidence cutoff**. On the initial case, move from 10:05 to 10:07 UTC. The supported outflow changes from €92m to a conflict. Compare the [test fixture and assertions](apps/governance-console/src/lib/funding-brief.test.ts) with the source trace in the browser.
 
+Select **Investigation queue** to try the [shared grouping rules](apps/governance-console/src/lib/investigations.ts) without connecting a service.
+
+1. Compare **Missing reference** with the payments alert under **All alerts**. One has no reference. The other has only an index entry. The liquidity alert has a linked synthetic observation. None establishes ledger integrity.
+2. Choose **Treasury schedules** → **Escalate with comparison**. Under **Latest handoffs**, the conflicting updates leave the new amount blank and suggest the Treasury analyst.
+3. Select **Acknowledge receipt**. The later ordinary note removes the current handoff. **Review history** retains both notes. [Replay tests](apps/governance-console/src/lib/investigation-replay.test.ts) check this transition. Reset or leave the queue to discard its local history. Returning to the briefing preserves the CFO decision.
+
 Choose **Explore the platform** inside Technical for [20 feature comparisons](apps/governance-console/src/lib/platform.ts). Payment timing, evidence dates, issue filters, threshold sensitivity and evidence provenance run in your browser. The other comparisons show expected outcomes from linked tests and implementation paths.
+
+The separate [evidence inspector](apps/governance-console/src/app/workspace/page.tsx) at `/workspace/` replays the original posting and review times. Its URL encodes the selected trial. [Receipt tests](apps/governance-console/src/lib/northstar-case.test.ts) check the fixture identity. The [payment model](apps/governance-console/src/lib/intraday.test.ts) separately compares batch timing, margin cutoffs and credit.
 
 [Worked examples](docs/product/liquidity-correction.md) · [Why the meeting record matters](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/finance.md)
 
@@ -65,7 +73,7 @@ Open [127.0.0.1:3006](http://127.0.0.1:3006). The [gateway](apps/governance-live
 3. In **Review**, acknowledge or escalate. For a `BASEL-M001` alert with a named entity, leave the note empty to [compare Treasury schedules](docs/governance-integration.md#compare-treasury-schedules). Saving appends a PostgreSQL review and updates the alert status. The issue remains unresolved and nobody is notified.
 4. Revisit **Review history**. The optional **Export review pack** contains the loaded issues and review records. Use **Load more issues** to extend that scope. Protect exported notes like the original evidence.
 
-The [Investigation desk](apps/governance-console/src/components/InvestigationDesk.tsx) groups loaded alerts independently of queue filters. Start with missing references, eligible Treasury cases, escalations or the latest reproducible handoffs. Its [five specialist consoles](packages/console-shell/src/journeys.ts) require separate processes in the full stack. Each opens without passing the alert or its credentials. The isolated [browser integration tests](scripts/governance-e2e/README.md) exercise the review path without starting those consoles.
+The [Investigation desk](apps/governance-console/src/components/InvestigationDesk.tsx) groups loaded alerts independently of queue filters. Opening a match clears the filters. Check missing references independently of missing audit payloads. Escalations can overlap eligible Treasury cases. Only the newest review can supply a reproducible handoff. The suggested owner receives no assignment. After a refresh failure, records may be stale and review actions are disabled. Choose **Refresh issues** before continuing. Its [five specialist consoles](packages/console-shell/src/journeys.ts) require the full stack. The isolated [browser integration tests](scripts/governance-e2e/README.md) exercise the review path without starting those consoles.
 
 ## Pipeline and services
 
@@ -84,14 +92,77 @@ The [Investigation desk](apps/governance-console/src/components/InvestigationDes
 
 ## Specialist tools
 
-<details>
-<summary>Seven interfaces, command-line tools and experimental integrations</summary>
+The five diagnostic apps use the [shared console shell](packages/console-shell/) and run independently of the two governance interfaces. Use a trusted development host with synthetic data. The links in the connected Investigation desk open each app without sending the selected alert or credentials.
 
-- The [static console](apps/governance-console/) and [connected workspace](apps/governance-live/) share TypeScript models. Only the connected app saves reviews to PostgreSQL. Test [payment priority and credit](apps/governance-console/src/lib/intraday.test.ts), [receipt timestamps and hashes](apps/governance-console/src/lib/northstar-case.test.ts), [issue search and sensitivity](apps/governance-console/src/lib/demo.test.ts) and [service failure handling](apps/governance-console/src/lib/connected.test.ts).
-- Five diagnostic apps share the [console shell](packages/console-shell/). Inspect [alerts](apps/alert-console/), [ledger entries](apps/audit-explorer/), [relationships](apps/graph-explorer/), [stress runs](apps/simulation-console/) or [report fixtures](apps/report-console/). The [proxy smoke test](scripts/smoke-ui-proxies.sh) covers the first four roots and three proxies.
-- The [replay CLI](apps/governance-console/scripts/replay-handoff.mjs) accepts exact fictional notes on standard input. The [proposal CLI](scripts/phase7/reg2policy.sh) checks known draft policies without deployment. See [CLI assertions](apps/governance-console/src/lib/funding-brief.test.ts) and the [proposal smoke test](scripts/smoke-test-phase7-reg2policy.sh).
-- The [reporting service](services/reporting-service/reporting_service/) generates FINREP, AnaCredit and DORA examples. [Schema tests](services/reporting-service/tests/test_generators.py) exercise pinned XML fixtures and a generic SDMX envelope. The [submission check](scripts/smoke-test-phase5.sh) needs MinIO Object Lock beyond the default setup.
-- The [OIDC proxy](services/oidc-edge/oidc_edge/main.py) belongs to the [separate hardening overlay](docker-compose.hardening.yml). See [identity checks](scripts/smoke-test-phase6-oidc.sh), [TLS and telemetry checks](scripts/smoke-test-phase6-harden.sh), [monitoring configuration](infra/), [load probe](scripts/load-profile/) and [deployment guidance](docs/deployment.md).
+<details>
+<summary>Start the reference pipeline and check the five local consoles</summary>
+
+Use Docker Compose v2, `psql`, Python 3, `curl` and `jq` from the repository root. This sequence creates local resources, seeds fixtures, registers change capture and submits a Flink job. Use a fresh development environment. Check [full stack setup](docs/quickstart.md#3-start-the-full-engineering-reference-stack) for the separate governance overlay.
+
+```sh
+test -f .env || cp .env.example .env
+export COMPOSE_PROJECT_NAME=digitaltwin
+docker compose -f docker-compose.dev.yml up -d --wait kafka
+./scripts/create-kafka-topics.sh
+docker compose -f docker-compose.dev.yml up -d --wait
+./scripts/seed.sh
+./scripts/register-schemas.sh
+./scripts/register-debezium-connector.sh
+docker compose -f docker-compose.dev.yml restart state-service alert-service
+docker compose -f docker-compose.dev.yml up -d --wait state-service alert-service audit-service
+./scripts/wait-outbox-drained.sh
+docker compose -f docker-compose.dev.yml restart graph-service
+docker compose -f docker-compose.dev.yml up -d --wait graph-service
+./scripts/wait-graph-seeded.sh
+./scripts/verify-state-twin-pipeline.sh
+./scripts/submit-flink-job.sh
+./scripts/smoke-ui-proxies.sh
+```
+
+Open each port on `127.0.0.1`. The [proxy check](scripts/smoke-ui-proxies.sh) covers the first four roots and three proxies. Verify the underlying service separately if the page loads without records.
+
+| Local console | Action and expected result | Boundary |
+| --- | --- | --- |
+| [Alert Console](apps/alert-console/src/app/page.tsx) · 3000 | Open a rule to inspect its persona, details and evidence link. The list polls up to 50 open alerts every five seconds. | Acknowledge writes as `operator-dev`. Use the governance app for attributed review history. |
+| [Audit Explorer](apps/audit-explorer/src/app/page.tsx) · 3002 | Search by rule, inspect an entry, then use **Verify chain** and check the count. | The search filters the index. The verification action checks the chain independently. |
+| [Graph Explorer](apps/graph-explorer/src/app/page.tsx) · 3003 | Search institutions and inspect exposures by ShortTerm, LongTerm or Contingent layer. | Node and edge filters are independent. Shortest paths and centrality require separate API requests. |
+| [Simulation Console](apps/simulation-console/src/app/page.tsx) · 3004 | Run **ECB Adverse v1** on seeded nodes. Compare capital ratios and COREP decisions, then follow the audit link. | A deterministic ceiling forces a breach. The run can publish audit events. An empty graph returns 503. |
+| [Report Console](apps/report-console/src/app/page.tsx) · 3005 | Create a FINREP F01, AnaCredit Table 2 or DORA ICT draft. Validate the example XML before submission. Check the returned status, object key and evidence reference. | Experimental. [Validation](services/reporting-service/tests/test_generators.py) covers pinned fixtures and a generic SDMX envelope. [Submission](scripts/smoke-test-phase5.sh) requires Object Lock beyond the default single-drive MinIO setup. No regulator receives a filing. |
+
+</details>
+
+<details>
+<summary>Follow API calls, run policy checks and replay analysis fixtures</summary>
+
+The following service paths start with `/api/v1` unless stated otherwise. Check `GET /health` on each service first. Where internal tokens are enabled, keep credentials on the server. Development defaults are unsuitable for public access.
+
+| Service | Read or exercise |
+| --- | --- |
+| [State](services/state-service/internal/api/handlers.go) · 8080 | List `GET /personas`, then inspect one via `/personas/{personaId}`. Compare its version with the [outbox](services/state-service/internal/outbox/publisher.go). |
+| [Alerts](services/alert-service/internal/api/handlers.go) · 8085 | List `GET /alerts` and inspect `/alerts/{alertId}`. The legacy `POST /acknowledge` suffix changes status. Use the `/reviews` suffix for GET history or POST review. Live broadcasts use the separate WebSocket path `/ws/alerts`. |
+| [Audit](services/audit-service/internal/api/handlers.go) · 8090 | Query `GET /audit/entries`, fetch the entry ID and check `GET /audit/verify`. A bounded check requires the preceding entry as an anchor. [Tests](services/audit-service/internal/api/verify_range_test.go) cover invalid ranges and broken links. |
+| [Cedar](services/cedar-service/internal/api/handlers.go) · 8091 and [Zen](services/decision-service/internal/api/handlers.go) · 8092 | Both accept `POST /evaluate`. Cedar uses a signed JWT, action and resource for authorization. Compare the Reporter role with an explicit empty role list for high-sensitivity INT-R003. Zen lists `GET /rules` and evaluates rule inputs. [Phase 3](scripts/smoke-test-phase3.sh) exercises decisions and audit. |
+| [Graph](services/graph-service/internal/api/handlers.go) · 8093 | Read `GET /graph/summary`, `/graph/nodes` and `/graph/edges`. Run `./scripts/smoke-test-phase7-graph.sh` to verify `/graph/paths` and `/graph/centrality`. Degree counts connections. Exposure amounts require the edge data. |
+| [Simulation](services/simulation-service/simulation_service/main.py) · 8094 | Use `POST /simulations/run` for the scenario. Run `./scripts/smoke-test-phase7-contagion.sh` for `POST /contagion/run` with a seed and hop bound, or `./scripts/smoke-test-phase7-effectiveness.sh` for `POST /effectiveness/replay` against fixed breaches. These are experiments. |
+| [Reports](services/reporting-service/reporting_service/main.py) · 8095 | Inspect `GET /taxonomies`, then `POST /reports`. Track `GET /reports/{id}` through the `/validate` and `/submit` POST actions. Metadata lives in PostgreSQL. |
+
+</details>
+
+<details>
+<summary>Reproduce a fictional handoff, check proposals and inspect operations</summary>
+
+The [Node CLI](apps/governance-console/scripts/replay-handoff.mjs) matches seven exact exercise notes on standard input. Generate one without a trailing newline. Expect the comparison and a withheld estimate. A changed byte fails the [CLI check](apps/governance-console/src/lib/funding-brief.test.ts). Connected notes are outside its scope.
+
+```sh
+node --experimental-strip-types --input-type=module -e \
+  "import {exerciseHandoff} from './apps/governance-console/src/lib/northstar-correction-packets.ts'; process.stdout.write(exerciseHandoff('conflict').note)" |
+node --experimental-strip-types apps/governance-console/scripts/replay-handoff.mjs
+```
+
+- Run [`./scripts/phase7/reg2policy.sh`](scripts/phase7/reg2policy.sh) with Cedar CLI or Go. It copies two fixture proposals, expects one parse failure and one success, and leaves deployed policies alone. See the [smoke test](scripts/smoke-test-phase7-reg2policy.sh).
+- Observe the development stack via Prometheus on 9090 and Grafana on 3030. The [load probe](scripts/load-profile/run-ci-sized.sh) sends 50 health polls. It cannot establish event throughput.
+- The optional [hardening overlay](docker-compose.hardening.yml) adds Keycloak, an [OIDC proxy](services/oidc-edge/oidc_edge/main.py), TLS and telemetry. [Identity checks](scripts/smoke-test-phase6-oidc.sh) expect reporting requests without a token to fail. [Hardening checks](scripts/smoke-test-phase6-harden.sh) cover the overlay separately. Governance still uses a configured reviewer.
+- For tagged images, set the image variables from [deployment guidance](docs/deployment.md) before using [`scripts/deploy-stack.sh`](scripts/deploy-stack.sh). Choose `up` to start configured services, `pull` to update or `bootstrap` to seed a new stack. Run `smoke` to exercise configured services with synthetic events.
 
 </details>
 

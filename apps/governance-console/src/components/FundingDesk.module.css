@@ -228,7 +228,7 @@
 }
 
 .modes, .topics { display: grid; grid-template-columns: 1fr 1fr; margin-block: .7rem; }
-.modes { max-width: 34rem; }
+.modes { grid-template-columns:repeat(3,1fr); max-width:42rem; }
 .modes button, .topics button { min-height: 44px; font-size: .97rem; font-weight: 600; padding: .55rem .45rem; color: var(--ink); }
 .modes button { border: 1px solid var(--ink); background: var(--paper); }
 .modes button[aria-pressed=true] { background: var(--ink); color: white; }
@@ -247,4 +247,18 @@
   .topics { grid-template-columns: 1fr 1fr; }
   .topics button, .modes button { font-size:.86rem; }
   .explorer .actions button { flex-basis:7rem; }
+}
+.queueFilters { display:flex; flex-wrap:wrap; margin:.75rem 0; gap:.35rem; }
+.queueFilters button, .queueRows button { min-height:44px; padding:.5rem .75rem; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-size:.93rem; }
+.queueFilters button[aria-pressed=true], .queueRows button[aria-pressed=true] { background:var(--ink); color:white; }
+.queueRows button { display:grid; width:100%; text-align:left; grid-template-columns:1fr auto; gap:.2rem .5rem; border-bottom:0; }
+.queueRows button:last-child { border-bottom:1px solid var(--rule); }
+.queueRows small { grid-column:1/-1; font-size:.85rem; }
+.queueFilters button:hover, .queueRows button:hover { text-decoration:underline; }
+.observation, .currentNote { margin:.85rem 0; padding:.8rem; border-left:3px solid var(--copper); background:var(--paper); }
+.observation { font-family:monospace; }
+.resetQueue { background:transparent; min-height:44px; text-decoration:underline; font-weight:600; }
+.history { list-style:none; margin:0; padding:0; font-size:.91rem; }
+@media(max-width:550px) {
+  .modes { grid-template-columns:1fr; }
 }
