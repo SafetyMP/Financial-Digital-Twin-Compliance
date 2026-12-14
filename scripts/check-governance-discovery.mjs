@@ -39,14 +39,11 @@ assert.equal(source.codeRepository, 'https://github.com/SafetyMP/Financial-Digit
 
 const brief = html.indexOf('How much is the bank short?');
 const choice = html.indexOf('Which gap can you report?');
-assert.ok(brief >= 0 && choice > brief && choice < html.indexOf('id="correction-brief"'),
-  'Open with the CFO decision before the optional packet exercises');
+assert.ok(brief >= 0 && choice > brief, 'Open directly on the CFO decision');
 assert.match(html, /Withhold figure/);
 assert.doesNotMatch(html, /Your brief holds up|Revise the brief/, 'Leave the CFO decision open');
-const release = html.indexOf('Release at 09:10');
-assert.ok(brief >= 0 && release > brief, 'Introduce the funding problem before the payment instruction');
-assert.doesNotMatch(html, /cutoffs missed/, 'The initial case must leave the payment outcome open');
-assert.match(html, /What is behind Northstar’s liquidity alert/);
+assert.doesNotMatch(html, /id="correction-brief"|Release at 09:10|cutoffs missed|What is behind Northstar’s liquidity alert|Training archive/,
+  'Payment and worksheet exercises belong to the bookmarked archive only');
 const reference = await readFile(new URL('workspace/index.html', output), 'utf8');
 assert.match(reference, /Liquidity evidence inspector/);
 assert.match(reference, /Source snapshot/);

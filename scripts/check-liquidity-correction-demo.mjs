@@ -62,7 +62,17 @@ try {
       const report = await page.evaluate(() => window.axe.run('[data-case-opening="finance"]', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } }));
       assert.deepEqual(report.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), []);
     }
-    await opening.getByRole('link', { name: 'More briefing cases' }).press('Enter', { timeout: 5000 });
+    assert.equal(page.url(), entry);
+    assert.equal(await page.locator('main a, #correction-brief, #payments-desk').count(), 0);
+    await opening.getByText('Inspect and download the handoff').click();
+    await opening.getByText('Trace each source').click();
+    assert.match(await opening.innerText(), /OUT-14-v2B/);
+    assert.equal(page.url(), entry);
+    const back = page.getByRole('link', { name: 'Back to CFO briefing' });
+    await page.goto(entry + '#correction-brief');
+    await back.waitFor();
+    assert.equal(await opening.count(), 0);
+    assert.match(await page.getByRole('heading', { level: 1 }).innerText(), /Training archive/);
     const exercise = page.getByRole('region', { name: 'The CFO’s follow-up' });
     assert.equal(await exercise.getByText('Recommended brief', { exact: true }).count(), 0);
     await exercise.getByRole('button', { name: 'Open Treasury packet' }).press('Enter');
@@ -125,8 +135,11 @@ try {
     if (process.env.CORRECTION_SCREENSHOT_DIR) await exercise.screenshot({ path: `${process.env.CORRECTION_SCREENSHOT_DIR}/brief-${width}.png` });
     await exercise.getByRole('button', { name: 'Try this packet again' }).click();
     assert.equal(await outcome.count(), 0);
-    await page.getByRole('link', { name: 'Original alert workspace', exact: true }).click();
+    await page.getByRole('link', { name: 'Open the technical guide', exact: true }).click();
     await page.waitForURL(url => url.pathname === `${origin.pathname}workspace/`);
+    await back.click();
+    await opening.waitFor();
+    assert.equal(page.url(), entry);
     await page.goto(`${entry}#correction-brief`);
     assert.match(await exercise.innerText(), /Northstar Bank.*€92 million.*€100 million.*funding/s);
     await page.goto(`${entry}#payments-desk`);
@@ -137,6 +150,12 @@ try {
     await desk.getByText('The clearinghouse had to wait for funding.', { exact: false }).waitFor({ timeout: 3000 });
     await desk.getByRole('button', { name: 'Hold until 10:00' }).press('Enter');
     await desk.getByText('The clearinghouse received its payment on time.', { exact: false }).waitFor({ timeout: 3000 });
+    await page.goto(entry + '#handoff-title');
+    await page.getByText('What is behind Northstar’s liquidity alert?', { exact: true }).waitFor();
+    await back.click();
+    await opening.waitFor();
+    assert.equal(page.url(), entry);
+    assert.equal(await page.locator('#correction-brief, #payments-desk').count(), 0);
     assert.deepEqual(errors, []);
     assert.deepEqual(unexpectedRequests, []);
     await page.close();

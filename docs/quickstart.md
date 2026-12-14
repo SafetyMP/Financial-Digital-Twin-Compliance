@@ -6,7 +6,9 @@ Choose the public demo to evaluate the workflow, the connected development works
 
 [Open Financial Digital Twin](https://safetymp.github.io/Financial-Digital-Twin-Compliance/). No account or backend is required.
 
-Choose which gap to report. Compare the first and second updates, then test a different replacement link using **What if**. Inspect the handoff or [read the worked examples](LIQUIDITY-CORRECTION-REVIEW.md). The separate sensitivity exercise lets you compare Treasury’s original and revised 30-day cash outflows. Select an as-of date and handoff, then test the CFO’s pilot assumptions. Open the [case inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/) from the case to carry your selection into the timing and evidence trials. The inspector can reproduce a synthetic packet checksum in the browser. The connected service separately handles ledger verification.
+Choose which gap to report. Compare the first and second updates, then test a different replacement link using **What if**. Inspect the handoff or [read the worked examples](LIQUIDITY-CORRECTION-REVIEW.md). The briefing stays on one sheet. After choosing a figure, open **Inspect and download the handoff** and **Trace each source** to see the specific records behind the result.
+
+Older links to the [training archive](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#correction-brief), [payment replay](https://safetymp.github.io/Financial-Digital-Twin-Compliance/#payments-desk) and [technical inspector](https://safetymp.github.io/Financial-Digital-Twin-Compliance/workspace/) open independent exercises. Choose **Back to CFO briefing** for a fresh forecast sheet.
 
 To run that same demo locally, use Node 22:
 

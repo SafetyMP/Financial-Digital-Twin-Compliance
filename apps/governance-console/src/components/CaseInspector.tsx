@@ -53,7 +53,7 @@ export default function CaseInspector() {
   }
 
   return <main className={styles.panel}>
-    <header className={styles.bar}><strong>Financial Digital Twin</strong><Link href={returnHref}>← Return to selected case</Link></header>
+    <header className={styles.bar}><strong>Training archive</strong><Link href="/">Back to CFO briefing</Link></header>
     <article className={styles.body}>
       <p className={styles.label}>Northstar Bank · Technical guide</p>
       <h1>Liquidity evidence inspector</h1>

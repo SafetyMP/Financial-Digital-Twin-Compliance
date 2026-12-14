@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import { fundingBrief, type Scenario } from '../lib/funding-brief';
 import { HandoffCard } from './TreasuryHandoff';
 import styles from './FundingDesk.module.css';
@@ -20,7 +19,7 @@ const reasons = {
 
 const amount = (value: number) => '€' + value + 'm';
 
-export default function FundingDesk({ inspector }: { inspector: string }) {
+export default function FundingDesk() {
   const [scenario, setScenario] = useState<Scenario>('conflict');
   const [choice, setChoice] = useState<number | null | undefined>(undefined);
   const draft = useRef<HTMLDivElement>(null);
@@ -104,7 +103,6 @@ export default function FundingDesk({ inspector }: { inspector: string }) {
         </div>
       <footer>
         <p>All financial data is synthetic. Nothing is sent. This exercise cannot authorize funding.</p>
-        <div><a href="#correction-brief">More briefing cases</a><Link href={inspector}>Original alert workspace</Link></div>
       </footer>
     </div>
   </section>;

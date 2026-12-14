@@ -118,5 +118,18 @@
 .receiver h3 { margin: 0 0 .6rem; }
 .receiver p[role=status]:not(:empty) { margin-top: .7rem; }
 .receiver button[aria-pressed=true] { color: white; background: #192e4f; }
-.library > summary { cursor: pointer; padding: 1.3rem max(5vw, calc((100% - 1100px) / 2)); background: #103c35; color: white; font-weight: 600; }
-.library > summary:focus-visible { outline: 3px solid #efce9d; outline-offset: -4px; }
+.library [id] { scroll-margin-top: 5rem; }
+.archiveBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1rem max(5vw, calc((100% - 1100px) / 2));
+  background: #103c35;
+  color: white;
+}
+.archiveBar h1 { font-size: 1.1rem; letter-spacing: normal; }
+.archiveBar a { font-size: .92rem; text-decoration: underline; text-underline-offset: .2em; }
