@@ -525,7 +525,7 @@ services:
       NEXT_PUBLIC_AUDIT_EXPLORER_URL: http://localhost:3002
 
   kafka-exporter:
-    image: danielqsj/kafka-exporter:v1.7.0@sha256:e90b7ba06d97717224d67774fc7f208c26d1c4dafd4c8011185b0d45b5b38ace
+    image: danielqsj/kafka-exporter:v1.12.0@sha256:c3e9a1ee6bdaea3f912e59d6faf2acde71264fa6182823bdd4626dd67fbc3451
     depends_on:
       kafka:
         condition: service_healthy
