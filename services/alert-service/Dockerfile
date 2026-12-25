@@ -9,7 +9,7 @@ RUN --mount=type=cache,id=financial-twin-go126-mod,target=/go/pkg/mod,sharing=lo
     go mod download && go mod verify \
     && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /alert-service ./cmd/server
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates wget
 WORKDIR /app
 COPY --from=builder /alert-service /app/alert-service
